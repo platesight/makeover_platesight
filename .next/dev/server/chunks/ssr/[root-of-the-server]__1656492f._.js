@@ -493,7 +493,9 @@ __turbopack_context__.s([
     "default",
     ()=>RootLayout,
     "metadata",
-    ()=>metadata
+    ()=>metadata,
+    "viewport",
+    ()=>viewport
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$next$5d2f$internal$2f$font$2f$google$2f$inter_5901b7c6$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[next]/internal/font/google/inter_5901b7c6.js [app-rsc] (ecmascript)");
@@ -512,9 +514,94 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$theme$2d$provi
 ;
 ;
 ;
+const SITE_URL = "https://platesight.in";
+const SITE_NAME = "Platesight";
+const viewport = {
+    themeColor: [
+        {
+            media: "(prefers-color-scheme: light)",
+            color: "#ffffff"
+        },
+        {
+            media: "(prefers-color-scheme: dark)",
+            color: "#0d0a0f"
+        }
+    ],
+    width: "device-width",
+    initialScale: 1
+};
 const metadata = {
-    title: "Platesight | AR Menus & Premium Websites for Restaurants",
-    description: "Platesight builds augmented reality menus and high-performance websites for restaurants and food brands. 3D dish previews. Lightning-fast pages. Real results."
+    metadataBase: new URL(SITE_URL),
+    title: {
+        default: "Platesight — AR Menus & Premium Websites for Restaurants",
+        template: "%s | Platesight"
+    },
+    description: "Platesight builds augmented-reality menus and high-performance websites for restaurants and food brands. 3D dish previews, lightning-fast pages, and real results.",
+    keywords: [
+        "AR menus",
+        "augmented reality menu",
+        "restaurant websites",
+        "3D food menu",
+        "restaurant technology",
+        "food brand website",
+        "3D visualization restaurant",
+        "web development restaurant",
+        "platesight",
+        "AR menu India"
+    ],
+    authors: [
+        {
+            name: "Platesight",
+            url: SITE_URL
+        }
+    ],
+    creator: "Platesight",
+    publisher: "Platesight",
+    robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+            index: true,
+            follow: true,
+            "max-video-preview": -1,
+            "max-image-preview": "large",
+            "max-snippet": -1
+        }
+    },
+    openGraph: {
+        type: "website",
+        locale: "en_IN",
+        url: SITE_URL,
+        siteName: SITE_NAME,
+        title: "Platesight — AR Menus & Premium Websites for Restaurants",
+        description: "We build augmented-reality menus and high-performance websites for restaurants and food brands. 3D dish previews your customers can see before they order.",
+        images: [
+            {
+                url: "/og-image.png",
+                width: 1200,
+                height: 630,
+                alt: "Platesight — AR Menus & Premium Websites"
+            }
+        ]
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Platesight — AR Menus & Premium Websites for Restaurants",
+        description: "We build AR menus and high-performance websites for restaurants. 3D dish previews your customers can see before they order.",
+        images: [
+            "/og-image.png"
+        ]
+    },
+    icons: {
+        icon: "/favicon.ico",
+        shortcut: "/favicon.ico",
+        apple: "/favicon.ico"
+    },
+    alternates: {
+        canonical: SITE_URL
+    },
+    verification: {
+    }
 };
 function RootLayout({ children }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("html", {
@@ -530,7 +617,7 @@ function RootLayout({ children }) {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$layout$2f$header$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["Header"], {}, void 0, false, {
                         fileName: "[project]/app/layout.tsx",
-                        lineNumber: 32,
+                        lineNumber: 111,
                         columnNumber: 21
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
@@ -538,28 +625,28 @@ function RootLayout({ children }) {
                         children: children
                     }, void 0, false, {
                         fileName: "[project]/app/layout.tsx",
-                        lineNumber: 33,
+                        lineNumber: 112,
                         columnNumber: 21
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$layout$2f$footer$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["Footer"], {}, void 0, false, {
                         fileName: "[project]/app/layout.tsx",
-                        lineNumber: 34,
+                        lineNumber: 113,
                         columnNumber: 21
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/layout.tsx",
-                lineNumber: 26,
+                lineNumber: 105,
                 columnNumber: 17
             }, this)
         }, void 0, false, {
             fileName: "[project]/app/layout.tsx",
-            lineNumber: 25,
+            lineNumber: 104,
             columnNumber: 13
         }, this)
     }, void 0, false, {
         fileName: "[project]/app/layout.tsx",
-        lineNumber: 24,
+        lineNumber: 103,
         columnNumber: 9
     }, this);
 }

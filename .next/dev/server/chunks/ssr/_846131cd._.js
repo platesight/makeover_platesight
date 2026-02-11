@@ -12,7 +12,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$
 ;
 function Container({ children, className, ...props }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("mx-auto w-full max-w-7xl px-4 md:px-6 lg:px-8", className),
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("mx-auto w-full max-w-7xl px-6 md:px-8 lg:px-10", className),
         ...props,
         children: children
     }, void 0, false, {
@@ -61,24 +61,6 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$section$
 ;
 ;
 ;
-const stats = [
-    {
-        label: "Lighthouse Score",
-        value: "95+"
-    },
-    {
-        label: "Load Time",
-        value: "<1s"
-    },
-    {
-        label: "Client Retention",
-        value: "100%"
-    },
-    {
-        label: "Projects Delivered",
-        value: "5+"
-    }
-];
 const values = [
     {
         title: "Precision",
@@ -118,14 +100,14 @@ function Trust() {
                                 "The studio behind",
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                                     fileName: "[project]/components/sections/trust.tsx",
-                                    lineNumber: 42,
+                                    lineNumber: 36,
                                     columnNumber: 25
                                 }, this),
                                 "the screen"
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/sections/trust.tsx",
-                            lineNumber: 40,
+                            lineNumber: 34,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -133,13 +115,13 @@ function Trust() {
                             children: "Platesight is an AR-first digital studio. We design and build immersive web experiences for restaurants and food brands."
                         }, void 0, false, {
                             fileName: "[project]/components/sections/trust.tsx",
-                            lineNumber: 45,
+                            lineNumber: 39,
                             columnNumber: 21
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/sections/trust.tsx",
-                    lineNumber: 34,
+                    lineNumber: 28,
                     columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].blockquote, {
@@ -163,59 +145,12 @@ function Trust() {
                         children: "“Technology should feel invisible. The best digital experiences don't ask customers to learn something new — they make the familiar feel extraordinary.”"
                     }, void 0, false, {
                         fileName: "[project]/components/sections/trust.tsx",
-                        lineNumber: 59,
+                        lineNumber: 53,
                         columnNumber: 21
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/components/sections/trust.tsx",
-                    lineNumber: 52,
-                    columnNumber: 17
-                }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "grid grid-cols-2 md:grid-cols-4 gap-px bg-border/40 border border-border/40 rounded-xl overflow-hidden mb-16 md:mb-24",
-                    children: stats.map((stat, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].div, {
-                            initial: {
-                                opacity: 0,
-                                y: 16
-                            },
-                            whileInView: {
-                                opacity: 1,
-                                y: 0
-                            },
-                            transition: {
-                                duration: 0.4,
-                                delay: index * 0.08
-                            },
-                            viewport: {
-                                once: true
-                            },
-                            className: "flex flex-col items-center justify-center bg-background p-8 md:p-10 text-center",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                    className: "text-3xl md:text-4xl font-bold text-foreground font-serif",
-                                    children: stat.value
-                                }, void 0, false, {
-                                    fileName: "[project]/components/sections/trust.tsx",
-                                    lineNumber: 77,
-                                    columnNumber: 29
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                    className: "mt-2 text-xs text-muted-foreground font-medium uppercase tracking-widest",
-                                    children: stat.label
-                                }, void 0, false, {
-                                    fileName: "[project]/components/sections/trust.tsx",
-                                    lineNumber: 80,
-                                    columnNumber: 29
-                                }, this)
-                            ]
-                        }, stat.label, true, {
-                            fileName: "[project]/components/sections/trust.tsx",
-                            lineNumber: 69,
-                            columnNumber: 25
-                        }, this))
-                }, void 0, false, {
-                    fileName: "[project]/components/sections/trust.tsx",
-                    lineNumber: 67,
+                    lineNumber: 46,
                     columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -225,7 +160,7 @@ function Trust() {
                             children: "Core values"
                         }, void 0, false, {
                             fileName: "[project]/components/sections/trust.tsx",
-                            lineNumber: 89,
+                            lineNumber: 62,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -253,7 +188,7 @@ function Trust() {
                                             children: value.title
                                         }, void 0, false, {
                                             fileName: "[project]/components/sections/trust.tsx",
-                                            lineNumber: 102,
+                                            lineNumber: 75,
                                             columnNumber: 33
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -261,35 +196,35 @@ function Trust() {
                                             children: value.description
                                         }, void 0, false, {
                                             fileName: "[project]/components/sections/trust.tsx",
-                                            lineNumber: 103,
+                                            lineNumber: 76,
                                             columnNumber: 33
                                         }, this)
                                     ]
                                 }, value.title, true, {
                                     fileName: "[project]/components/sections/trust.tsx",
-                                    lineNumber: 94,
+                                    lineNumber: 67,
                                     columnNumber: 29
                                 }, this))
                         }, void 0, false, {
                             fileName: "[project]/components/sections/trust.tsx",
-                            lineNumber: 92,
+                            lineNumber: 65,
                             columnNumber: 21
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/sections/trust.tsx",
-                    lineNumber: 88,
+                    lineNumber: 61,
                     columnNumber: 17
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/components/sections/trust.tsx",
-            lineNumber: 32,
+            lineNumber: 26,
             columnNumber: 13
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/sections/trust.tsx",
-        lineNumber: 31,
+        lineNumber: 25,
         columnNumber: 9
     }, this);
 }

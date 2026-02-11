@@ -631,6 +631,14 @@ body {
   margin-top: 1.5rem;
 }
 
+.mb-5 {
+  margin-bottom: 1.25rem;
+}
+
+.mt-4 {
+  margin-top: 1rem;
+}
+
 .block {
   display: block;
 }
@@ -861,6 +869,10 @@ body {
   gap: 1px;
 }
 
+.gap-10 {
+  gap: 2.5rem;
+}
+
 .gap-x-10 {
   -moz-column-gap: 2.5rem;
   column-gap: 2.5rem;
@@ -991,24 +1003,16 @@ body {
   border-color: hsl(var(--border) / .6);
 }
 
-.border-foreground\/20 {
-  border-color: hsl(var(--foreground) / .2);
-}
-
-.border-input {
-  border-color: hsl(var(--input));
-}
-
-.border-plum\/30 {
-  border-color: hsl(var(--plum) / .3);
+.border-gold\/30 {
+  border-color: hsl(var(--gold) / .3);
 }
 
 .border-gold\/40 {
   border-color: hsl(var(--gold) / .4);
 }
 
-.border-gold\/30 {
-  border-color: hsl(var(--gold) / .3);
+.border-input {
+  border-color: hsl(var(--input));
 }
 
 .bg-background {
@@ -1035,16 +1039,16 @@ body {
   background-color: hsl(var(--destructive));
 }
 
+.bg-gold {
+  background-color: hsl(var(--gold));
+}
+
+.bg-gold\/10 {
+  background-color: hsl(var(--gold) / .1);
+}
+
 .bg-muted-foreground\/30 {
   background-color: hsl(var(--muted-foreground) / .3);
-}
-
-.bg-plum {
-  background-color: hsl(var(--plum));
-}
-
-.bg-plum\/10 {
-  background-color: hsl(var(--plum) / .1);
 }
 
 .bg-primary\/5 {
@@ -1059,12 +1063,20 @@ body {
   background-color: #0000;
 }
 
-.bg-gold {
-  background-color: hsl(var(--gold));
+.bg-background\/60 {
+  background-color: hsl(var(--background) / .6);
 }
 
-.bg-gold\/10 {
-  background-color: hsl(var(--gold) / .1);
+.bg-background\/20 {
+  background-color: hsl(var(--background) / .2);
+}
+
+.bg-background\/10 {
+  background-color: hsl(var(--background) / .1);
+}
+
+.bg-background\/40 {
+  background-color: hsl(var(--background) / .4);
 }
 
 .p-12 {
@@ -1131,6 +1143,11 @@ body {
 .py-8 {
   padding-top: 2rem;
   padding-bottom: 2rem;
+}
+
+.px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
 }
 
 .pb-16 {
@@ -1303,6 +1320,14 @@ body {
   color: hsl(var(--foreground));
 }
 
+.text-gold {
+  color: hsl(var(--gold));
+}
+
+.text-gold\/70 {
+  color: hsl(var(--gold) / .7);
+}
+
 .text-muted-foreground {
   color: hsl(var(--muted-foreground));
 }
@@ -1319,14 +1344,6 @@ body {
   color: hsl(var(--muted-foreground) / .7);
 }
 
-.text-plum {
-  color: hsl(var(--plum));
-}
-
-.text-plum\/60 {
-  color: hsl(var(--plum) / .6);
-}
-
 .text-primary {
   color: hsl(var(--primary));
 }
@@ -1338,14 +1355,6 @@ body {
 .text-white {
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity, 1));
-}
-
-.text-gold {
-  color: hsl(var(--gold));
-}
-
-.text-gold\/70 {
-  color: hsl(var(--gold) / .7);
 }
 
 .underline-offset-4 {
@@ -1488,6 +1497,10 @@ body {
   background-color: hsl(var(--destructive) / .9);
 }
 
+.hover\:bg-gold\/90:hover {
+  background-color: hsl(var(--gold) / .9);
+}
+
 .hover\:bg-muted:hover {
   background-color: hsl(var(--muted));
 }
@@ -1496,16 +1509,8 @@ body {
   background-color: hsl(var(--muted) / .3);
 }
 
-.hover\:bg-plum\/90:hover {
-  background-color: hsl(var(--plum) / .9);
-}
-
 .hover\:bg-secondary\/80:hover {
   background-color: hsl(var(--secondary) / .8);
-}
-
-.hover\:bg-gold\/90:hover {
-  background-color: hsl(var(--gold) / .9);
 }
 
 .hover\:text-accent-foreground:hover {
@@ -1742,6 +1747,21 @@ body {
     padding-bottom: 8rem;
   }
 
+  .md\:px-8 {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .md\:px-4 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .md\:py-14 {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
   .md\:pb-20 {
     padding-bottom: 5rem;
   }
@@ -1804,9 +1824,18 @@ body {
     font-size: 1.25rem;
     line-height: 1.75rem;
   }
+
+  .md\:text-base {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
 }
 
 @media (min-width: 1024px) {
+  .lg\:mt-0 {
+    margin-top: 0;
+  }
+
   .lg\:grid-cols-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -1835,6 +1864,11 @@ body {
   .lg\:py-32 {
     padding-top: 8rem;
     padding-bottom: 8rem;
+  }
+
+  .lg\:px-10 {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
   }
 
   .lg\:pt-6 {

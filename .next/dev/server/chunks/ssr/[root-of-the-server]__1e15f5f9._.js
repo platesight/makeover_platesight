@@ -59,14 +59,22 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$sections$2f$co
 ;
 ;
 const metadata = {
-    title: "Contact | Platesight",
-    description: "Tell us about your restaurant. We'll show you how AR menus and a high-performance website can increase orders."
+    title: "Contact",
+    description: "Tell us about your restaurant. We'll show you how AR menus and a high-performance website can increase orders. No commitment, no sales pitch.",
+    openGraph: {
+        title: "Contact | Platesight",
+        description: "Tell us about your restaurant. We'll show you how AR menus and a high-performance website can increase orders.",
+        url: "/contact"
+    },
+    alternates: {
+        canonical: "/contact"
+    }
 };
 function ContactPage() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["Fragment"], {
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$sections$2f$contact$2d$form$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["ContactForm"], {}, void 0, false, {
             fileName: "[project]/app/contact/page.tsx",
-            lineNumber: 12,
+            lineNumber: 20,
             columnNumber: 13
         }, this)
     }, void 0, false);

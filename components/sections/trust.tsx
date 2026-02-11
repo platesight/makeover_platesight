@@ -4,12 +4,6 @@ import { motion } from "framer-motion";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 
-const stats = [
-    { label: "Lighthouse Score", value: "95+" },
-    { label: "Load Time", value: "<1s" },
-    { label: "Client Retention", value: "100%" },
-    { label: "Projects Delivered", value: "5+" },
-];
 
 const values = [
     {
@@ -62,27 +56,6 @@ export function Trust() {
                         familiar feel extraordinary.&rdquo;
                     </p>
                 </motion.blockquote>
-
-                {/* Stats */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border/40 border border-border/40 rounded-xl overflow-hidden mb-16 md:mb-24">
-                    {stats.map((stat, index) => (
-                        <motion.div
-                            key={stat.label}
-                            initial={{ opacity: 0, y: 16 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.4, delay: index * 0.08 }}
-                            viewport={{ once: true }}
-                            className="flex flex-col items-center justify-center bg-background p-8 md:p-10 text-center"
-                        >
-                            <span className="text-3xl md:text-4xl font-bold text-foreground font-serif">
-                                {stat.value}
-                            </span>
-                            <span className="mt-2 text-xs text-muted-foreground font-medium uppercase tracking-widest">
-                                {stat.label}
-                            </span>
-                        </motion.div>
-                    ))}
-                </div>
 
                 {/* Values */}
                 <div>

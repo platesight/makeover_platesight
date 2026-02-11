@@ -12,7 +12,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$
 ;
 function Container({ children, className, ...props }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("mx-auto w-full max-w-7xl px-4 md:px-6 lg:px-8", className),
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("mx-auto w-full max-w-7xl px-6 md:px-8 lg:px-10", className),
         ...props,
         children: children
     }, void 0, false, {
@@ -181,7 +181,7 @@ function Portfolio() {
                             viewport: {
                                 once: true
                             },
-                            className: "group block py-10 md:py-12 border-b border-border/40 first:border-t transition-colors hover:bg-muted/30",
+                            className: "group block py-10 md:py-14 px-2 md:px-4 border-b border-border/40 first:border-t transition-colors hover:bg-muted/30 rounded-lg",
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 lg:gap-12",
                                 children: [
@@ -214,7 +214,7 @@ function Portfolio() {
                                                 columnNumber: 37
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                className: "text-muted-foreground leading-relaxed text-sm max-w-lg mb-4",
+                                                className: "text-muted-foreground leading-relaxed text-sm md:text-base max-w-lg mb-5",
                                                 children: project.description
                                             }, void 0, false, {
                                                 fileName: "[project]/components/sections/portfolio.tsx",
@@ -243,7 +243,7 @@ function Portfolio() {
                                         columnNumber: 33
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "flex gap-8 lg:gap-12 lg:pt-6",
+                                        className: "flex gap-10 lg:gap-12 lg:pt-6 mt-4 lg:mt-0",
                                         children: project.stats.map((stat)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "text-center",
                                                 children: [

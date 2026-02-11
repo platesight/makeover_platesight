@@ -21,7 +21,7 @@ export function Header() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     return (
-        <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-lg transition-colors">
+        <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/50 backdrop-blur-lg transition-colors">
             <div className="container flex h-16 items-center justify-between">
                 <Link href="/" className="mr-6 flex items-center space-x-2">
                     <span className="text-lg font-bold tracking-tight text-foreground">

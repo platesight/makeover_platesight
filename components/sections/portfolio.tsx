@@ -61,7 +61,7 @@ export function Portfolio() {
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5, delay: index * 0.1 }}
                             viewport={{ once: true }}
-                            className="group block py-10 md:py-12 border-b border-border/40 first:border-t transition-colors hover:bg-muted/30"
+                            className="group block py-10 md:py-14 px-2 md:px-4 border-b border-border/40 first:border-t transition-colors hover:bg-muted/30 rounded-lg"
                         >
                             <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 lg:gap-12">
                                 {/* Left */}
@@ -75,7 +75,7 @@ export function Portfolio() {
                                         <ArrowUpRight className="h-5 w-5 text-muted-foreground/30 transition-all duration-200 group-hover:text-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                                     </h2>
 
-                                    <p className="text-muted-foreground leading-relaxed text-sm max-w-lg mb-4">
+                                    <p className="text-muted-foreground leading-relaxed text-sm md:text-base max-w-lg mb-5">
                                         {project.description}
                                     </p>
 
@@ -93,7 +93,7 @@ export function Portfolio() {
                                 </div>
 
                                 {/* Right stats */}
-                                <div className="flex gap-8 lg:gap-12 lg:pt-6">
+                                <div className="flex gap-10 lg:gap-12 lg:pt-6 mt-4 lg:mt-0">
                                     {project.stats.map((stat) => (
                                         <div key={stat.label} className="text-center">
                                             <span className="text-2xl font-bold text-foreground block">
