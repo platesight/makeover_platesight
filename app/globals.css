@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 300 10% 8%;
+
+    --card: 300 5% 97%;
+    --card-foreground: 300 10% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 300 10% 8%;
+
+    --primary: 315 40% 22%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 300 5% 95%;
+    --secondary-foreground: 300 10% 8%;
+
+    --muted: 300 5% 95%;
+    --muted-foreground: 300 5% 42%;
+
+    --accent: 300 5% 95%;
+    --accent-foreground: 300 10% 8%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 300 5% 88%;
+    --input: 300 5% 88%;
+    --ring: 315 40% 22%;
+
+    --radius: 0.625rem;
+
+    /* Brand palette — from logo */
+    --plum: 315 40% 22%;
+    --gold: 43 72% 52%;
+  }
+
+  .dark {
+    --background: 300 15% 5%;
+    --foreground: 40 20% 93%;
+
+    --card: 300 12% 8%;
+    --card-foreground: 40 20% 93%;
+
+    --popover: 300 15% 5%;
+    --popover-foreground: 40 20% 93%;
+
+    --primary: 43 72% 52%;
+    --primary-foreground: 300 15% 5%;
+
+    --secondary: 300 10% 12%;
+    --secondary-foreground: 40 20% 93%;
+
+    --muted: 300 10% 12%;
+    --muted-foreground: 300 5% 55%;
+
+    --accent: 300 10% 12%;
+    --accent-foreground: 40 20% 93%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 300 8% 15%;
+    --input: 300 8% 15%;
+    --ring: 43 72% 52%;
+
+    --plum: 315 45% 55%;
+    --gold: 43 72% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background: hsl(var(--gold) / 0.2);
+    color: inherit;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/15 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/30;
+  }
+}
