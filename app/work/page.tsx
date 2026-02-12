@@ -3,11 +3,13 @@ import { Cta } from "@/components/sections/cta";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Selected Work",
-    description: "See how Platesight transforms restaurants with AR menus and high-performance websites. Real projects, real results.",
+    title: "Portfolio — AR Menu & 3D Website Projects",
+    description:
+        "Explore PlateSight's portfolio of AR menu integrations, 3D website experiences, and high-performance restaurant websites. Real projects with measurable results.",
     openGraph: {
-        title: "Selected Work | Platesight",
-        description: "See how Platesight transforms restaurants with AR menus and high-performance websites. Real projects, real results.",
+        title: "Portfolio — AR Menu & 3D Website Projects | PlateSight",
+        description:
+            "AR menu integrations, 3D website experiences, and high-performance restaurant websites. Real projects, real results.",
         url: "/work",
     },
     alternates: {

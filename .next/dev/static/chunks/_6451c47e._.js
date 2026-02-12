@@ -173,13 +173,19 @@ function Hero() {
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
                         className: "text-5xl md:text-7xl lg:text-8xl font-serif tracking-tight text-foreground leading-[0.95] mb-8",
                         children: [
-                            "Menus that",
+                            "AR Menus & 3D",
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                                 fileName: "[project]/components/sections/hero.tsx",
                                 lineNumber: 22,
                                 columnNumber: 25
                             }, this),
-                            "feel real."
+                            "Websites for",
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
+                                fileName: "[project]/components/sections/hero.tsx",
+                                lineNumber: 24,
+                                columnNumber: 25
+                            }, this),
+                            "Restaurants."
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/sections/hero.tsx",
@@ -188,10 +194,10 @@ function Hero() {
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                         className: "max-w-lg mx-auto text-lg md:text-xl text-muted-foreground leading-relaxed mb-10",
-                        children: "We build AR-powered websites that let your customers see dishes in 3D before they order. Premium digital experiences for restaurants."
+                        children: "We build interactive, AR-powered websites that let your customers see dishes in 3D before they order. Immersive digital experiences for restaurants and cafes across India."
                     }, void 0, false, {
                         fileName: "[project]/components/sections/hero.tsx",
-                        lineNumber: 26,
+                        lineNumber: 28,
                         columnNumber: 21
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -210,18 +216,18 @@ function Hero() {
                                             className: "ml-2 h-4 w-4"
                                         }, void 0, false, {
                                             fileName: "[project]/components/sections/hero.tsx",
-                                            lineNumber: 35,
+                                            lineNumber: 37,
                                             columnNumber: 33
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/sections/hero.tsx",
-                                    lineNumber: 33,
+                                    lineNumber: 35,
                                     columnNumber: 29
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/components/sections/hero.tsx",
-                                lineNumber: 32,
+                                lineNumber: 34,
                                 columnNumber: 25
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -234,18 +240,18 @@ function Hero() {
                                     children: "Book a demo"
                                 }, void 0, false, {
                                     fileName: "[project]/components/sections/hero.tsx",
-                                    lineNumber: 39,
+                                    lineNumber: 41,
                                     columnNumber: 29
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/components/sections/hero.tsx",
-                                lineNumber: 38,
+                                lineNumber: 40,
                                 columnNumber: 25
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/sections/hero.tsx",
-                        lineNumber: 31,
+                        lineNumber: 33,
                         columnNumber: 21
                     }, this)
                 ]
@@ -294,20 +300,20 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$section$
 ;
 const features = [
     {
-        title: "AR Menus",
-        desc: "Point your camera, see the dish. No app needed."
+        title: "AR Menu Website",
+        desc: "Point your camera, see the dish in 3D. No app download needed."
     },
     {
         title: "Performance",
-        desc: "Sub-second load times. 95+ Lighthouse scores."
+        desc: "Sub-second load times. 95+ Lighthouse scores on every site."
     },
     {
-        title: "SEO Ready",
-        desc: "Built to rank for local search."
+        title: "SEO Optimized",
+        desc: "Built to rank for local and national search queries."
     },
     {
-        title: "3D Assets",
-        desc: "Production-grade models on any device."
+        title: "3D Visualization",
+        desc: "Production-grade 3D models that run smoothly on any device."
     }
 ];
 function SplitSection() {
@@ -322,13 +328,13 @@ function SplitSection() {
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
                                 className: "text-3xl md:text-4xl font-serif tracking-tight text-foreground leading-tight mb-6",
                                 children: [
-                                    "Built for growth",
+                                    "Interactive Web Experiences",
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                                         fileName: "[project]/components/sections/split-section.tsx",
                                         lineNumber: 37,
                                         columnNumber: 29
                                     }, this),
-                                    "and speed."
+                                    "Built for Growth."
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/sections/split-section.tsx",
@@ -337,7 +343,7 @@ function SplitSection() {
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                 className: "text-lg text-muted-foreground leading-relaxed mb-10",
-                                children: "Most restaurant websites are static brochures. We build engines that convert traffic into covers."
+                                children: "Most restaurant websites are static brochures. We build modern, performance-driven websites that convert traffic into orders."
                             }, void 0, false, {
                                 fileName: "[project]/components/sections/split-section.tsx",
                                 lineNumber: 40,
@@ -511,7 +517,7 @@ function DemoBlock() {
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
                     className: "text-2xl md:text-3xl font-serif tracking-tight mb-16",
-                    children: "How it works"
+                    children: "How AR Menus Work"
                 }, void 0, false, {
                     fileName: "[project]/components/sections/demo-block.tsx",
                     lineNumber: 17,
@@ -890,7 +896,7 @@ function Cta() {
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                             className: "mb-4 text-lg text-muted-foreground leading-relaxed",
-                            children: "Tell us about your restaurant. We'll show you how AR and a fast website can increase orders."
+                            children: "Tell us about your restaurant. We'll show you how an AR menu website and immersive 3D experiences can increase orders and engagement."
                         }, void 0, false, {
                             fileName: "[project]/components/sections/cta.tsx",
                             lineNumber: 18,
@@ -898,7 +904,7 @@ function Cta() {
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                             className: "mb-10 text-sm text-muted-foreground/70",
-                            children: "No commitment. No sales pitch. Just a clear plan."
+                            children: "No commitment. No sales pitch. Free consultation for restaurants across India."
                         }, void 0, false, {
                             fileName: "[project]/components/sections/cta.tsx",
                             lineNumber: 21,

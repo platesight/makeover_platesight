@@ -89,7 +89,7 @@ const values = [
 ];
 function Trust() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$section$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Section"], {
-        className: "pt-32 pb-16 md:pt-48 md:pb-20",
+        className: "pt-24 pb-12 md:pt-48 md:pb-20",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$container$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Container"], {
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].div, {
@@ -104,18 +104,18 @@ function Trust() {
                     transition: {
                         duration: 0.5
                     },
-                    className: "mb-16 md:mb-24 text-center",
+                    className: "mb-10 md:mb-24 text-center",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
-                            className: "mb-4 text-4xl font-serif tracking-tight text-foreground sm:text-5xl md:text-6xl",
+                            className: "mb-3 md:mb-4 text-3xl font-serif tracking-tight text-foreground sm:text-4xl md:text-6xl",
                             children: [
-                                "The studio behind",
+                                "About PlateSight",
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                                     fileName: "[project]/components/sections/trust.tsx",
                                     lineNumber: 36,
                                     columnNumber: 25
                                 }, this),
-                                "the screen"
+                                "Studio"
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/sections/trust.tsx",
@@ -123,8 +123,8 @@ function Trust() {
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                            className: "max-w-xl mx-auto text-lg text-muted-foreground leading-relaxed",
-                            children: "Platesight is an AR-first digital studio. We design and build immersive web experiences for restaurants and food brands."
+                            className: "max-w-xl mx-auto text-base md:text-lg text-muted-foreground leading-relaxed",
+                            children: "PlateSight is an AR-first digital studio based in Pune and Sambhaji Nagar, India. We design and build immersive web experiences for restaurants, cafes, and local businesses."
                         }, void 0, false, {
                             fileName: "[project]/components/sections/trust.tsx",
                             lineNumber: 39,
@@ -151,9 +151,9 @@ function Trust() {
                     viewport: {
                         once: true
                     },
-                    className: "border-l-2 border-gold/40 pl-6 md:pl-8 mb-16 md:mb-24 max-w-2xl mx-auto",
+                    className: "border-l-2 border-gold/40 pl-5 md:pl-8 mb-12 md:mb-24 max-w-2xl mx-auto",
                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                        className: "text-xl md:text-2xl font-serif text-foreground leading-relaxed",
+                        className: "text-lg md:text-2xl font-serif text-foreground leading-relaxed",
                         children: "“Technology should feel invisible. The best digital experiences don't ask customers to learn something new — they make the familiar feel extraordinary.”"
                     }, void 0, false, {
                         fileName: "[project]/components/sections/trust.tsx",
@@ -193,7 +193,7 @@ function Trust() {
                                     viewport: {
                                         once: true
                                     },
-                                    className: "py-8 md:pr-8 md:border-r border-b md:border-b-0 border-border/40 last:border-r-0 last:border-b-0",
+                                    className: "py-6 md:py-8 md:pr-8 md:border-r border-b md:border-b-0 border-border/40 last:border-r-0 last:border-b-0",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
                                             className: "font-medium text-foreground mb-2",
@@ -336,15 +336,15 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$section$
 ;
 function Cta() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$section$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Section"], {
-        className: "py-24 md:py-32",
+        className: "py-16 md:py-32",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$container$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Container"], {
             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "border-t border-border/40 pt-16 md:pt-24",
+                className: "border-t border-border/40 pt-12 md:pt-24",
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "max-w-2xl mx-auto text-center",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                            className: "mb-6 text-3xl md:text-4xl font-serif tracking-tight text-foreground leading-tight",
+                            className: "mb-4 md:mb-6 text-2xl md:text-4xl font-serif tracking-tight text-foreground leading-tight",
                             children: "Ready to start?"
                         }, void 0, false, {
                             fileName: "[project]/components/sections/cta.tsx",
@@ -352,16 +352,16 @@ function Cta() {
                             columnNumber: 25
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                            className: "mb-4 text-lg text-muted-foreground leading-relaxed",
-                            children: "Tell us about your restaurant. We'll show you how AR and a fast website can increase orders."
+                            className: "mb-3 md:mb-4 text-base md:text-lg text-muted-foreground leading-relaxed",
+                            children: "Tell us about your restaurant. We'll show you how an AR menu website and immersive 3D experiences can increase orders and engagement."
                         }, void 0, false, {
                             fileName: "[project]/components/sections/cta.tsx",
                             lineNumber: 18,
                             columnNumber: 25
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                            className: "mb-10 text-sm text-muted-foreground/70",
-                            children: "No commitment. No sales pitch. Just a clear plan."
+                            className: "mb-8 md:mb-10 text-sm text-muted-foreground/70",
+                            children: "No commitment. No sales pitch. Free consultation for restaurants across India."
                         }, void 0, false, {
                             fileName: "[project]/components/sections/cta.tsx",
                             lineNumber: 21,
@@ -370,7 +370,7 @@ function Cta() {
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
                             variant: "default",
                             size: "lg",
-                            className: "h-12 px-8 text-base rounded-full",
+                            className: "h-14 sm:h-12 px-8 text-base rounded-full w-full sm:w-auto",
                             asChild: true,
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                 href: "/contact",

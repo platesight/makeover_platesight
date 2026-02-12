@@ -5,13 +5,14 @@ import { cn } from "@/lib/utils";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { ThemeProvider } from "@/components/theme-provider";
+import { JsonLd } from "@/components/seo/json-ld";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
 
 const SITE_URL = "https://platesight.in";
-const SITE_NAME = "Platesight";
+const SITE_NAME = "PlateSight";
 
 export const viewport: Viewport = {
     themeColor: [
@@ -25,26 +26,35 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
     title: {
-        default: "Platesight — AR Menus & Premium Websites for Restaurants",
-        template: "%s | Platesight",
+        default: "AR & 3D Website Development for Restaurants | PlateSight",
+        template: "%s | PlateSight",
     },
     description:
-        "Platesight builds augmented-reality menus and high-performance websites for restaurants and food brands. 3D dish previews, lightning-fast pages, and real results.",
+        "Affordable AR, 3D and SEO-powered websites for restaurants and local businesses in Pune & India. Immersive, fast, and conversion-focused web experiences by PlateSight.",
     keywords: [
-        "AR menus",
+        "AR Website",
+        "3D Website",
+        "Restaurant Website Maker",
+        "Web Development India",
+        "Affordable Website India",
+        "AR Menu Website",
+        "3D Food Visualization",
+        "Cafe Website Design",
+        "SEO for Restaurants",
+        "Interactive Website India",
+        "NextJS Web Agency",
+        "Pune Website Developer",
+        "Sambhaji Nagar Web Developer",
+        "AR Website Pune",
+        "Restaurant Website Pune",
         "augmented reality menu",
-        "restaurant websites",
         "3D food menu",
         "restaurant technology",
-        "food brand website",
-        "3D visualization restaurant",
-        "web development restaurant",
-        "platesight",
-        "AR menu India",
+        "PlateSight",
     ],
-    authors: [{ name: "Platesight", url: SITE_URL }],
-    creator: "Platesight",
-    publisher: "Platesight",
+    authors: [{ name: "PlateSight", url: SITE_URL }],
+    creator: "PlateSight",
+    publisher: "PlateSight",
     robots: {
         index: true,
         follow: true,
@@ -61,23 +71,23 @@ export const metadata: Metadata = {
         locale: "en_IN",
         url: SITE_URL,
         siteName: SITE_NAME,
-        title: "Platesight — AR Menus & Premium Websites for Restaurants",
+        title: "AR & 3D Website Development for Restaurants | PlateSight",
         description:
-            "We build augmented-reality menus and high-performance websites for restaurants and food brands. 3D dish previews your customers can see before they order.",
+            "PlateSight builds affordable AR menus, 3D product visualization, and SEO-optimized websites for restaurants and local businesses in Pune, Sambhaji Nagar & across India.",
         images: [
             {
                 url: "/og-image.png",
                 width: 1200,
                 height: 630,
-                alt: "Platesight — AR Menus & Premium Websites",
+                alt: "PlateSight — AR & 3D Website Development for Restaurants",
             },
         ],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Platesight — AR Menus & Premium Websites for Restaurants",
+        title: "AR & 3D Website Development for Restaurants | PlateSight",
         description:
-            "We build AR menus and high-performance websites for restaurants. 3D dish previews your customers can see before they order.",
+            "Affordable AR menus, 3D websites, and SEO-powered web development for restaurants and local businesses. By PlateSight.",
         images: ["/og-image.png"],
     },
     icons: {
@@ -108,6 +118,7 @@ export default function RootLayout({
                     enableSystem
                     disableTransitionOnChange={false}
                 >
+                    <JsonLd />
                     <Header />
                     <main className="flex-1 relative">{children}</main>
                     <Footer />

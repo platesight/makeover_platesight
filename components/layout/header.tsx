@@ -3,17 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const navigation = [
-    { name: "Home", href: "/" },
-    { name: "Services", href: "/services" },
-    { name: "Work", href: "/work" },
-    { name: "About", href: "/about" },
-    { name: "Contact", href: "/contact" },
+    { name: "Home", href: "/", highlight: false },
+    { name: "Services", href: "/services", highlight: false },
+    { name: "Work", href: "/work", highlight: false },
+    { name: "About", href: "/about", highlight: false },
+    { name: "Contact", href: "/contact", highlight: false },
+    { name: "Live Demo", href: "/demo", highlight: true },
 ];
 
 export function Header() {
@@ -22,41 +23,55 @@ export function Header() {
 
     return (
         <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/50 backdrop-blur-lg transition-colors">
-            <div className="container flex h-16 items-center justify-between">
+            <div className="container flex h-14 md:h-16 items-center justify-between">
                 <Link href="/" className="mr-6 flex items-center space-x-2">
                     <span className="text-lg font-bold tracking-tight text-foreground">
                         Platesight
                     </span>
                 </Link>
                 <div className="hidden md:flex md:gap-x-8">
-                    {navigation.map((item) => (
-                        <Link
-                            key={item.name}
-                            href={item.href}
-                            className={cn(
-                                "relative text-sm transition-colors duration-200 hover:text-foreground",
-                                pathname === item.href
-                                    ? "text-gold font-medium"
-                                    : "text-muted-foreground"
-                            )}
-                        >
-                            {item.name}
-                        </Link>
-                    ))}
+                    {navigation.map((item) =>
+                        item.highlight ? (
+                            <Link
+                                key={item.name}
+                                href={item.href}
+                                className={cn(
+                                    "relative text-sm font-medium transition-all duration-200 px-3 py-1 rounded-full border border-gold/30 bg-gold/10 text-gold hover:bg-gold/20 hover:border-gold/50 flex items-center gap-1.5",
+                                    pathname === item.href && "bg-gold/20 border-gold/50"
+                                )}
+                            >
+                                <Sparkles className="h-3 w-3" />
+                                {item.name}
+                            </Link>
+                        ) : (
+                            <Link
+                                key={item.name}
+                                href={item.href}
+                                className={cn(
+                                    "relative text-sm transition-colors duration-200 hover:text-foreground",
+                                    pathname === item.href
+                                        ? "text-gold font-medium"
+                                        : "text-muted-foreground"
+                                )}
+                            >
+                                {item.name}
+                            </Link>
+                        )
+                    )}
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 md:gap-3">
                     <ThemeToggle />
                     <div className="flex md:hidden">
                         <button
                             type="button"
-                            className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-muted-foreground hover:text-foreground transition-colors"
+                            className="inline-flex items-center justify-center rounded-md p-3 min-h-[44px] min-w-[44px] text-muted-foreground hover:text-foreground active:bg-muted/50 transition-colors"
                             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                         >
                             <span className="sr-only">Open main menu</span>
                             {mobileMenuOpen ? (
-                                <X className="h-5 w-5" aria-hidden="true" />
+                                <X className="h-6 w-6" aria-hidden="true" />
                             ) : (
-                                <Menu className="h-5 w-5" aria-hidden="true" />
+                                <Menu className="h-6 w-6" aria-hidden="true" />
                             )}
                         </button>
                     </div>
@@ -71,19 +86,22 @@ export function Header() {
                         exit={{ opacity: 0, height: 0 }}
                         className="md:hidden border-b border-border/40 bg-background"
                     >
-                        <div className="space-y-1 px-4 pb-3 pt-2">
+                        <div className="space-y-1 px-4 pb-4 pt-3">
                             {navigation.map((item) => (
                                 <Link
                                     key={item.name}
                                     href={item.href}
                                     className={cn(
-                                        "block px-3 py-2 text-base rounded-md transition-colors",
-                                        pathname === item.href
-                                            ? "bg-gold/10 text-gold font-medium"
-                                            : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                                        "block px-4 py-3 min-h-[44px] text-base rounded-lg transition-colors flex items-center",
+                                        item.highlight
+                                            ? "text-gold font-medium border border-gold/30 bg-gold/10 gap-2.5"
+                                            : pathname === item.href
+                                                ? "bg-gold/10 text-gold font-medium"
+                                                : "text-muted-foreground hover:bg-muted active:bg-muted/70 hover:text-foreground"
                                     )}
                                     onClick={() => setMobileMenuOpen(false)}
                                 >
+                                    {item.highlight && <Sparkles className="h-4 w-4" />}
                                     {item.name}
                                 </Link>
                             ))}

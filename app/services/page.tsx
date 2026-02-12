@@ -3,11 +3,13 @@ import { Cta } from "@/components/sections/cta";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Services",
-    description: "AR menus, high-performance websites, SEO optimization, and 3D product visualization for restaurants and food brands.",
+    title: "Services — AR Menus, 3D Websites, SEO & Web Development",
+    description:
+        "Interactive AR menu development, 3D website experiences, SEO optimization, and custom Next.js web development for restaurants and local businesses. Starting at ₹999.",
     openGraph: {
-        title: "Services | Platesight",
-        description: "AR menus, high-performance websites, SEO optimization, and 3D product visualization for restaurants and food brands.",
+        title: "Services — AR Menus, 3D Websites, SEO & Web Development | PlateSight",
+        description:
+            "Interactive AR menu development, 3D website experiences, SEO optimization, and custom web development for restaurants. Starting at ₹999.",
         url: "/services",
     },
     alternates: {

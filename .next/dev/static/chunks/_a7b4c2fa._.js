@@ -256,7 +256,7 @@ function ContactForm() {
         window.open(whatsappUrl, "_blank");
     };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$section$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Section"], {
-        className: "pt-32 pb-16 md:pt-48 md:pb-20",
+        className: "pt-24 pb-12 md:pt-48 md:pb-20",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$container$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Container"], {
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].div, {
@@ -271,10 +271,10 @@ function ContactForm() {
                     transition: {
                         duration: 0.5
                     },
-                    className: "mb-16 md:mb-20 text-center",
+                    className: "mb-10 md:mb-20 text-center",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
-                            className: "mb-4 text-4xl font-serif tracking-tight text-foreground sm:text-5xl md:text-6xl",
+                            className: "mb-3 md:mb-4 text-3xl font-serif tracking-tight text-foreground sm:text-4xl md:text-6xl",
                             children: "Let's talk"
                         }, void 0, false, {
                             fileName: "[project]/components/sections/contact-form.tsx",
@@ -282,7 +282,7 @@ function ContactForm() {
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                            className: "max-w-xl mx-auto text-lg text-muted-foreground",
+                            className: "max-w-xl mx-auto text-base md:text-lg text-muted-foreground",
                             children: "Tell us about your restaurant. We'll put together a clear plan — no sales pitch, no pressure."
                         }, void 0, false, {
                             fileName: "[project]/components/sections/contact-form.tsx",
@@ -312,7 +312,7 @@ function ContactForm() {
                     },
                     className: "max-w-2xl mx-auto",
                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "rounded-xl border border-border bg-card p-8 md:p-10",
+                        className: "rounded-xl border border-border bg-card p-5 sm:p-8 md:p-10",
                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
                             onSubmit: handleSubmit,
                             className: "space-y-6",
@@ -429,7 +429,7 @@ function ContactForm() {
                                             children: interestOptions.map((option)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                     type: "button",
                                                     onClick: ()=>toggleInterest(option),
-                                                    className: `rounded-full border px-4 py-2 text-sm transition-colors ${interests.includes(option) ? "border-gold/30 bg-gold/10 text-gold" : "border-border text-muted-foreground hover:border-foreground/20 hover:text-foreground"}`,
+                                                    className: `rounded-full border px-4 py-2.5 text-sm min-h-[44px] transition-colors ${interests.includes(option) ? "border-gold/30 bg-gold/10 text-gold" : "border-border text-muted-foreground hover:border-foreground/20 hover:text-foreground active:bg-muted/50"}`,
                                                     children: option
                                                 }, option, false, {
                                                     fileName: "[project]/components/sections/contact-form.tsx",
@@ -490,7 +490,7 @@ function ContactForm() {
                                     variant: "default",
                                     size: "lg",
                                     type: "submit",
-                                    className: "w-full h-12 text-base rounded-full",
+                                    className: "w-full h-14 sm:h-12 text-base rounded-full",
                                     children: "Send via WhatsApp"
                                 }, void 0, false, {
                                     fileName: "[project]/components/sections/contact-form.tsx",
@@ -510,7 +510,7 @@ function ContactForm() {
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                             className: "text-xs text-muted-foreground/60",
-                                            children: "We respond within 24 hours · hello@platesight.in"
+                                            children: "We respond within 24 hours · platesight@gmail.com"
                                         }, void 0, false, {
                                             fileName: "[project]/components/sections/contact-form.tsx",
                                             lineNumber: 160,

@@ -3,11 +3,13 @@ import { Cta } from "@/components/sections/cta";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "About the Studio",
-    description: "Platesight is an AR-first digital studio. We design immersive web experiences for restaurants, cafés, and food brands.",
+    title: "About PlateSight — AR & 3D Web Development Studio",
+    description:
+        "PlateSight is an AR-first web development studio based in Pune, India. We design immersive 3D and AR-powered websites for restaurants, cafés, and local businesses.",
     openGraph: {
-        title: "About the Studio | Platesight",
-        description: "Platesight is an AR-first digital studio. We design immersive web experiences for restaurants, cafés, and food brands.",
+        title: "About PlateSight — AR & 3D Web Development Studio",
+        description:
+            "AR-first web development studio based in Pune, India. Immersive 3D and AR-powered websites for restaurants and local businesses.",
         url: "/about",
     },
     alternates: {

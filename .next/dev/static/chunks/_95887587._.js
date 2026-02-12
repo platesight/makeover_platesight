@@ -149,8 +149,8 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2
 const services = [
     {
         number: "01",
-        title: "Augmented Reality Menus",
-        description: "Customers preview dishes in photorealistic 3D from their phone. No app downloads — just point, view, and decide.",
+        title: "AR Menu Website Development",
+        description: "Customers preview dishes in photorealistic 3D from their phone. No app downloads — just point, view, and decide. The most interactive AR menu website experience in India.",
         highlights: [
             "No app download required",
             "Works on any smartphone",
@@ -160,21 +160,21 @@ const services = [
     },
     {
         number: "02",
-        title: "High-Performance Websites",
-        description: "Fast-loading, conversion-focused websites. Every page scores 95+ on Lighthouse. Clean code, no templates.",
+        title: "Custom Web Development",
+        description: "Fast-loading, conversion-focused restaurant websites built with Next.js. Every page scores 95+ on Lighthouse. Modern, responsive, and affordable.",
         highlights: [
             "95+ Lighthouse score",
             "Mobile-first responsive",
             "SEO-ready structure",
-            "Custom design"
+            "Custom design — no templates"
         ]
     },
     {
         number: "03",
-        title: "SEO & Speed Optimization",
-        description: "We optimize site structure, metadata, Core Web Vitals, and local search to drive organic traffic that converts.",
+        title: "SEO & Performance Optimization",
+        description: "We optimize site structure, metadata, Core Web Vitals, and local search to help restaurants rank higher on Google in Pune, Sambhaji Nagar, and across India.",
         highlights: [
-            "Local search optimization",
+            "Local SEO for restaurants",
             "Core Web Vitals tuning",
             "Schema markup setup",
             "Monthly performance reports"
@@ -183,9 +183,9 @@ const services = [
     {
         number: "04",
         title: "3D Product Visualization",
-        description: "Interactive 3D models embedded directly into your website. Customers explore products from every angle.",
+        description: "Interactive 3D food visualization embedded directly into your website. Customers explore dishes and products from every angle — immersive and lightweight.",
         highlights: [
-            "Photorealistic rendering",
+            "Photorealistic 3D rendering",
             "No plugins needed",
             "Lightweight WebGL models",
             "Cross-device compatible"
@@ -194,7 +194,7 @@ const services = [
 ];
 function Services() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$section$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Section"], {
-        className: "pt-32 pb-16 md:pt-48 md:pb-20",
+        className: "pt-24 pb-12 md:pt-48 md:pb-20",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$container$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Container"], {
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].div, {
@@ -209,19 +209,19 @@ function Services() {
                     transition: {
                         duration: 0.5
                     },
-                    className: "mb-16 md:mb-24 text-center",
+                    className: "mb-10 md:mb-24 text-center",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
-                            className: "mb-4 text-4xl font-serif tracking-tight text-foreground sm:text-5xl md:text-6xl",
-                            children: "What we build"
+                            className: "mb-3 md:mb-4 text-3xl font-serif tracking-tight text-foreground sm:text-4xl md:text-6xl",
+                            children: "Our Services"
                         }, void 0, false, {
                             fileName: "[project]/components/sections/services.tsx",
                             lineNumber: 48,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                            className: "max-w-xl mx-auto text-lg text-muted-foreground",
-                            children: "Four capabilities, one studio. Every detail engineered for performance."
+                            className: "max-w-xl mx-auto text-base md:text-lg text-muted-foreground",
+                            children: "AR menus, 3D websites, SEO, and custom web development — all from one studio."
                         }, void 0, false, {
                             fileName: "[project]/components/sections/services.tsx",
                             lineNumber: 51,
@@ -251,7 +251,7 @@ function Services() {
                             viewport: {
                                 once: true
                             },
-                            className: "grid md:grid-cols-[auto_1fr_1fr] gap-6 md:gap-12 py-10 border-b border-border/40 first:border-t",
+                            className: "grid md:grid-cols-[auto_1fr_1fr] gap-4 md:gap-12 py-8 md:py-10 border-b border-border/40 first:border-t",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                     className: "text-xs font-mono text-gold/70 mt-1",
@@ -290,10 +290,10 @@ function Services() {
                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
                                         className: "space-y-2",
                                         children: service.highlights.map((highlight)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
-                                                className: "text-sm text-muted-foreground flex items-center gap-2",
+                                                className: "text-sm text-muted-foreground flex items-center gap-2 min-h-[28px]",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: "w-1 h-1 rounded-full bg-muted-foreground/30 shrink-0"
+                                                        className: "w-1.5 h-1.5 rounded-full bg-muted-foreground/30 shrink-0"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/sections/services.tsx",
                                                         lineNumber: 87,
@@ -355,7 +355,7 @@ function Services() {
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
                             variant: "default",
                             size: "lg",
-                            className: "h-12 px-8 text-base rounded-full",
+                            className: "h-14 sm:h-12 px-8 text-base rounded-full w-full sm:w-auto",
                             asChild: true,
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                 href: "/contact",
@@ -426,15 +426,15 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$section$
 ;
 function Cta() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$section$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Section"], {
-        className: "py-24 md:py-32",
+        className: "py-16 md:py-32",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$container$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Container"], {
             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "border-t border-border/40 pt-16 md:pt-24",
+                className: "border-t border-border/40 pt-12 md:pt-24",
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "max-w-2xl mx-auto text-center",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                            className: "mb-6 text-3xl md:text-4xl font-serif tracking-tight text-foreground leading-tight",
+                            className: "mb-4 md:mb-6 text-2xl md:text-4xl font-serif tracking-tight text-foreground leading-tight",
                             children: "Ready to start?"
                         }, void 0, false, {
                             fileName: "[project]/components/sections/cta.tsx",
@@ -442,16 +442,16 @@ function Cta() {
                             columnNumber: 25
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                            className: "mb-4 text-lg text-muted-foreground leading-relaxed",
-                            children: "Tell us about your restaurant. We'll show you how AR and a fast website can increase orders."
+                            className: "mb-3 md:mb-4 text-base md:text-lg text-muted-foreground leading-relaxed",
+                            children: "Tell us about your restaurant. We'll show you how an AR menu website and immersive 3D experiences can increase orders and engagement."
                         }, void 0, false, {
                             fileName: "[project]/components/sections/cta.tsx",
                             lineNumber: 18,
                             columnNumber: 25
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                            className: "mb-10 text-sm text-muted-foreground/70",
-                            children: "No commitment. No sales pitch. Just a clear plan."
+                            className: "mb-8 md:mb-10 text-sm text-muted-foreground/70",
+                            children: "No commitment. No sales pitch. Free consultation for restaurants across India."
                         }, void 0, false, {
                             fileName: "[project]/components/sections/cta.tsx",
                             lineNumber: 21,
@@ -460,7 +460,7 @@ function Cta() {
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
                             variant: "default",
                             size: "lg",
-                            className: "h-12 px-8 text-base rounded-full",
+                            className: "h-14 sm:h-12 px-8 text-base rounded-full w-full sm:w-auto",
                             asChild: true,
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                 href: "/contact",

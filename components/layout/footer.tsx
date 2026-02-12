@@ -3,38 +3,57 @@ import Link from "next/link";
 export function Footer() {
     return (
         <footer className="bg-background border-t border-border/60">
-            <div className="container py-16 md:py-20">
+            <div className="container py-12 md:py-20">
                 <div className="xl:grid xl:grid-cols-3 xl:gap-8">
                     <div className="space-y-4">
                         <Link href="/" className="text-lg font-bold tracking-tight text-foreground hover:opacity-70 transition-opacity">
-                            Platesight
+                            PlateSight
                         </Link>
                         <p className="text-sm leading-6 text-muted-foreground max-w-xs">
-                            AR-first digital studio for restaurants and food brands.
+                            AR & 3D website development for restaurants, cafes, and local businesses.
                         </p>
+                        <div className="text-sm text-muted-foreground space-y-1">
+                            <p>Pune & Sambhaji Nagar, India</p>
+                            <a
+                                href="https://wa.me/918669483266"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hover:text-foreground transition-colors inline-block min-h-[44px] flex items-center"
+                            >
+                                +91 8669483266 (WhatsApp)
+                            </a>
+                            <p>
+                                <a
+                                    href="mailto:platesight@gmail.com"
+                                    className="hover:text-foreground transition-colors min-h-[44px] inline-flex items-center"
+                                >
+                                    platesight@gmail.com
+                                </a>
+                            </p>
+                        </div>
                     </div>
-                    <div className="mt-16 grid grid-cols-2 gap-8 xl:col-span-2 xl:mt-0">
+                    <div className="mt-12 md:mt-16 grid grid-cols-2 gap-8 xl:col-span-2 xl:mt-0">
                         <div className="md:grid md:grid-cols-2 md:gap-8">
                             <div>
                                 <h3 className="text-sm font-semibold leading-6 text-foreground">Services</h3>
-                                <ul role="list" className="mt-6 space-y-3">
+                                <ul role="list" className="mt-4 md:mt-6 space-y-1 md:space-y-3">
                                     <li>
-                                        <Link href="/services" className="text-sm leading-6 text-muted-foreground hover:text-foreground transition-colors">
+                                        <Link href="/services" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
                                             AR Menus
                                         </Link>
                                     </li>
                                     <li>
-                                        <Link href="/services" className="text-sm leading-6 text-muted-foreground hover:text-foreground transition-colors">
+                                        <Link href="/services" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
                                             Web Development
                                         </Link>
                                     </li>
                                     <li>
-                                        <Link href="/services" className="text-sm leading-6 text-muted-foreground hover:text-foreground transition-colors">
+                                        <Link href="/services" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
                                             SEO
                                         </Link>
                                     </li>
                                     <li>
-                                        <Link href="/services" className="text-sm leading-6 text-muted-foreground hover:text-foreground transition-colors">
+                                        <Link href="/services" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
                                             3D Visualization
                                         </Link>
                                     </li>
@@ -42,19 +61,24 @@ export function Footer() {
                             </div>
                             <div className="mt-10 md:mt-0">
                                 <h3 className="text-sm font-semibold leading-6 text-foreground">Studio</h3>
-                                <ul role="list" className="mt-6 space-y-3">
+                                <ul role="list" className="mt-4 md:mt-6 space-y-1 md:space-y-3">
                                     <li>
-                                        <Link href="/work" className="text-sm leading-6 text-muted-foreground hover:text-foreground transition-colors">
+                                        <Link href="/work" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
                                             Work
                                         </Link>
                                     </li>
                                     <li>
-                                        <Link href="/about" className="text-sm leading-6 text-muted-foreground hover:text-foreground transition-colors">
+                                        <Link href="/demo" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
+                                            Live Demo
+                                        </Link>
+                                    </li>
+                                    <li>
+                                        <Link href="/about" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
                                             About
                                         </Link>
                                     </li>
                                     <li>
-                                        <Link href="/contact" className="text-sm leading-6 text-muted-foreground hover:text-foreground transition-colors">
+                                        <Link href="/contact" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
                                             Contact
                                         </Link>
                                     </li>
@@ -63,14 +87,14 @@ export function Footer() {
                         </div>
                         <div>
                             <h3 className="text-sm font-semibold leading-6 text-foreground">Legal</h3>
-                            <ul role="list" className="mt-6 space-y-3">
+                            <ul role="list" className="mt-4 md:mt-6 space-y-1 md:space-y-3">
                                 <li>
-                                    <Link href="#" className="text-sm leading-6 text-muted-foreground hover:text-foreground transition-colors">
+                                    <Link href="#" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
                                         Privacy Policy
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="#" className="text-sm leading-6 text-muted-foreground hover:text-foreground transition-colors">
+                                    <Link href="#" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
                                         Terms of Service
                                     </Link>
                                 </li>
@@ -78,9 +102,9 @@ export function Footer() {
                         </div>
                     </div>
                 </div>
-                <div className="mt-16 border-t border-border/40 pt-8">
+                <div className="mt-10 md:mt-16 border-t border-border/40 pt-6 md:pt-8">
                     <p className="text-xs leading-5 text-muted-foreground">
-                        &copy; {new Date().getFullYear()} Platesight. All rights reserved.
+                        &copy; {new Date().getFullYear()} PlateSight. All rights reserved. | AR & 3D Website Development Studio — Pune, India.
                     </p>
                 </div>
             </div>

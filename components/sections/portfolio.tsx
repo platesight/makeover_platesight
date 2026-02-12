@@ -32,19 +32,19 @@ const projects = [
 
 export function Portfolio() {
     return (
-        <Section className="pt-32 pb-16 md:pt-48 md:pb-20">
+        <Section className="pt-24 pb-12 md:pt-48 md:pb-20">
             <Container>
                 {/* Header */}
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
-                    className="mb-16 md:mb-24 text-center"
+                    className="mb-10 md:mb-24 text-center"
                 >
-                    <h1 className="mb-4 text-4xl font-serif tracking-tight text-foreground sm:text-5xl md:text-6xl">
+                    <h1 className="mb-3 md:mb-4 text-3xl font-serif tracking-tight text-foreground sm:text-4xl md:text-6xl">
                         Selected work
                     </h1>
-                    <p className="max-w-xl mx-auto text-lg text-muted-foreground">
+                    <p className="max-w-xl mx-auto text-base md:text-lg text-muted-foreground">
                         Real projects. Real results.
                     </p>
                 </motion.div>
@@ -61,7 +61,7 @@ export function Portfolio() {
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5, delay: index * 0.1 }}
                             viewport={{ once: true }}
-                            className="group block py-10 md:py-14 px-2 md:px-4 border-b border-border/40 first:border-t transition-colors hover:bg-muted/30 rounded-lg"
+                            className="group block py-8 md:py-14 px-3 md:px-4 border-b border-border/40 first:border-t transition-colors hover:bg-muted/30 active:bg-muted/40 rounded-lg"
                         >
                             <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 lg:gap-12">
                                 {/* Left */}
@@ -84,7 +84,7 @@ export function Portfolio() {
                                         {project.tags.map((tag) => (
                                             <span
                                                 key={tag}
-                                                className="text-xs text-muted-foreground/60 border border-border/50 rounded px-2 py-0.5"
+                                                className="text-xs text-muted-foreground/60 border border-border/50 rounded-md px-2.5 py-1 min-h-[28px] inline-flex items-center"
                                             >
                                                 {tag}
                                             </span>
@@ -93,7 +93,7 @@ export function Portfolio() {
                                 </div>
 
                                 {/* Right stats */}
-                                <div className="flex gap-10 lg:gap-12 lg:pt-6 mt-4 lg:mt-0">
+                                <div className="flex gap-8 md:gap-12 lg:pt-6 mt-4 lg:mt-0">
                                     {project.stats.map((stat) => (
                                         <div key={stat.label} className="text-center">
                                             <span className="text-2xl font-bold text-foreground block">

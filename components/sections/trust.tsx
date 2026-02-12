@@ -22,23 +22,23 @@ const values = [
 
 export function Trust() {
     return (
-        <Section className="pt-32 pb-16 md:pt-48 md:pb-20">
+        <Section className="pt-24 pb-12 md:pt-48 md:pb-20">
             <Container>
                 {/* Header */}
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
-                    className="mb-16 md:mb-24 text-center"
+                    className="mb-10 md:mb-24 text-center"
                 >
-                    <h1 className="mb-4 text-4xl font-serif tracking-tight text-foreground sm:text-5xl md:text-6xl">
-                        The studio behind
+                    <h1 className="mb-3 md:mb-4 text-3xl font-serif tracking-tight text-foreground sm:text-4xl md:text-6xl">
+                        About PlateSight
                         <br />
-                        the screen
+                        Studio
                     </h1>
-                    <p className="max-w-xl mx-auto text-lg text-muted-foreground leading-relaxed">
-                        Platesight is an AR-first digital studio. We design and build immersive
-                        web experiences for restaurants and food brands.
+                    <p className="max-w-xl mx-auto text-base md:text-lg text-muted-foreground leading-relaxed">
+                        PlateSight is an AR-first digital studio based in Pune and Sambhaji Nagar, India. We design and build immersive
+                        web experiences for restaurants, cafes, and local businesses.
                     </p>
                 </motion.div>
 
@@ -48,9 +48,9 @@ export function Trust() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
                     viewport={{ once: true }}
-                    className="border-l-2 border-gold/40 pl-6 md:pl-8 mb-16 md:mb-24 max-w-2xl mx-auto"
+                    className="border-l-2 border-gold/40 pl-5 md:pl-8 mb-12 md:mb-24 max-w-2xl mx-auto"
                 >
-                    <p className="text-xl md:text-2xl font-serif text-foreground leading-relaxed">
+                    <p className="text-lg md:text-2xl font-serif text-foreground leading-relaxed">
                         &ldquo;Technology should feel invisible. The best digital experiences
                         don&apos;t ask customers to learn something new — they make the
                         familiar feel extraordinary.&rdquo;
@@ -70,7 +70,7 @@ export function Trust() {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.4, delay: index * 0.08 }}
                                 viewport={{ once: true }}
-                                className="py-8 md:pr-8 md:border-r border-b md:border-b-0 border-border/40 last:border-r-0 last:border-b-0"
+                                className="py-6 md:py-8 md:pr-8 md:border-r border-b md:border-b-0 border-border/40 last:border-r-0 last:border-b-0"
                             >
                                 <h3 className="font-medium text-foreground mb-2">{value.title}</h3>
                                 <p className="text-sm text-muted-foreground leading-relaxed">{value.description}</p>

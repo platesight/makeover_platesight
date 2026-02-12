@@ -12,10 +12,10 @@ const items = [
 
 export function DemoBlock() {
     return (
-        <Section className="py-24 border-t border-border/40">
+        <Section className="py-16 md:py-24 border-t border-border/40">
             <Container className="max-w-4xl">
-                <h2 className="text-2xl md:text-3xl font-serif tracking-tight mb-16">
-                    How it works
+                <h2 className="text-2xl md:text-3xl font-serif tracking-tight mb-10 md:mb-16">
+                    How AR Menus Work
                 </h2>
 
                 <div className="space-y-0">
@@ -26,7 +26,7 @@ export function DemoBlock() {
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.4, delay: i * 0.1 }}
                             viewport={{ once: true }}
-                            className="flex gap-8 py-8 border-b border-border/40 last:border-0"
+                            className="flex gap-5 md:gap-8 py-6 md:py-8 border-b border-border/40 last:border-0"
                         >
                             <span className="text-xs font-mono text-gold/70 mt-1 shrink-0">
                                 {item.step}

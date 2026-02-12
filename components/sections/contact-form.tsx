@@ -47,19 +47,19 @@ export function ContactForm() {
     };
 
     return (
-        <Section className="pt-32 pb-16 md:pt-48 md:pb-20">
+        <Section className="pt-24 pb-12 md:pt-48 md:pb-20">
             <Container>
                 {/* Header */}
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
-                    className="mb-16 md:mb-20 text-center"
+                    className="mb-10 md:mb-20 text-center"
                 >
-                    <h1 className="mb-4 text-4xl font-serif tracking-tight text-foreground sm:text-5xl md:text-6xl">
+                    <h1 className="mb-3 md:mb-4 text-3xl font-serif tracking-tight text-foreground sm:text-4xl md:text-6xl">
                         Let&apos;s talk
                     </h1>
-                    <p className="max-w-xl mx-auto text-lg text-muted-foreground">
+                    <p className="max-w-xl mx-auto text-base md:text-lg text-muted-foreground">
                         Tell us about your restaurant. We&apos;ll put together a clear plan — no sales pitch, no pressure.
                     </p>
                 </motion.div>
@@ -72,7 +72,7 @@ export function ContactForm() {
                     viewport={{ once: true }}
                     className="max-w-2xl mx-auto"
                 >
-                    <div className="rounded-xl border border-border bg-card p-8 md:p-10">
+                    <div className="rounded-xl border border-border bg-card p-5 sm:p-8 md:p-10">
                         <form onSubmit={handleSubmit} className="space-y-6">
                             <div className="grid gap-4 sm:grid-cols-2">
                                 <div className="space-y-2">
@@ -124,9 +124,9 @@ export function ContactForm() {
                                             key={option}
                                             type="button"
                                             onClick={() => toggleInterest(option)}
-                                            className={`rounded-full border px-4 py-2 text-sm transition-colors ${interests.includes(option)
+                                            className={`rounded-full border px-4 py-2.5 text-sm min-h-[44px] transition-colors ${interests.includes(option)
                                                 ? "border-gold/30 bg-gold/10 text-gold"
-                                                : "border-border text-muted-foreground hover:border-foreground/20 hover:text-foreground"
+                                                : "border-border text-muted-foreground hover:border-foreground/20 hover:text-foreground active:bg-muted/50"
                                                 }`}
                                         >
                                             {option}
@@ -149,7 +149,7 @@ export function ContactForm() {
                                 />
                             </div>
 
-                            <Button variant="default" size="lg" type="submit" className="w-full h-12 text-base rounded-full">
+                            <Button variant="default" size="lg" type="submit" className="w-full h-14 sm:h-12 text-base rounded-full">
                                 Send via WhatsApp
                             </Button>
 
@@ -158,7 +158,7 @@ export function ContactForm() {
                                     Opens WhatsApp with your message pre-filled.
                                 </p>
                                 <p className="text-xs text-muted-foreground/60">
-                                    We respond within 24 hours · hello@platesight.in
+                                    We respond within 24 hours · platesight@gmail.com
                                 </p>
                             </div>
                         </form>

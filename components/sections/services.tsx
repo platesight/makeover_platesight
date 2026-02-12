@@ -10,46 +10,46 @@ import { Button } from "@/components/ui/button";
 const services = [
     {
         number: "01",
-        title: "Augmented Reality Menus",
-        description: "Customers preview dishes in photorealistic 3D from their phone. No app downloads — just point, view, and decide.",
+        title: "AR Menu Website Development",
+        description: "Customers preview dishes in photorealistic 3D from their phone. No app downloads — just point, view, and decide. The most interactive AR menu website experience in India.",
         highlights: ["No app download required", "Works on any smartphone", "Increases order confidence", "Higher average ticket size"],
     },
     {
         number: "02",
-        title: "High-Performance Websites",
-        description: "Fast-loading, conversion-focused websites. Every page scores 95+ on Lighthouse. Clean code, no templates.",
-        highlights: ["95+ Lighthouse score", "Mobile-first responsive", "SEO-ready structure", "Custom design"],
+        title: "Custom Web Development",
+        description: "Fast-loading, conversion-focused restaurant websites built with Next.js. Every page scores 95+ on Lighthouse. Modern, responsive, and affordable.",
+        highlights: ["95+ Lighthouse score", "Mobile-first responsive", "SEO-ready structure", "Custom design — no templates"],
     },
     {
         number: "03",
-        title: "SEO & Speed Optimization",
-        description: "We optimize site structure, metadata, Core Web Vitals, and local search to drive organic traffic that converts.",
-        highlights: ["Local search optimization", "Core Web Vitals tuning", "Schema markup setup", "Monthly performance reports"],
+        title: "SEO & Performance Optimization",
+        description: "We optimize site structure, metadata, Core Web Vitals, and local search to help restaurants rank higher on Google in Pune, Sambhaji Nagar, and across India.",
+        highlights: ["Local SEO for restaurants", "Core Web Vitals tuning", "Schema markup setup", "Monthly performance reports"],
     },
     {
         number: "04",
         title: "3D Product Visualization",
-        description: "Interactive 3D models embedded directly into your website. Customers explore products from every angle.",
-        highlights: ["Photorealistic rendering", "No plugins needed", "Lightweight WebGL models", "Cross-device compatible"],
+        description: "Interactive 3D food visualization embedded directly into your website. Customers explore dishes and products from every angle — immersive and lightweight.",
+        highlights: ["Photorealistic 3D rendering", "No plugins needed", "Lightweight WebGL models", "Cross-device compatible"],
     },
 ];
 
 export function Services() {
     return (
-        <Section className="pt-32 pb-16 md:pt-48 md:pb-20">
+        <Section className="pt-24 pb-12 md:pt-48 md:pb-20">
             <Container>
                 {/* Header */}
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
-                    className="mb-16 md:mb-24 text-center"
+                    className="mb-10 md:mb-24 text-center"
                 >
-                    <h1 className="mb-4 text-4xl font-serif tracking-tight text-foreground sm:text-5xl md:text-6xl">
-                        What we build
+                    <h1 className="mb-3 md:mb-4 text-3xl font-serif tracking-tight text-foreground sm:text-4xl md:text-6xl">
+                        Our Services
                     </h1>
-                    <p className="max-w-xl mx-auto text-lg text-muted-foreground">
-                        Four capabilities, one studio. Every detail engineered for performance.
+                    <p className="max-w-xl mx-auto text-base md:text-lg text-muted-foreground">
+                        AR menus, 3D websites, SEO, and custom web development — all from one studio.
                     </p>
                 </motion.div>
 
@@ -62,7 +62,7 @@ export function Services() {
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5, delay: index * 0.08 }}
                             viewport={{ once: true }}
-                            className="grid md:grid-cols-[auto_1fr_1fr] gap-6 md:gap-12 py-10 border-b border-border/40 first:border-t"
+                            className="grid md:grid-cols-[auto_1fr_1fr] gap-4 md:gap-12 py-8 md:py-10 border-b border-border/40 first:border-t"
                         >
                             {/* Number */}
                             <span className="text-xs font-mono text-gold/70 mt-1">
@@ -83,8 +83,8 @@ export function Services() {
                             <div className="md:pl-8">
                                 <ul className="space-y-2">
                                     {service.highlights.map((highlight) => (
-                                        <li key={highlight} className="text-sm text-muted-foreground flex items-center gap-2">
-                                            <span className="w-1 h-1 rounded-full bg-muted-foreground/30 shrink-0" />
+                                        <li key={highlight} className="text-sm text-muted-foreground flex items-center gap-2 min-h-[28px]">
+                                            <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/30 shrink-0" />
                                             {highlight}
                                         </li>
                                     ))}
@@ -103,7 +103,7 @@ export function Services() {
                     className="mt-16 text-center"
                 >
                     <p className="text-muted-foreground mb-6">Not sure what you need?</p>
-                    <Button variant="default" size="lg" className="h-12 px-8 text-base rounded-full" asChild>
+                    <Button variant="default" size="lg" className="h-14 sm:h-12 px-8 text-base rounded-full w-full sm:w-auto" asChild>
                         <Link href="/contact">
                             Get a free consultation
                             <ArrowRight className="ml-2 h-4 w-4" />
