@@ -47,6 +47,12 @@ export function Portfolio() {
                     <p className="max-w-xl mx-auto text-base md:text-lg text-muted-foreground">
                         Real projects. Real results.
                     </p>
+                    <a
+                        href="/pricing"
+                        className="inline-flex items-center gap-1.5 mt-4 text-sm font-medium text-gold hover:text-gold/80 transition-colors"
+                    >
+                        See our plans & pricing →
+                    </a>
                 </motion.div>
 
                 {/* Project cards */}

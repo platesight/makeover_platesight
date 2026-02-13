@@ -1,0 +1,42 @@
+# PlateSight
+
+> Affordable AR, 3D and SEO-powered websites for restaurants and local businesses in India.
+
+PlateSight is an AR-first web development studio based in Pune, India. We build interactive Augmented Reality menus, 3D product visualization, and high-performance SEO-optimized websites for restaurants, cafes, and local businesses across India.
+
+## About
+
+PlateSight transforms how restaurants present their food to customers using cutting-edge AR (Augmented Reality) and 3D web technology. Customers can view photorealistic 3D models of dishes directly on their phones before ordering — increasing engagement and order values. Every website we build is optimized for speed, mobile-first, and designed to rank on Google.
+
+## Services
+
+- **AR Menu Development**: Interactive Augmented Reality menus for restaurants. Customers scan a QR code and see 3D food models on their table.
+- **3D Website Experiences**: Immersive 3D models and interactive web experiences for branding and product showcase.
+- **SEO Optimization**: Search engine ranking strategies including technical SEO, local SEO, structured data, and content optimization.
+- **Custom Web Development**: Next.js and React based fast-loading, responsive websites built for performance and conversion.
+
+## Pricing
+
+- **Starter Plan**: ₹999/month — Professional website with mobile-responsive design, basic SEO, and Google Business integration.
+- **Growth Plan**: ₹1,999/month — Everything in Starter plus AR menu integration, 3D food models, advanced SEO, and analytics dashboard.
+- **Premium Plan**: ₹3,499/month — Full custom design and development, unlimited AR models, priority support, and dedicated project manager.
+
+## Contact
+
+- Website: https://platesight.in
+- Email: platesight@gmail.com
+- Phone: +91-8669483266
+- Instagram: https://www.instagram.com/platesight
+- Location: Pune, Maharashtra, India (serving all of India)
+
+## Pages
+
+- Home: https://platesight.in
+- Services: https://platesight.in/services
+- Portfolio: https://platesight.in/work
+- Live Demo: https://platesight.in/demo
+- Pricing: https://platesight.in/pricing
+- About: https://platesight.in/about
+- Contact: https://platesight.in/contact
+- Terms & Conditions: https://platesight.in/terms
+- Privacy Policy: https://platesight.in/privacy

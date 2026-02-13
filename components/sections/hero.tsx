@@ -9,7 +9,7 @@ import { Section } from "@/components/ui/section";
 
 export function Hero() {
     return (
-        <Section className="relative pt-24 pb-16 md:pt-44 md:pb-32">
+        <Section className="relative pt-24 pb-16 md:pt-44 md:pb-32 overflow-hidden">
             <Container>
                 <motion.div
                     initial={{ opacity: 0, y: 24 }}

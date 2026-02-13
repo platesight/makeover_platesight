@@ -82,6 +82,11 @@ export function Footer() {
                                             Contact
                                         </Link>
                                     </li>
+                                    <li>
+                                        <Link href="/pricing" className="text-sm leading-6 text-gold hover:text-gold/80 active:text-gold/70 transition-colors min-h-[44px] inline-flex items-center font-medium">
+                                            Pricing
+                                        </Link>
+                                    </li>
                                 </ul>
                             </div>
                         </div>
@@ -89,12 +94,12 @@ export function Footer() {
                             <h3 className="text-sm font-semibold leading-6 text-foreground">Legal</h3>
                             <ul role="list" className="mt-4 md:mt-6 space-y-1 md:space-y-3">
                                 <li>
-                                    <Link href="#" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
+                                    <Link href="/privacy" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
                                         Privacy Policy
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="#" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
+                                    <Link href="/terms" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
                                         Terms of Service
                                     </Link>
                                 </li>

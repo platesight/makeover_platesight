@@ -12,6 +12,7 @@ const navigation = [
     { name: "Home", href: "/", highlight: false },
     { name: "Services", href: "/services", highlight: false },
     { name: "Work", href: "/work", highlight: false },
+    { name: "Pricing", href: "/pricing", highlight: false },
     { name: "About", href: "/about", highlight: false },
     { name: "Contact", href: "/contact", highlight: false },
     { name: "Live Demo", href: "/demo", highlight: true },

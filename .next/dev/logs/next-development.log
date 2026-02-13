@@ -1,12 +1,412 @@
-[00:00:01.130] Server  LOG     ✓ Ready in 770ms
-[00:00:09.461] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:33.610] Server  WARN    ⚠ Cross origin request detected from 192.168.1.2 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+[00:00:01.586] Server  LOG     ✓ Ready in 1065ms
+[00:00:05.231] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:04:16.998] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:05:11.770] Server  WARN    ⚠ Cross origin request detected from 192.168.1.2 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
 Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
-[00:00:33.654] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:44.912] Browser LOG     Attempting to present in AR with Scene Viewer...
-[00:00:50.501] Browser LOG     Attempting to present in AR with Scene Viewer...
-[00:02:44.211] Server  WARN    ⚠ Cross origin request detected from unilluminated-cinematographically-anabel.ngrok-free.dev to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
-Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
-[00:02:44.836] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:03:37.764] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:03:42.563] Browser LOG     Attempting to present in AR with Scene Viewer...
+[00:05:11.805] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:05:27.053] Server  LOG     ✓ Compiled in 98ms
+[00:05:51.053] Browser LOG     Attempting to present in AR with Scene Viewer...
+[00:08:24.694] Server  LOG     ✓ Compiled in 397ms
+[00:08:38.349] Server  LOG     ✓ Compiled in 203ms
+[00:08:57.262] Server  LOG     ✓ Compiled in 227ms
+[00:08:57.384] Browser ERROR   ./components/sections/demo-models.tsx:9:1
+Export Section doesn't exist in target module
+   7 | import Script from "next/script";
+   8 | import { Container } from "@/components/ui/container";
+>  9 | import { Section } from "@/components/ui/section";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 | import { Button } from "@/components/ui/button";
+  11 |
+  12 | /* ------------------------------------------------------------------ */
+
+The export Section was not found in module [project]/components/ui/section.tsx [app-client] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/sections/demo-models.tsx
+    ./app/demo/page.tsx
+[00:08:57.385] Browser ERROR   ./components/sections/demo-models.tsx:9:1
+Export Section doesn't exist in target module
+   7 | import Script from "next/script";
+   8 | import { Container } from "@/components/ui/container";
+>  9 | import { Section } from "@/components/ui/section";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 | import { Button } from "@/components/ui/button";
+  11 |
+  12 | /* ------------------------------------------------------------------ */
+
+The export Section was not found in module [project]/components/ui/section.tsx [app-ssr] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/sections/demo-models.tsx
+    ./app/demo/page.tsx
+[00:08:57.385] Browser ERROR   ./components/sections/contact-form.tsx:6:1
+Export Section doesn't exist in target module
+  4 | import { motion } from "framer-motion";
+  5 | import { Container } from "@/components/ui/container";
+> 6 | import { Section } from "@/components/ui/section";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Button } from "@/components/ui/button";
+  8 | import { Input } from "@/components/ui/input";
+  9 | import { Textarea } from "@/components/ui/textarea";
+
+The export Section was not found in module [project]/components/ui/section.tsx [app-client] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/sections/contact-form.tsx
+    ./app/contact/page.tsx
+[00:08:57.385] Browser ERROR   ./components/sections/contact-form.tsx:6:1
+Export Section doesn't exist in target module
+  4 | import { motion } from "framer-motion";
+  5 | import { Container } from "@/components/ui/container";
+> 6 | import { Section } from "@/components/ui/section";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Button } from "@/components/ui/button";
+  8 | import { Input } from "@/components/ui/input";
+  9 | import { Textarea } from "@/components/ui/textarea";
+
+The export Section was not found in module [project]/components/ui/section.tsx [app-ssr] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/sections/contact-form.tsx
+    ./app/contact/page.tsx
+[00:08:57.385] Browser ERROR   ./components/sections/cta.tsx:7:1
+Export Section doesn't exist in target module
+   5 | import { Button } from "@/components/ui/button";
+   6 | import { Container } from "@/components/ui/container";
+>  7 | import { Section } from "@/components/ui/section";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   8 |
+   9 | export function Cta() {
+  10 |     return (
+
+The export Section was not found in module [project]/components/ui/section.tsx [app-client] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/sections/cta.tsx
+    ./app/pricing/page.tsx
+[00:08:57.385] Browser ERROR   ./components/sections/cta.tsx:7:1
+Export Section doesn't exist in target module
+   5 | import { Button } from "@/components/ui/button";
+   6 | import { Container } from "@/components/ui/container";
+>  7 | import { Section } from "@/components/ui/section";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   8 |
+   9 | export function Cta() {
+  10 |     return (
+
+The export Section was not found in module [project]/components/ui/section.tsx [app-ssr] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/sections/cta.tsx
+    ./app/pricing/page.tsx
+[00:08:57.385] Browser ERROR   ./components/sections/pricing.tsx:7:1
+Export Section doesn't exist in target module
+   5 | import Link from "next/link";
+   6 | import { Container } from "@/components/ui/container";
+>  7 | import { Section } from "@/components/ui/section";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   8 | import { Button } from "@/components/ui/button";
+   9 |
+  10 | const plans = [
+
+The export Section was not found in module [project]/components/ui/section.tsx [app-client] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/sections/pricing.tsx
+    ./app/pricing/page.tsx
+[00:08:57.385] Browser ERROR   ./components/sections/pricing.tsx:7:1
+Export Section doesn't exist in target module
+   5 | import Link from "next/link";
+   6 | import { Container } from "@/components/ui/container";
+>  7 | import { Section } from "@/components/ui/section";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   8 | import { Button } from "@/components/ui/button";
+   9 |
+  10 | const plans = [
+
+The export Section was not found in module [project]/components/ui/section.tsx [app-ssr] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/sections/pricing.tsx
+    ./app/pricing/page.tsx
+[00:08:57.385] Browser ERROR   ./components/sections/demo-block.tsx:5:1
+Export Section doesn't exist in target module
+  3 | import { motion } from "framer-motion";
+  4 | import { Container } from "@/components/ui/container";
+> 5 | import { Section } from "@/components/ui/section";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  6 |
+  7 | const items = [
+  8 |     { step: "01", title: "Scan", desc: "Customer points their phone camera at the menu. No app download." },
+
+The export Section was not found in module [project]/components/ui/section.tsx [app-client] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/sections/demo-block.tsx
+    ./app/page.tsx
+[00:08:57.385] Browser ERROR   ./components/sections/demo-block.tsx:5:1
+Export Section doesn't exist in target module
+  3 | import { motion } from "framer-motion";
+  4 | import { Container } from "@/components/ui/container";
+> 5 | import { Section } from "@/components/ui/section";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  6 |
+  7 | const items = [
+  8 |     { step: "01", title: "Scan", desc: "Customer points their phone camera at the menu. No app download." },
+
+The export Section was not found in module [project]/components/ui/section.tsx [app-ssr] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/sections/demo-block.tsx
+    ./app/page.tsx
+[00:08:57.385] Browser ERROR   ./components/sections/hero.tsx:8:1
+Export Section doesn't exist in target module
+   6 | import { Button } from "@/components/ui/button";
+   7 | import { Container } from "@/components/ui/container";
+>  8 | import { Section } from "@/components/ui/section";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 |
+  10 | export function Hero() {
+  11 |     return (
+
+The export Section was not found in module [project]/components/ui/section.tsx [app-client] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/sections/hero.tsx
+    ./app/page.tsx
+[00:08:57.385] Browser ERROR   ./components/sections/hero.tsx:8:1
+Export Section doesn't exist in target module
+   6 | import { Button } from "@/components/ui/button";
+   7 | import { Container } from "@/components/ui/container";
+>  8 | import { Section } from "@/components/ui/section";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 |
+  10 | export function Hero() {
+  11 |     return (
+
+The export Section was not found in module [project]/components/ui/section.tsx [app-ssr] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/sections/hero.tsx
+    ./app/page.tsx
+[00:08:57.385] Browser ERROR   ./components/sections/portfolio.tsx:6:1
+Export Section doesn't exist in target module
+  4 | import { ExternalLink, ArrowUpRight } from "lucide-react";
+  5 | import { Container } from "@/components/ui/container";
+> 6 | import { Section } from "@/components/ui/section";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 |
+  8 | const projects = [
+  9 |     {
+
+The export Section was not found in module [project]/components/ui/section.tsx [app-client] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/sections/portfolio.tsx
+    ./app/page.tsx
+[00:08:57.385] Browser ERROR   ./components/sections/portfolio.tsx:6:1
+Export Section doesn't exist in target module
+  4 | import { ExternalLink, ArrowUpRight } from "lucide-react";
+  5 | import { Container } from "@/components/ui/container";
+> 6 | import { Section } from "@/components/ui/section";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 |
+  8 | const projects = [
+  9 |     {
+
+The export Section was not found in module [project]/components/ui/section.tsx [app-ssr] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/sections/portfolio.tsx
+    ./app/page.tsx
+[00:08:57.385] Browser ERROR   ./components/sections/split-section.tsx:7:1
+Export Section doesn't exist in target module
+   5 | import Link from "next/link";
+   6 | import { Container } from "@/components/ui/container";
+>  7 | import { Section } from "@/components/ui/section";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   8 |
+   9 | const features = [
+  10 |     {
+
+The export Section was not found in module [project]/components/ui/section.tsx [app-client] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/sections/split-section.tsx
+    ./app/page.tsx
+[00:08:57.385] Browser ERROR   ./components/sections/split-section.tsx:7:1
+Export Section doesn't exist in target module
+   5 | import Link from "next/link";
+   6 | import { Container } from "@/components/ui/container";
+>  7 | import { Section } from "@/components/ui/section";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   8 |
+   9 | const features = [
+  10 |     {
+
+The export Section was not found in module [project]/components/ui/section.tsx [app-ssr] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/sections/split-section.tsx
+    ./app/page.tsx
+[00:08:57.385] Browser ERROR   ./components/sections/services.tsx:7:1
+Export Section doesn't exist in target module
+   5 | import Link from "next/link";
+   6 | import { Container } from "@/components/ui/container";
+>  7 | import { Section } from "@/components/ui/section";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   8 | import { Button } from "@/components/ui/button";
+   9 |
+  10 | const services = [
+
+The export Section was not found in module [project]/components/ui/section.tsx [app-client] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/sections/services.tsx
+    ./app/services/page.tsx
+[00:08:57.385] Browser ERROR   ./components/sections/services.tsx:7:1
+Export Section doesn't exist in target module
+   5 | import Link from "next/link";
+   6 | import { Container } from "@/components/ui/container";
+>  7 | import { Section } from "@/components/ui/section";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   8 | import { Button } from "@/components/ui/button";
+   9 |
+  10 | const services = [
+
+The export Section was not found in module [project]/components/ui/section.tsx [app-ssr] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/sections/services.tsx
+    ./app/services/page.tsx
+[00:08:57.385] Browser ERROR   ./components/sections/terms-content.tsx:5:1
+Export Section doesn't exist in target module
+  3 | import { motion } from "framer-motion";
+  4 | import { Container } from "@/components/ui/container";
+> 5 | import { Section } from "@/components/ui/section";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  6 |
+  7 | const lastUpdated = "13 February 2025";
+  8 |
+
+The export Section was not found in module [project]/components/ui/section.tsx [app-client] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/sections/terms-content.tsx
+    ./app/terms/page.tsx
+[00:08:57.385] Browser ERROR   ./components/sections/terms-content.tsx:5:1
+Export Section doesn't exist in target module
+  3 | import { motion } from "framer-motion";
+  4 | import { Container } from "@/components/ui/container";
+> 5 | import { Section } from "@/components/ui/section";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  6 |
+  7 | const lastUpdated = "13 February 2025";
+  8 |
+
+The export Section was not found in module [project]/components/ui/section.tsx [app-ssr] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/sections/terms-content.tsx
+    ./app/terms/page.tsx
+[00:08:57.385] Browser ERROR   ./components/sections/privacy-content.tsx:5:1
+Export Section doesn't exist in target module
+  3 | import { motion } from "framer-motion";
+  4 | import { Container } from "@/components/ui/container";
+> 5 | import { Section } from "@/components/ui/section";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  6 |
+  7 | const lastUpdated = "13 February 2025";
+  8 |
+
+The export Section was not found in module [project]/components/ui/section.tsx [app-client] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/sections/privacy-content.tsx
+    ./app/privacy/page.tsx
+[00:08:57.385] Browser ERROR   ./components/sections/privacy-content.tsx:5:1
+Export Section doesn't exist in target module
+  3 | import { motion } from "framer-motion";
+  4 | import { Container } from "@/components/ui/container";
+> 5 | import { Section } from "@/components/ui/section";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  6 |
+  7 | const lastUpdated = "13 February 2025";
+  8 |
+
+The export Section was not found in module [project]/components/ui/section.tsx [app-ssr] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/sections/privacy-content.tsx
+    ./app/privacy/page.tsx
+[00:09:26.457] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:09:28.306] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:11:38.979] Server  LOG     ✓ Compiled in 140ms
+[00:13:12.197] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:13:14.852] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold

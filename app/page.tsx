@@ -1,10 +1,13 @@
+import dynamic from "next/dynamic";
 import type { Metadata } from "next";
 
 import { Hero } from "@/components/sections/hero";
 import { SplitSection } from "@/components/sections/split-section";
-import { DemoBlock } from "@/components/sections/demo-block";
-import { Portfolio } from "@/components/sections/portfolio";
-import { Cta } from "@/components/sections/cta";
+
+const DemoBlock = dynamic(() => import("@/components/sections/demo-block").then((mod) => mod.DemoBlock));
+const Portfolio = dynamic(() => import("@/components/sections/portfolio").then((mod) => mod.Portfolio));
+const Pricing = dynamic(() => import("@/components/sections/pricing").then((mod) => mod.Pricing));
+const Cta = dynamic(() => import("@/components/sections/cta").then((mod) => mod.Cta));
 
 export const metadata: Metadata = {
     title: "AR & 3D Website Development for Restaurants & Cafes | PlateSight",
@@ -28,6 +31,7 @@ export default function Home() {
             <SplitSection />
             <DemoBlock />
             <Portfolio />
+            <Pricing />
             <Cta />
         </>
     );

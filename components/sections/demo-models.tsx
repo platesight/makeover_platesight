@@ -347,13 +347,14 @@ export function DemoModels() {
                                 {/* Image / Loading / 3D area */}
                                 <div className="relative aspect-[4/3] bg-black/40 overflow-hidden">
                                     {/* Static dish image — shown in preview state */}
-                                    <AnimatePresence>
+                                    <AnimatePresence initial={false}>
                                         {cardStates[index] === "preview" && (
                                             <motion.div
                                                 key="image"
-                                                initial={{ opacity: 1 }}
-                                                exit={{ opacity: 0 }}
-                                                transition={{ duration: 0.4 }}
+                                                initial={{ opacity: 0, scale: 1.1, filter: "blur(20px)" }}
+                                                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                                                exit={{ opacity: 0, transition: { duration: 0.3 } }}
+                                                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                                                 className="absolute inset-0 z-10"
                                             >
                                                 <Image
@@ -376,31 +377,40 @@ export function DemoModels() {
                                     </AnimatePresence>
 
                                     {/* model-viewer — only rendered after click */}
-                                    {cardStates[index] !== "preview" && (
-                                        <model-viewer
-                                            ref={(el: HTMLElement | null) => {
-                                                modelRefs.current[index] = el;
-                                            }}
-                                            src={dish.model}
-                                            alt={dish.name}
-                                            auto-rotate
-                                            camera-controls
-                                            disable-zoom
-                                            interaction-prompt="none"
-                                            style={{
-                                                width: "100%",
-                                                height: "100%",
-                                                position: "absolute",
-                                                inset: "0",
-                                                zIndex: cardStates[index] === "viewer" ? 15 : 5,
-                                                opacity: cardStates[index] === "viewer" ? 1 : 0,
-                                                transition: "opacity 0.5s ease",
-                                            }}
-                                            shadow-intensity="0.4"
-                                            exposure="0.8"
-                                            camera-orbit="30deg 65deg 105%"
-                                        />
-                                    )}
+                                    <AnimatePresence>
+                                        {cardStates[index] !== "preview" && (
+                                            <motion.div
+                                                key="model-wrapper"
+                                                initial={{ opacity: 0 }}
+                                                animate={{ opacity: 1 }}
+                                                exit={{ opacity: 0, scale: 0.9, filter: "blur(20px)" }}
+                                                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                                                className="absolute inset-0"
+                                                style={{ zIndex: cardStates[index] === "viewer" ? 15 : 5 }}
+                                            >
+                                                <model-viewer
+                                                    ref={(el: HTMLElement | null) => {
+                                                        modelRefs.current[index] = el;
+                                                    }}
+                                                    src={dish.model}
+                                                    alt={dish.name}
+                                                    auto-rotate
+                                                    camera-controls
+                                                    disable-zoom
+                                                    interaction-prompt="none"
+                                                    style={{
+                                                        width: "100%",
+                                                        height: "100%",
+                                                        opacity: cardStates[index] === "viewer" ? 1 : 0,
+                                                        transition: "opacity 0.5s ease",
+                                                    }}
+                                                    shadow-intensity="0.4"
+                                                    exposure="0.8"
+                                                    camera-orbit="30deg 65deg 105%"
+                                                />
+                                            </motion.div>
+                                        )}
+                                    </AnimatePresence>
                                 </div>
 
                                 {/* Info + Buttons */}
@@ -424,16 +434,23 @@ export function DemoModels() {
                                                 <Eye className="h-4 w-4" />
                                                 VIEW IN 3D
                                             </Button>
-                                        ) : (
+                                        ) : cardStates[index] === "loading" ? (
                                             <Button
                                                 variant="outline"
                                                 className="w-full h-12 text-sm rounded-lg border-border/60 bg-muted/30 gap-2 pointer-events-none opacity-60"
                                                 disabled
                                             >
                                                 <Eye className="h-4 w-4" />
-                                                {cardStates[index] === "loading"
-                                                    ? "LOADING..."
-                                                    : "3D ACTIVE"}
+                                                LOADING...
+                                            </Button>
+                                        ) : (
+                                            <Button
+                                                variant="outline"
+                                                className="w-full h-12 text-sm rounded-lg border-border/60 hover:bg-muted/50 active:bg-muted gap-2"
+                                                onClick={() => setCardState(index, "preview")}
+                                            >
+                                                <Eye className="h-4 w-4" />
+                                                VIEW IMAGE
                                             </Button>
                                         )}
                                         <Button

@@ -37,6 +37,8 @@
     /* Brand palette — from logo */
     --plum: 315 40% 22%;
     --gold: 43 72% 52%;
+    --purple-glow: 270 50% 40%;
+    --purple-accent: 270 80% 60%;
   }
 
   .dark {
@@ -70,6 +72,8 @@
 
     --plum: 315 45% 55%;
     --gold: 43 72% 58%;
+    --purple-glow: 270 60% 15%;
+    --purple-accent: 270 80% 70%;
   }
 }
 
@@ -84,7 +88,7 @@
   }
 
   ::selection {
-    background: hsl(var(--gold) / 0.2);
+    background: hsl(var(--purple-accent) / 0.3);
     color: inherit;
   }
 }

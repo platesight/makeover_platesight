@@ -57,6 +57,10 @@ const config: Config = {
                 gold: {
                     DEFAULT: "hsl(var(--gold))",
                 },
+                purple: {
+                    glow: "hsl(var(--purple-glow))",
+                    accent: "hsl(var(--purple-accent))",
+                },
             },
             borderRadius: {
                 lg: "var(--radius)",

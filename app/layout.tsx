@@ -50,6 +50,10 @@ export const metadata: Metadata = {
         "augmented reality menu",
         "3D food menu",
         "restaurant technology",
+        "AR Menu India",
+        "3D Food Models",
+        "Smart Restaurant Menu",
+        "Contactless Menu",
         "PlateSight",
     ],
     authors: [{ name: "PlateSight", url: SITE_URL }],
@@ -111,7 +115,10 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" suppressHydrationWarning>
-            <body className={cn(inter.variable, outfit.variable, playfair.variable, "min-h-screen bg-background font-sans antialiased flex flex-col overflow-x-hidden")}>
+            <body className={cn(inter.variable, outfit.variable, playfair.variable, "min-h-screen bg-background font-sans antialiased flex flex-col overflow-x-hidden relative")}>
+                {/* Global Purple Background */}
+                <div className="fixed inset-0 -z-10 h-full w-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-glow/20 via-background to-background pointer-events-none" />
+
                 <ThemeProvider
                     attribute="class"
                     defaultTheme="dark"
