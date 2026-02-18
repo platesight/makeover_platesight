@@ -2,14 +2,6 @@
 const nextConfig = {
     reactStrictMode: true,
     compress: true,
-    images: {
-        remotePatterns: [
-            {
-                protocol: 'https',
-                hostname: '**',
-            },
-        ],
-    },
     async headers() {
         return [
             {

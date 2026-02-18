@@ -1,15 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { ExternalLink, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 
 const projects = [
     {
         title: "Terra",
-        category: "AR Menu · Café",
-        description: "A modern café featuring immersive 3D dish previews. Clean design, intuitive AR, and fast performance.",
+        category: "AR Menu - Cafe",
+        description:
+            "A modern cafe featuring immersive 3D dish previews. Clean design, intuitive AR, and fast performance.",
         link: "https://terra.platesight.in",
         stats: [
             { label: "Lighthouse", value: "95+" },
@@ -19,8 +21,9 @@ const projects = [
     },
     {
         title: "BrewBurg",
-        category: "AR Menu · Restaurant",
-        description: "A craft burger restaurant reimagined with AR menus. Scan, view burgers in 3D, and order with confidence.",
+        category: "AR Menu - Restaurant",
+        description:
+            "A craft burger restaurant reimagined with AR menus. Scan, view burgers in 3D, and order with confidence.",
         link: "https://brewburg.platesight.in",
         stats: [
             { label: "Load Time", value: "<1s" },
@@ -34,7 +37,6 @@ export function Portfolio() {
     return (
         <Section className="pt-24 pb-12 md:pt-48 md:pb-20">
             <Container>
-                {/* Header */}
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -47,15 +49,14 @@ export function Portfolio() {
                     <p className="max-w-xl mx-auto text-base md:text-lg text-muted-foreground">
                         Real projects. Real results.
                     </p>
-                    <a
+                    <Link
                         href="/pricing"
                         className="inline-flex items-center gap-1.5 mt-4 text-sm font-medium text-gold hover:text-gold/80 transition-colors"
                     >
-                        See our plans & pricing →
-                    </a>
+                        {"See our plans & pricing ->"}
+                    </Link>
                 </motion.div>
 
-                {/* Project cards */}
                 <div className="space-y-0">
                     {projects.map((project, index) => (
                         <motion.a
@@ -70,7 +71,6 @@ export function Portfolio() {
                             className="group block py-8 md:py-14 px-3 md:px-4 border-b border-border/40 first:border-t transition-colors hover:bg-muted/30 active:bg-muted/40 rounded-lg"
                         >
                             <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 lg:gap-12">
-                                {/* Left */}
                                 <div className="flex-1">
                                     <span className="text-xs font-medium text-gold/70 uppercase tracking-widest">
                                         {project.category}
@@ -85,7 +85,6 @@ export function Portfolio() {
                                         {project.description}
                                     </p>
 
-                                    {/* Tags */}
                                     <div className="flex flex-wrap gap-2">
                                         {project.tags.map((tag) => (
                                             <span
@@ -98,7 +97,6 @@ export function Portfolio() {
                                     </div>
                                 </div>
 
-                                {/* Right stats */}
                                 <div className="flex gap-8 md:gap-12 lg:pt-6 mt-4 lg:mt-0">
                                     {project.stats.map((stat) => (
                                         <div key={stat.label} className="text-center">

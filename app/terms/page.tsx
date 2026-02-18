@@ -1,4 +1,5 @@
 import { TermsContent } from "@/components/sections/terms-content";
+import { WebPageJsonLd } from "@/components/seo/webpage-json-ld";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -19,6 +20,15 @@ export const metadata: Metadata = {
 export default function TermsPage() {
     return (
         <>
+            <WebPageJsonLd
+                name="Terms and Conditions"
+                description="Terms and conditions for PlateSight AR menu and web development services."
+                path="/terms"
+                breadcrumbs={[
+                    { name: "Home", path: "/" },
+                    { name: "Terms and Conditions", path: "/terms" },
+                ]}
+            />
             <TermsContent />
         </>
     );

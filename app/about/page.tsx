@@ -1,5 +1,6 @@
 import { Trust } from "@/components/sections/trust";
 import { Cta } from "@/components/sections/cta";
+import { WebPageJsonLd } from "@/components/seo/webpage-json-ld";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -20,6 +21,15 @@ export const metadata: Metadata = {
 export default function AboutPage() {
     return (
         <>
+            <WebPageJsonLd
+                name="About PlateSight"
+                description="About PlateSight AR and 3D web development studio in Pune."
+                path="/about"
+                breadcrumbs={[
+                    { name: "Home", path: "/" },
+                    { name: "About", path: "/about" },
+                ]}
+            />
             <Trust />
             <Cta />
         </>

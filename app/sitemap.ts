@@ -1,74 +1,77 @@
 import { MetadataRoute } from "next";
+import { GUIDE_ENTRIES, getGuidePath } from "@/lib/seo/guides";
+import {
+    STATIC_ROUTES,
+    toAbsoluteUrl,
+} from "@/lib/seo/site";
+
+function toValidDate(dateString: string): Date {
+    const normalized = /^\d{4}-\d{2}-\d{2}$/.test(dateString)
+        ? `${dateString}T00:00:00.000Z`
+        : dateString;
+    const parsed = new Date(normalized);
+    if (Number.isNaN(parsed.getTime())) {
+        return new Date();
+    }
+    return parsed;
+}
+
+function normalizePriority(priority: number): number {
+    if (Number.isNaN(priority)) return 0.5;
+    if (priority < 0) return 0;
+    if (priority > 1) return 1;
+    return Number(priority.toFixed(2));
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = "https://platesight.in";
+    const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => {
+        const url = toAbsoluteUrl(route.path);
+        return {
+            url,
+            lastModified: toValidDate(route.lastModified),
+            changeFrequency: route.changeFrequency,
+            priority: normalizePriority(route.priority),
+        };
+    });
 
-    return [
-        {
-            url: baseUrl,
-            lastModified: new Date("2026-02-13"),
-            changeFrequency: "weekly",
-            priority: 1,
-            images: [
-                `${baseUrl}/og-image.png`,
-            ],
-        },
-        {
-            url: `${baseUrl}/services`,
-            lastModified: new Date("2026-02-13"),
-            changeFrequency: "weekly",
-            priority: 0.9,
-            images: [
-                `${baseUrl}/og-image.png`,
-            ],
-        },
-        {
-            url: `${baseUrl}/work`,
-            lastModified: new Date("2026-02-13"),
+    const guideEntries: MetadataRoute.Sitemap = GUIDE_ENTRIES.map((guide) => {
+        const url = toAbsoluteUrl(getGuidePath(guide.locale, guide.slug));
+        return {
+            url,
+            lastModified: toValidDate(guide.updatedAt),
             changeFrequency: "monthly",
-            priority: 0.8,
-            images: [
-                `${baseUrl}/og-image.png`,
-            ],
-        },
-        {
-            url: `${baseUrl}/demo`,
-            lastModified: new Date("2026-02-13"),
-            changeFrequency: "monthly",
-            priority: 0.8,
-            images: [
-                `${baseUrl}/og-image.png`,
-            ],
-        },
-        {
-            url: `${baseUrl}/pricing`,
-            lastModified: new Date("2026-02-13"),
-            changeFrequency: "monthly",
-            priority: 0.8,
-        },
-        {
-            url: `${baseUrl}/about`,
-            lastModified: new Date("2026-02-13"),
-            changeFrequency: "monthly",
-            priority: 0.7,
-        },
-        {
-            url: `${baseUrl}/contact`,
-            lastModified: new Date("2026-02-13"),
-            changeFrequency: "yearly",
-            priority: 0.6,
-        },
-        {
-            url: `${baseUrl}/terms`,
-            lastModified: new Date("2026-02-10"),
-            changeFrequency: "yearly",
-            priority: 0.3,
-        },
-        {
-            url: `${baseUrl}/privacy`,
-            lastModified: new Date("2026-02-10"),
-            changeFrequency: "yearly",
-            priority: 0.3,
-        },
-    ];
+            priority: 0.72,
+        };
+    });
+
+    const dedupedByUrl = new Map<string, MetadataRoute.Sitemap[number]>();
+    const mergedEntries = [...staticEntries, ...guideEntries];
+
+    for (const entry of mergedEntries) {
+        const existing = dedupedByUrl.get(entry.url);
+        if (!existing) {
+            dedupedByUrl.set(entry.url, entry);
+            continue;
+        }
+
+        const existingTime = existing.lastModified instanceof Date
+            ? existing.lastModified.getTime()
+            : new Date(existing.lastModified ?? "").getTime();
+        const nextTime = entry.lastModified instanceof Date
+            ? entry.lastModified.getTime()
+            : new Date(entry.lastModified ?? "").getTime();
+
+        dedupedByUrl.set(entry.url, nextTime > existingTime ? entry : existing);
+    }
+
+    return Array.from(dedupedByUrl.values()).sort((a, b) => {
+        if (a.url === toAbsoluteUrl("/")) return -1;
+        if (b.url === toAbsoluteUrl("/")) return 1;
+
+        const aPriority = a.priority ?? 0;
+        const bPriority = b.priority ?? 0;
+        if (aPriority !== bPriority) return bPriority - aPriority;
+
+        return a.url.localeCompare(b.url);
+    });
 }

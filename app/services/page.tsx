@@ -1,5 +1,6 @@
 import { Services } from "@/components/sections/services";
 import { Cta } from "@/components/sections/cta";
+import { WebPageJsonLd } from "@/components/seo/webpage-json-ld";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -20,6 +21,15 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
     return (
         <>
+            <WebPageJsonLd
+                name="Services"
+                description="AR menus, 3D websites, SEO, and custom web development services by PlateSight."
+                path="/services"
+                breadcrumbs={[
+                    { name: "Home", path: "/" },
+                    { name: "Services", path: "/services" },
+                ]}
+            />
             <Services />
             <Cta />
         </>

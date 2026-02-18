@@ -1,53 +1,68 @@
-# Platesight.in Rebuild
+# PlateSight Website
 
-A premium, high-performance website rebuilt with Next.js 14, Tailwind CSS, and TypeScript.
+AR and 3D website platform for restaurants and local businesses, built with Next.js, Tailwind CSS, and TypeScript.
 
-## 🚀 Getting Started
+## Getting Started
 
-Since the project structure was created manually, you need to install the dependencies and start the development server.
-
-### 1. Install Dependencies
+1. Install dependencies:
 
 ```bash
 npm install
 ```
 
-### 2. Run Development Server
+2. Run local development:
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Open `http://localhost:3000`.
 
-## 🛠 Tech Stack
+## SEO Environment Variables
 
-- **Framework**: Next.js 14 (App Router)
-- **Styling**: Tailwind CSS
-- **Icons**: Lucide React
-- **Animations**: Framer Motion
-- **Language**: TypeScript
+Add these variables in your deployment environment:
 
-## 🎨 Design System
-
-The design follows a "Essential Sophistication" philosophy.
-- **Colors**: Obsidian, Slate, Electric Blue.
-- **Typography**: Inter (via next/font).
-- **Components**: Located in `components/ui`.
-
-## 📁 Project Structure
-
+```bash
+NEXT_PUBLIC_SITE_URL=https://platesight.in
+GOOGLE_SITE_VERIFICATION=your_google_verification_token
+BING_SITE_VERIFICATION=your_bing_verification_token
 ```
-/app
-  layout.tsx       # Root layout with Header/Footer
-  page.tsx         # Homepage
-  about/           # About page
-  contact/         # Contact page
-  services/        # Services page
-  globals.css      # Global styles & Tailwind directives
-/components
-  /ui              # Reusable UI components (Button, Card)
-  /layout          # Header, Footer
-/lib
-  utils.ts         # Utility functions
+
+Optional IndexNow variables:
+
+```bash
+INDEXNOW_KEY=your_indexnow_key
+INDEXNOW_HOST=platesight.in
+INDEXNOW_ENDPOINT=https://api.indexnow.org/indexnow
+INDEXNOW_KEY_LOCATION=https://platesight.in/your_indexnow_key.txt
 ```
+
+## Useful Commands
+
+- Build production bundle:
+
+```bash
+npm run build
+```
+
+- Submit URLs to IndexNow:
+
+```bash
+npm run indexnow -- https://platesight.in/guides
+```
+
+## Post-Deploy Indexing Workflow
+
+1. Deploy with `NEXT_PUBLIC_SITE_URL` and verification variables configured.
+2. Open `https://platesight.in/robots.txt` and `https://platesight.in/sitemap.xml` to verify output.
+3. Submit sitemap in:
+   - Google Search Console
+   - Bing Webmaster Tools
+4. Optionally ping changed URLs through IndexNow.
+
+## Project Highlights
+
+- App Router architecture with static route generation
+- Route-level metadata and JSON-LD
+- Guide hub and detail pages (`/guides`)
+- LLM-readable documentation files (`/llms.txt`, `/llms-full.txt`)

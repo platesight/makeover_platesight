@@ -1,4 +1,5 @@
 import { DemoModels } from "@/components/sections/demo-models";
+import { WebPageJsonLd } from "@/components/seo/webpage-json-ld";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -19,6 +20,15 @@ export const metadata: Metadata = {
 export default function DemoPage() {
     return (
         <>
+            <WebPageJsonLd
+                name="Live Demo"
+                description="Interactive AR menus and 3D website demos by PlateSight."
+                path="/demo"
+                breadcrumbs={[
+                    { name: "Home", path: "/" },
+                    { name: "Live Demo", path: "/demo" },
+                ]}
+            />
             <DemoModels />
         </>
     );

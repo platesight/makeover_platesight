@@ -1,0 +1,52 @@
+# PlateSight - Full Machine Readable Summary
+
+Updated: 2026-02-18
+Canonical domain: https://platesight.in
+
+## Organization
+- Name: PlateSight
+- Type: AR and 3D web development studio
+- Coverage: Pune, Sambhaji Nagar, and pan-India projects
+- Focus segment: Restaurants, cafes, local businesses
+
+## Services
+1. AR menu website development
+2. 3D model integration for dishes and products
+3. Technical SEO and local SEO
+4. Custom Next.js and React web builds
+
+## Pricing Snapshot (INR per month)
+1. Starter: 999
+2. Growth: 1,999
+3. Premium: 3,499
+Additional model setup note: one-time AR model setup fees may apply per model.
+
+## Route Inventory
+- https://platesight.in/
+- https://platesight.in/services
+- https://platesight.in/work
+- https://platesight.in/pricing
+- https://platesight.in/demo
+- https://platesight.in/about
+- https://platesight.in/contact
+- https://platesight.in/privacy
+- https://platesight.in/terms
+- https://platesight.in/guides
+
+## Guide Inventory (English)
+- https://platesight.in/guides/ar-menu-benefits-for-restaurants
+- https://platesight.in/guides/restaurant-website-seo-checklist-2026
+- https://platesight.in/guides/3d-food-model-pricing-india
+- https://platesight.in/guides/qr-menu-vs-ar-menu
+- https://platesight.in/guides/local-seo-for-restaurants-india
+
+## Conversion URLs
+- Primary contact: https://platesight.in/contact
+- Pricing plans: https://platesight.in/pricing
+- Portfolio proof: https://platesight.in/work
+
+## Contact
+- Email: platesight@gmail.com
+- WhatsApp: https://wa.me/918669483266
+- Phone: +91-8669483266
+- Instagram: https://www.instagram.com/platesight

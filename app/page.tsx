@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 
 import { Hero } from "@/components/sections/hero";
 import { SplitSection } from "@/components/sections/split-section";
+import { WebPageJsonLd } from "@/components/seo/webpage-json-ld";
 
 const DemoBlock = dynamic(() => import("@/components/sections/demo-block").then((mod) => mod.DemoBlock));
 const Portfolio = dynamic(() => import("@/components/sections/portfolio").then((mod) => mod.Portfolio));
@@ -27,6 +28,12 @@ export const metadata: Metadata = {
 export default function Home() {
     return (
         <>
+            <WebPageJsonLd
+                name="Home"
+                description="AR and 3D website development services for restaurants and cafes in India."
+                path="/"
+                breadcrumbs={[{ name: "Home", path: "/" }]}
+            />
             <Hero />
             <SplitSection />
             <DemoBlock />

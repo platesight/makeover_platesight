@@ -32,8 +32,8 @@ export function Footer() {
                             </p>
                         </div>
                     </div>
-                    <div className="mt-12 md:mt-16 grid grid-cols-2 gap-8 xl:col-span-2 xl:mt-0">
-                        <div className="md:grid md:grid-cols-2 md:gap-8">
+                    <div className="mt-12 md:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 xl:col-span-2 xl:mt-0">
+                        <div className="md:grid md:grid-cols-2 md:gap-8 lg:col-span-2">
                             <div>
                                 <h3 className="text-sm font-semibold leading-6 text-foreground">Services</h3>
                                 <ul role="list" className="mt-4 md:mt-6 space-y-1 md:space-y-3">
@@ -101,6 +101,16 @@ export function Footer() {
                                 <li>
                                     <Link href="/terms" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
                                         Terms of Service
+                                    </Link>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 className="text-sm font-semibold leading-6 text-foreground">Resources</h3>
+                            <ul role="list" className="mt-4 md:mt-6 space-y-1 md:space-y-3">
+                                <li>
+                                    <Link href="/guides" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
+                                        Guides
                                     </Link>
                                 </li>
                             </ul>

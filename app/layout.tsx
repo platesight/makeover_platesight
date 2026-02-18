@@ -6,13 +6,23 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { ThemeProvider } from "@/components/theme-provider";
 import { JsonLd } from "@/components/seo/json-ld";
+import { DEFAULT_OG_IMAGE_PATH, SITE_NAME, SITE_URL } from "@/lib/seo/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
 
-const SITE_URL = "https://platesight.in";
-const SITE_NAME = "PlateSight";
+const verification: Metadata["verification"] = {};
+
+if (process.env.GOOGLE_SITE_VERIFICATION) {
+    verification.google = process.env.GOOGLE_SITE_VERIFICATION;
+}
+
+if (process.env.BING_SITE_VERIFICATION) {
+    verification.other = {
+        "msvalidate.01": process.env.BING_SITE_VERIFICATION,
+    };
+}
 
 export const viewport: Viewport = {
     themeColor: [
@@ -56,9 +66,9 @@ export const metadata: Metadata = {
         "Contactless Menu",
         "PlateSight",
     ],
-    authors: [{ name: "PlateSight", url: SITE_URL }],
-    creator: "PlateSight",
-    publisher: "PlateSight",
+    authors: [{ name: SITE_NAME, url: SITE_URL }],
+    creator: SITE_NAME,
+    publisher: SITE_NAME,
     robots: {
         index: true,
         follow: true,
@@ -80,10 +90,10 @@ export const metadata: Metadata = {
             "PlateSight builds affordable AR menus, 3D product visualization, and SEO-optimized websites for restaurants and local businesses in Pune, Sambhaji Nagar & across India.",
         images: [
             {
-                url: "/og-image.png",
+                url: DEFAULT_OG_IMAGE_PATH,
                 width: 1200,
                 height: 630,
-                alt: "PlateSight — AR & 3D Website Development for Restaurants",
+                alt: "PlateSight - AR and 3D Website Development for Restaurants",
             },
         ],
     },
@@ -92,7 +102,7 @@ export const metadata: Metadata = {
         title: "AR & 3D Website Development for Restaurants | PlateSight",
         description:
             "Affordable AR menus, 3D websites, and SEO-powered web development for restaurants and local businesses. By PlateSight.",
-        images: ["/og-image.png"],
+        images: [DEFAULT_OG_IMAGE_PATH],
     },
     icons: {
         icon: "/favicon.ico",
@@ -102,10 +112,7 @@ export const metadata: Metadata = {
     alternates: {
         canonical: SITE_URL,
     },
-    verification: {
-        // Add your Google Search Console verification code here
-        // google: "your-verification-code",
-    },
+    verification,
 };
 
 export default function RootLayout({
@@ -115,8 +122,15 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" suppressHydrationWarning>
-            <body className={cn(inter.variable, outfit.variable, playfair.variable, "min-h-screen bg-background font-sans antialiased flex flex-col overflow-x-hidden relative")}>
-                {/* Global Purple Background */}
+            <body
+                className={cn(
+                    inter.variable,
+                    outfit.variable,
+                    playfair.variable,
+                    "min-h-screen bg-background font-sans antialiased flex flex-col overflow-x-hidden relative"
+                )}
+            >
+                {/* Global background glow */}
                 <div className="fixed inset-0 -z-10 h-full w-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-glow/20 via-background to-background pointer-events-none" />
 
                 <ThemeProvider
@@ -127,10 +141,13 @@ export default function RootLayout({
                 >
                     <JsonLd />
                     <Header />
-                    <main className="flex-1 relative">{children}</main>
+                    <main className="flex-1 relative" id="main-content">
+                        {children}
+                    </main>
                     <Footer />
                 </ThemeProvider>
             </body>
         </html>
     );
 }
+
