@@ -16,22 +16,7 @@ const sections = [
         ],
     },
     {
-        title: "2. Service Tiers",
-        content: [
-            "**Basic Plan — ₹999/month:** AR Menu Integration, Basic Website / Landing Page, Mobile Responsive Design, Basic Hosting & Maintenance, Email / Contact Integration, Standard Support, SSL Certification.",
-            "**Growth Plan — ₹1,999/month:** Everything in Basic, plus AR Menu (Extended Optimization), Multi-Page Website, Gallery / Visual Showcase, Performance Optimization, Priority Support, Analytics Integration, WhatsApp Integration.",
-            "**Premium Plan — ₹3,499/month:** Everything in Growth, plus Custom UI/UX Design, Advanced Performance & Security, Dedicated Support, Feature Customization Options, Reservation Backend Integration, Dedicated Admin Panel.",
-        ],
-    },
-    {
-        title: "3. Setup & AR Model Fees",
-        content: [
-            "A one-time setup fee of ₹169 per AR model applies. This fee covers 3D modeling, optimization, and deployment into the AR system.",
-            "Model complexity beyond standard scope may incur additional charges.",
-        ],
-    },
-    {
-        title: "4. Payment Terms",
+        title: "2. Payment Terms",
         content: [
             "Billing Cycle: Monthly / Quarterly / Annually.",
             "Payment is due before service activation each cycle.",
@@ -40,7 +25,7 @@ const sections = [
         ],
     },
     {
-        title: "5. SaaS Nature of Service",
+        title: "3. SaaS Nature of Service",
         content: [
             "This service operates on a Software-as-a-Service (SaaS) model.",
             "The client owns the content and branding rights they provide (logos, menu data, etc.).",
@@ -50,17 +35,16 @@ const sections = [
         ],
     },
     {
-        title: "6. Buy-Out Option",
+        title: "4. Buy-Out Option",
         content: [
-            "If the client chooses to permanently discontinue the subscription but wishes to retain full independent ownership and hosting rights, a one-time buy-out fee is applicable:",
-            "Basic Plan buy-out: ₹44,990. Growth Plan buy-out: ₹84,990. Premium Plan buy-out: ₹1,49,990.",
+            "If the client chooses to permanently discontinue the subscription but wishes to retain full independent ownership and hosting rights, a one-time buy-out fee is applicable.",
             "Upon buy-out completion, all transferable assets (including files, AR models, and website data) will be handed over in industry-standard formats.",
             "Ongoing support, hosting, updates, and infrastructure services will no longer be included after buy-out.",
             "Buy-out fees are non-refundable.",
         ],
     },
     {
-        title: "7. Client Responsibilities",
+        title: "5. Client Responsibilities",
         content: [
             "Provide accurate menu data, images, and branding assets.",
             "Ensure timely approvals and feedback.",
@@ -68,21 +52,21 @@ const sections = [
         ],
     },
     {
-        title: "8. Limitation of Liability",
+        title: "6. Limitation of Liability",
         content: [
             "The service provider shall not be liable for indirect damages, revenue loss, or third-party misuse once assets are transferred or buy-out is completed.",
             "Total liability, if any, shall not exceed the total fees paid by the client in the preceding 3 months.",
         ],
     },
     {
-        title: "9. Jurisdiction & Compliance",
+        title: "7. Jurisdiction & Compliance",
         content: [
             "This agreement is intended to comply with Indian commercial and digital service standards and aligns with general international SaaS contractual norms.",
             "Any disputes shall be subject to jurisdiction in Ch. Sambhaji Nagar, Maharashtra unless otherwise mutually agreed.",
         ],
     },
     {
-        title: "10. Termination",
+        title: "8. Termination",
         content: [
             "Either party may terminate with written notice of 30 days.",
             "Outstanding payments must be cleared before termination.",
@@ -90,7 +74,7 @@ const sections = [
         ],
     },
     {
-        title: "11. Force Majeure",
+        title: "9. Force Majeure",
         content: [
             "PlateSight shall not be held liable for any delay, interruption, or failure in performance of services arising from events beyond reasonable control, including but not limited to natural disasters, acts of government, war, civil unrest, strikes, power failures, internet or telecommunications outages, server or infrastructure failures, pandemics, or other unforeseen circumstances.",
             "During such events, service obligations may be suspended for the duration of the disruption without penalty or liability. PlateSight shall make reasonable efforts to restore services as soon as practicable once normal conditions resume.",
