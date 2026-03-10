@@ -148,11 +148,6 @@ const navigation = [
         highlight: false
     },
     {
-        name: "Pricing",
-        href: "/pricing",
-        highlight: false
-    },
-    {
         name: "About",
         href: "/about",
         highlight: false

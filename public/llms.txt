@@ -11,16 +11,11 @@ PlateSight is an AR-first web development studio focused on restaurants, cafes, 
 - SEO optimization for local search
 - Custom Next.js web development
 
-## Pricing (Monthly)
-- Starter: INR 999
-- Growth: INR 1,999
-- Premium: INR 3,499
 
 ## Important URLs
 - Home: https://platesight.in/
 - Services: https://platesight.in/services
 - Work: https://platesight.in/work
-- Pricing: https://platesight.in/pricing
 - Demo: https://platesight.in/demo
 - Contact: https://platesight.in/contact
 - Guides (EN): https://platesight.in/guides

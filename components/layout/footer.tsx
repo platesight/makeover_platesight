@@ -10,10 +10,10 @@ export function Footer() {
                             PlateSight
                         </Link>
                         <p className="text-sm leading-6 text-muted-foreground max-w-xs">
-                            AR & 3D website development for restaurants, cafes, and local businesses.
+                            AR &amp; 3D website development for restaurants, cafes, and local businesses.
                         </p>
                         <div className="text-sm text-muted-foreground space-y-1">
-                            <p>Pune & Sambhaji Nagar, India</p>
+                            <p>Pune &amp; Sambhaji Nagar, India</p>
                             <a
                                 href="https://wa.me/918669483266"
                                 target="_blank"
@@ -82,11 +82,6 @@ export function Footer() {
                                             Contact
                                         </Link>
                                     </li>
-                                    <li>
-                                        <Link href="/pricing" className="text-sm leading-6 text-gold hover:text-gold/80 active:text-gold/70 transition-colors min-h-[44px] inline-flex items-center font-medium">
-                                            Pricing
-                                        </Link>
-                                    </li>
                                 </ul>
                             </div>
                         </div>
@@ -119,7 +114,7 @@ export function Footer() {
                 </div>
                 <div className="mt-10 md:mt-16 border-t border-border/40 pt-6 md:pt-8">
                     <p className="text-xs leading-5 text-muted-foreground">
-                        &copy; {new Date().getFullYear()} PlateSight. All rights reserved. | AR & 3D Website Development Studio — Pune, India.
+                        &copy; {new Date().getFullYear()} PlateSight. All rights reserved. | AR &amp; 3D Website Development Studio — Pune, India.
                     </p>
                 </div>
             </div>

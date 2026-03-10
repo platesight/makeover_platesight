@@ -2168,10 +2168,6 @@ body {
   color: hsl(var(--foreground));
 }
 
-.active\:text-gold\/70:active {
-  color: hsl(var(--gold) / .7);
-}
-
 .active\:opacity-50:active {
   opacity: .5;
 }

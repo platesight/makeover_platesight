@@ -1,1 +1,11 @@
-{"version":4,"routes":{"/guides/ar-menu-benefits-for-restaurants":{},"/guides/restaurant-website-seo-checklist-2026":{},"/guides/3d-food-model-pricing-india":{},"/guides/qr-menu-vs-ar-menu":{},"/guides/local-seo-for-restaurants-india":{}},"dynamicRoutes":{"/guides/[slug]":{"dataRoute":null,"dataRouteRegex":null,"fallback":null,"fallbackRevalidate":false,"fallbackSourceRoute":"/guides/[slug]","routeRegex":"^\\/guides\\/([^/]+?)(?:\\/)?$","allowHeader":[]}},"notFoundRoutes":[],"preview":{"previewModeId":"2d15960fd3d2b07ee02ce096332d53fa","previewModeSigningKey":"e009fc0fd87083f725cd609dd30ffa8e4dd92eee15e366a96ed448acc9f57b16","previewModeEncryptionKey":"1d9eecf77a70e6d3fc59d90fe3c18c3e06ce2ba740c51c5e77daab9659740a84"}}
+{
+  "version": 4,
+  "routes": {},
+  "dynamicRoutes": {},
+  "notFoundRoutes": [],
+  "preview": {
+    "previewModeId": "c5ce3712338247a341b46307b5e1f8db",
+    "previewModeSigningKey": "96af888f78336cf0ebda6d799b8fa2f83ff951a97f2d4b60b055cd6850ecb22a",
+    "previewModeEncryptionKey": "b77cb7fac5c880ffa35ecc290de1c1420619dbe15c5bab7d711a0f90064ba844"
+  }
+}

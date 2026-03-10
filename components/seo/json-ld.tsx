@@ -35,7 +35,7 @@ export function JsonLd() {
         url: SITE_URL,
         telephone: "+91-8669483266",
         email: "platesight@gmail.com",
-        priceRange: "INR 999 - INR 3499",
+        priceRange: "$$",
         description:
             "AR and 3D website development studio for restaurants, cafes, and local businesses in Pune, Sambhaji Nagar, and across India.",
         areaServed: [

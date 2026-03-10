@@ -80,12 +80,8 @@ export const STATIC_ROUTES: StaticRouteEntry[] = [
         priority: 0.8,
         includeOgImage: true,
     },
-    {
-        path: "/pricing",
-        lastModified: "2026-02-18",
-        changeFrequency: "monthly",
-        priority: 0.8,
-    },
+
+
     {
         path: "/about",
         lastModified: "2026-02-18",

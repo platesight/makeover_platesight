@@ -7,7 +7,7 @@ import { WebPageJsonLd } from "@/components/seo/webpage-json-ld";
 
 const DemoBlock = dynamic(() => import("@/components/sections/demo-block").then((mod) => mod.DemoBlock));
 const Portfolio = dynamic(() => import("@/components/sections/portfolio").then((mod) => mod.Portfolio));
-const Pricing = dynamic(() => import("@/components/sections/pricing").then((mod) => mod.Pricing));
+
 const Cta = dynamic(() => import("@/components/sections/cta").then((mod) => mod.Cta));
 
 export const metadata: Metadata = {
@@ -38,7 +38,7 @@ export default function Home() {
             <SplitSection />
             <DemoBlock />
             <Portfolio />
-            <Pricing />
+
             <Cta />
         </>
     );

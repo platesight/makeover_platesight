@@ -197,9 +197,8 @@ export default async function GuidePage({ params }: PageProps) {
                                 <ArrowRight className="ml-2 h-4 w-4" />
                             </Link>
                         </Button>
-                        <Button asChild variant="outline" className="rounded-full" size="lg">
-                            <Link href="/pricing">View pricing</Link>
-                        </Button>
+
+
                     </div>
                 </Container>
             </Section>

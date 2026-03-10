@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
@@ -49,12 +49,8 @@ export function Portfolio() {
                     <p className="max-w-xl mx-auto text-base md:text-lg text-muted-foreground">
                         Real projects. Real results.
                     </p>
-                    <Link
-                        href="/pricing"
-                        className="inline-flex items-center gap-1.5 mt-4 text-sm font-medium text-gold hover:text-gold/80 transition-colors"
-                    >
-                        {"See our plans & pricing ->"}
-                    </Link>
+
+
                 </motion.div>
 
                 <div className="space-y-0">

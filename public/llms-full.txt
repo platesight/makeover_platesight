@@ -15,17 +15,11 @@ Canonical domain: https://platesight.in
 3. Technical SEO and local SEO
 4. Custom Next.js and React web builds
 
-## Pricing Snapshot (INR per month)
-1. Starter: 999
-2. Growth: 1,999
-3. Premium: 3,499
-Additional model setup note: one-time AR model setup fees may apply per model.
 
 ## Route Inventory
 - https://platesight.in/
 - https://platesight.in/services
 - https://platesight.in/work
-- https://platesight.in/pricing
 - https://platesight.in/demo
 - https://platesight.in/about
 - https://platesight.in/contact
@@ -42,7 +36,6 @@ Additional model setup note: one-time AR model setup fees may apply per model.
 
 ## Conversion URLs
 - Primary contact: https://platesight.in/contact
-- Pricing plans: https://platesight.in/pricing
 - Portfolio proof: https://platesight.in/work
 
 ## Contact
