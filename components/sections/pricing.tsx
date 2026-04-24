@@ -15,7 +15,7 @@ const plans = [
         price: "₹999",
         period: "month",
         features: [
-            "Full AR Menu Experience",
+            "Full AR Menu & Interactive 3D Dining Experience",
             "Custom Website / Landing Page",
             "Mobile-First Responsive Design",
             "Managed Hosting & Maintenance",
@@ -36,7 +36,7 @@ const plans = [
         period: "month",
         features: [
             "Everything in Starter, plus:",
-            "Advanced AR Menu Optimization",
+            "Advanced AR Menu Optimization & Digital Food Models",
             "Multi-Page Professional Website",
             "HD Gallery & Visual Showcase",
             "Speed & Performance Optimization",
@@ -87,7 +87,7 @@ export function Pricing() {
                         Simple, Transparent Pricing
                     </h1>
                     <p className="max-w-xl mx-auto text-base md:text-lg text-muted-foreground">
-                        Monthly subscription plans with AR Menu integration
+                        Monthly subscription plans with AR Menu and Spatial Menu Solutions
                         included. No hidden fees — cancel anytime with 30 days
                         notice.
                     </p>

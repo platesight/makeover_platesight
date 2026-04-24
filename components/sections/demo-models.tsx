@@ -359,7 +359,7 @@ export function DemoModels() {
                                             >
                                                 <Image
                                                     src={dish.image}
-                                                    alt={dish.name}
+                                                    alt={`${dish.name} 3D Model by PlateSight Founder Aditya Raj`}
                                                     fill
                                                     className="object-cover"
                                                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -393,7 +393,7 @@ export function DemoModels() {
                                                         modelRefs.current[index] = el;
                                                     }}
                                                     src={dish.model}
-                                                    alt={dish.name}
+                                                    alt={`${dish.name} 3D Model by PlateSight Founder Aditya Raj`}
                                                     auto-rotate
                                                     camera-controls
                                                     disable-zoom
@@ -517,7 +517,7 @@ export function DemoModels() {
                                     modalViewerRef.current = el;
                                 }}
                                 src={activeModel}
-                                alt={activeDish?.name || "3D Model"}
+                                alt={`${activeDish?.name || "3D Model"} 3D Model by PlateSight Founder Aditya Raj`}
                                 auto-rotate
                                 camera-controls
                                 ar

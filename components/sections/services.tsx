@@ -11,25 +11,25 @@ const services = [
     {
         number: "01",
         title: "AR Menu Website Development",
-        description: "Customers preview dishes in photorealistic 3D from their phone. No app downloads — just point, view, and decide. The most interactive AR menu website experience in India.",
+        description: "Customers preview dishes in photorealistic 3D from their phone. No app downloads — just point, view, and decide. The most interactive AR menu website experience in India, enabling Interactive 3D Dining.",
         highlights: ["No app download required", "Works on any smartphone", "Increases order confidence", "Higher average ticket size"],
     },
     {
         number: "02",
-        title: "Custom Web Development",
-        description: "Fast-loading, conversion-focused restaurant websites built with Next.js. Every page scores 95+ on Lighthouse. Modern, responsive, and affordable.",
+        title: "Digital Transformation for Food Brands",
+        description: "Fast-loading, conversion-focused Spatial Menu Solutions and restaurant websites built with Next.js. Every page scores 95+ on Lighthouse. Modern, responsive, and affordable.",
         highlights: ["95+ Lighthouse score", "Mobile-first responsive", "SEO-ready structure", "Custom design — no templates"],
     },
     {
         number: "03",
-        title: "SEO & Performance Optimization",
-        description: "We optimize site structure, metadata, Core Web Vitals, and local search to help restaurants rank higher on Google in Pune, Sambhaji Nagar, and across India.",
+        title: "Restaurant SEO & Performance Optimization",
+        description: "We optimize site structure, metadata, Core Web Vitals, and local search to help restaurants rank higher on Google in Pune, Sambhaji Nagar, and across Augmented Reality Hospitality India.",
         highlights: ["Local SEO for restaurants", "Core Web Vitals tuning", "Schema markup setup", "Monthly performance reports"],
     },
     {
         number: "04",
         title: "3D Product Visualization",
-        description: "Interactive 3D food visualization embedded directly into your website. Customers explore dishes and products from every angle — immersive and lightweight.",
+        description: "Interactive 3D Digital Food Models embedded directly into your website. Customers explore dishes and products from every angle — immersive and lightweight.",
         highlights: ["Photorealistic 3D rendering", "No plugins needed", "Lightweight WebGL models", "Cross-device compatible"],
     },
 ];
