@@ -159,7 +159,7 @@ export function JsonLd() {
         encoding: [
             {
                 "@type": "MediaObject",
-                contentUrl: `${SITE_URL}/models/pastabowlpolycam.glb`,
+                contentUrl: `${SITE_URL}/models/pasta8k.glb`,
                 encodingFormat: "model/gltf-binary"
             }
         ]
