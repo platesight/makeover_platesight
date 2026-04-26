@@ -22,6 +22,8 @@ declare global {
                     poster?: string;
                     scale?: string;
                     "ar-scale"?: string;
+                    "environment-image"?: string;
+                    "environment-intensity"?: string;
                 },
                 HTMLElement
             >;
