@@ -20,6 +20,8 @@ declare global {
                     ar?: boolean | string;
                     "ar-modes"?: string;
                     poster?: string;
+                    scale?: string;
+                    "ar-scale"?: string;
                 },
                 HTMLElement
             >;
