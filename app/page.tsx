@@ -11,13 +11,13 @@ const Portfolio = dynamic(() => import("@/components/sections/portfolio").then((
 const Cta = dynamic(() => import("@/components/sections/cta").then((mod) => mod.Cta));
 
 export const metadata: Metadata = {
-    title: "AR & 3D Website Development for Restaurants & Cafes | PlateSight",
+    title: "PlateSight | Next-Gen WebAR & Contactless Digital Menus",
     description:
         "PlateSight builds affordable AR menus, 3D product visualization, and SEO-optimized websites for restaurants, cafes, and local businesses in Pune, Sambhaji Nagar & across India.",
     openGraph: {
-        title: "AR & 3D Website Development for Restaurants & Cafes | PlateSight",
+        title: "PlateSight | Next-Gen WebAR & Contactless Digital Menus",
         description:
-            "Affordable AR menus, 3D visualization, and high-performance websites for restaurants and local businesses.",
+            "Elevate dining with photorealistic 3D AR menus and QR code ordering. Boost revenue and engagement with PlateSight's interactive WebAR restaurant tech. No app download required.",
         url: "/",
     },
     alternates: {
@@ -30,7 +30,7 @@ export default function Home() {
         <>
             <WebPageJsonLd
                 name="Home"
-                description="AR and 3D website development services for restaurants and cafes in India."
+                description="Elevate dining with photorealistic 3D AR menus and QR code ordering. Boost revenue and engagement with PlateSight's interactive WebAR restaurant tech. No app download required."
                 path="/"
                 breadcrumbs={[{ name: "Home", path: "/" }]}
             />
