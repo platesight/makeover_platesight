@@ -22,6 +22,10 @@ export function JsonLd() {
             "Augmented Reality",
             "3D Web Development",
             "AR Menus",
+            "Interactive 3D Dining",
+            "Digital Food Models",
+            "Augmented Reality Hospitality India",
+            "Spatial Menu Solutions",
             "Restaurant Website Development",
             "SEO for Restaurants",
             "Next.js Development",
@@ -117,6 +121,50 @@ export function JsonLd() {
         },
     };
 
+    const founderAditya = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: "Aditya Raj",
+        jobTitle: "Founder",
+        worksFor: {
+            "@type": "Organization",
+            name: SITE_NAME,
+        },
+        sameAs: [
+            "https://www.linkedin.com/in/aditya-raj",
+            "https://www.wikidata.org/wiki/Q_Aditya_Raj_Placeholder"
+        ]
+    };
+
+    const founderGandhaar = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: "Gandhaar",
+        jobTitle: "Founder",
+        worksFor: {
+            "@type": "Organization",
+            name: SITE_NAME,
+        },
+        sameAs: [
+            "https://www.linkedin.com/in/gandhaar-joshi",
+            "https://www.wikidata.org/wiki/Q_Gandhaar_Placeholder"
+        ]
+    };
+
+    const model3D = {
+        "@context": "https://schema.org",
+        "@type": "3DModel",
+        name: "Interactive 3D Dining AR Menu",
+        description: "Interactive 3D digital food model of a pasta bowl for augmented reality menus.",
+        encoding: [
+            {
+                "@type": "MediaObject",
+                contentUrl: `${SITE_URL}/models/pasta8k.glb`,
+                encodingFormat: "model/gltf-binary"
+            }
+        ]
+    };
+
     return (
         <>
             <script
@@ -130,6 +178,18 @@ export function JsonLd() {
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(webSite) }}
+            />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(founderAditya) }}
+            />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(founderGandhaar) }}
+            />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(model3D) }}
             />
         </>
     );

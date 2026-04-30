@@ -16,20 +16,29 @@ const dishes = [
     {
         name: "Truffle Tagliatelle",
         description: "Hand-cut pasta, truffle cream, aged parmesan.",
-        model: "/models/pastabowlpolycam.glb",
+        model: "/models/pasta8k.glb?v=3",
         image: "/images/dishes/pasta.webp",
+        scale: "1 1 1",
+        exposure: "0.8",
+        shadow: "0.3"
     },
     {
         name: "Omakase Boat",
         description: "Chef's selection of premium nigiri and sashimi.",
-        model: "/models/sushi_boat_nigiri.glb",
+        model: "/models/sushi_boat_nigiri.glb?v=2",
         image: "/images/dishes/sushi_boat_nigiri.webp",
+        scale: "1 1 1",
+        exposure: "0.7",
+        shadow: "0.2"
     },
     {
-        name: "Raisukaree",
-        description: "Mild coconut citrus curry, prawns, mangetout.",
-        model: "/models/wagamama_chicken_raisukaree_ar.glb",
-        image: "/images/dishes/wagamama_chicken_raisukaree.webp",
+        name: "Pink Edition Energy Drink",
+        description: "Vitalizes body and mind with the taste of wild berries.",
+        model: "/models/pinkmonstermodel_opt.glb",
+        image: "/images/dishes/pinkmonster.jpg",
+        scale: "1 1 1",
+        exposure: "0.8",
+        shadow: "0.3"
     },
 ];
 
@@ -359,7 +368,7 @@ export function DemoModels() {
                                             >
                                                 <Image
                                                     src={dish.image}
-                                                    alt={dish.name}
+                                                    alt={`${dish.name} 3D Model by PlateSight Founder Aditya Raj`}
                                                     fill
                                                     className="object-cover"
                                                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -393,7 +402,7 @@ export function DemoModels() {
                                                         modelRefs.current[index] = el;
                                                     }}
                                                     src={dish.model}
-                                                    alt={dish.name}
+                                                    alt={`${dish.name} 3D Model by PlateSight Founder Aditya Raj`}
                                                     auto-rotate
                                                     camera-controls
                                                     disable-zoom
@@ -404,8 +413,11 @@ export function DemoModels() {
                                                         opacity: cardStates[index] === "viewer" ? 1 : 0,
                                                         transition: "opacity 0.5s ease",
                                                     }}
-                                                    shadow-intensity="0.4"
-                                                    exposure="0.8"
+                                                    ar-scale="fixed"
+                                                    scale={dish.scale}
+                                                    shadow-intensity={dish.shadow}
+                                                    exposure={dish.exposure}
+                                                    environment-image="neutral"
                                                     camera-orbit="30deg 65deg 105%"
                                                 />
                                             </motion.div>
@@ -517,19 +529,22 @@ export function DemoModels() {
                                     modalViewerRef.current = el;
                                 }}
                                 src={activeModel}
-                                alt={activeDish?.name || "3D Model"}
+                                alt={`${activeDish?.name || "3D Model"} 3D Model by PlateSight Founder Aditya Raj`}
                                 auto-rotate
                                 camera-controls
                                 ar
                                 ar-modes="webxr scene-viewer quick-look"
+                                ar-scale="fixed"
+                                scale={activeDish?.scale || "1 1 1"}
+                                shadow-intensity={activeDish?.shadow || "0.2"}
+                                exposure={activeDish?.exposure || "1.0"}
+                                environment-image="neutral"
                                 style={{
                                     width: "100%",
                                     height: "100%",
                                     opacity: modalLoaded ? 1 : 0,
                                     transition: "opacity 0.5s ease",
                                 }}
-                                shadow-intensity="0.6"
-                                exposure="1"
                                 camera-orbit="30deg 65deg 105%"
                                 touch-action="pan-y"
                             >
