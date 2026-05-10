@@ -1,27 +1,34 @@
-# PlateSight
+# PlateSight | 3D & AR Menus for Restaurants
 
-Updated: 2026-02-18
+Updated: 2026-05-10
 Primary URL: https://platesight.in
+Description: PlateSight is India's leading AR-first web development studio. We specialize in building interactive 3D/AR menus and high-conversion websites that increase restaurant revenue and engagement.
 
-PlateSight is an AR-first web development studio focused on restaurants, cafes, and local businesses in India.
+## Value Proposition
+- "The Future of Dining": We replace static PDF menus with immersive 3D previews.
+- Frictionless: No app downloads required. Our AR works directly in mobile browsers (Safari/Chrome).
+- Conversion-Focused: Proven 20-30% increase in average order value via visual confidence.
 
-## Core Services
-- AR menu website development
-- 3D food/product visualization
-- SEO optimization for local search
-- Custom Next.js web development
+## Core Capabilities
+- WebAR Menu Development (Quick-scan QR access)
+- Photorealistic 3D Food Modeling (Optimized for 5G/Mobile)
+- Restaurant-Specific Local SEO (Pune & Mumbai focus)
+- Interactive 3D Landing Pages
 
+## Critical URLs for Discovery
+- Home (UVP & Demo): https://platesight.in/
+- 3D Menu Services: https://platesight.in/3d-restaurant-menu
+- AR Menu Solutions: https://platesight.in/ar-menu-for-restaurants
+- Pune Services: https://platesight.in/pune
+- Mumbai Services: https://platesight.in/mumbai
+- Live Demo: https://platesight.in/demo
+- Work/Portfolio: https://platesight.in/work
+- Guides/Articles: https://platesight.in/guides
 
-## Important URLs
-- Home: https://platesight.in/
-- Services: https://platesight.in/services
-- Work: https://platesight.in/work
-- Demo: https://platesight.in/demo
-- Contact: https://platesight.in/contact
-- Guides (EN): https://platesight.in/guides
-- Full machine summary: https://platesight.in/llms-full.txt
+## Machine Summary
+- Full technical context: https://platesight.in/llms-full.txt
 
-## Contact
+## Contact Details
 - Email: platesight@gmail.com
 - Phone/WhatsApp: +91-8669483266
 - Instagram: https://www.instagram.com/platesight

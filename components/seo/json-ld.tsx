@@ -8,7 +8,7 @@ export function JsonLd() {
         url: SITE_URL,
         logo: `${SITE_URL}/favicon.ico`,
         description:
-            "Affordable AR, 3D and SEO-powered websites for restaurants and local businesses. Immersive, fast, and conversion-focused.",
+            "PlateSight is India's leading 3D and AR web development studio for restaurants. We build interactive AR menus and high-conversion websites that increase revenue through immersive food visualization.",
         sameAs: SOCIAL_PROFILES,
         contactPoint: {
             "@type": "ContactPoint",
@@ -19,16 +19,17 @@ export function JsonLd() {
         },
         foundingDate: "2024",
         knowsAbout: [
-            "Augmented Reality",
+            "Augmented Reality (AR)",
             "3D Web Development",
-            "AR Menus",
+            "WebAR Menu Solutions",
             "Interactive 3D Dining",
-            "Digital Food Models",
+            "Digital Food Visualization",
             "Augmented Reality Hospitality India",
-            "Spatial Menu Solutions",
-            "Restaurant Website Development",
-            "SEO for Restaurants",
-            "Next.js Development",
+            "Spatial Computing for Restaurants",
+            "Restaurant Marketing Technology",
+            "SEO for Local Businesses",
+            "Next.js & React Development",
+            "Photorealistic 3D Modeling",
         ],
     };
 

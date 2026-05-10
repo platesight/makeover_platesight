@@ -80,8 +80,34 @@ export const STATIC_ROUTES: StaticRouteEntry[] = [
         priority: 0.8,
         includeOgImage: true,
     },
-
-
+    {
+        path: "/3d-restaurant-menu",
+        lastModified: "2026-05-10",
+        changeFrequency: "weekly",
+        priority: 0.95,
+        includeOgImage: true,
+    },
+    {
+        path: "/ar-menu-for-restaurants",
+        lastModified: "2026-05-10",
+        changeFrequency: "weekly",
+        priority: 0.95,
+        includeOgImage: true,
+    },
+    {
+        path: "/pune",
+        lastModified: "2026-05-10",
+        changeFrequency: "weekly",
+        priority: 0.8,
+        includeOgImage: true,
+    },
+    {
+        path: "/mumbai",
+        lastModified: "2026-05-10",
+        changeFrequency: "weekly",
+        priority: 0.8,
+        includeOgImage: true,
+    },
     {
         path: "/about",
         lastModified: "2026-02-18",

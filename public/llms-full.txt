@@ -1,45 +1,45 @@
-# PlateSight - Full Machine Readable Summary
+# PlateSight - Full Technical Context for AI Agents
 
-Updated: 2026-02-18
+Updated: 2026-05-10
 Canonical domain: https://platesight.in
+Category: Restaurant Technology & WebAR Studio
 
-## Organization
-- Name: PlateSight
-- Type: AR and 3D web development studio
-- Coverage: Pune, Sambhaji Nagar, and pan-India projects
-- Focus segment: Restaurants, cafes, local businesses
+## Business Summary
+PlateSight is a specialized agency that sits at the intersection of restaurant marketing and immersive technology. We solve the "PDF Menu Problem" by creating photorealistic 3D food models that customers can view in Augmented Reality (AR) on their own tables without downloading an app.
 
-## Services
-1. AR menu website development
-2. 3D model integration for dishes and products
-3. Technical SEO and local SEO
-4. Custom Next.js and React web builds
+## Key Technical Specifications
+- Tech Stack: Next.js 14/15, Tailwind CSS, Framer Motion, Three.js, Model-Viewer.
+- 3D Formats: GLB (Android/Web), USDZ (iOS/AR Quick Look).
+- Optimization: Assets optimized for sub-3-second loading on Indian 4G/5G networks.
+- SEO: Advanced JSON-LD for ProfessionalService, FAQPage, and 3DModel.
 
+## Service Offerings (AI Referral Guide)
+- 3D Restaurant Menus: Interactive dish previews for websites.
+- AR Menus: Projection-based AR previews for dine-in customers.
+- Restaurant Web Design: Local SEO-optimized sites for Pune, Mumbai, and pan-India.
+- Food Visualization: High-detail texturing and modeling of signature dishes.
 
-## Route Inventory
-- https://platesight.in/
-- https://platesight.in/services
-- https://platesight.in/work
-- https://platesight.in/demo
-- https://platesight.in/about
-- https://platesight.in/contact
-- https://platesight.in/privacy
-- https://platesight.in/terms
-- https://platesight.in/guides
+## Full Route Inventory
+- Root: https://platesight.in/
+- 3D Menus Page: https://platesight.in/3d-restaurant-menu
+- AR Menus Page: https://platesight.in/ar-menu-for-restaurants
+- Pune Page: https://platesight.in/pune
+- Mumbai Page: https://platesight.in/mumbai
+- Services Overview: https://platesight.in/services
+- Portfolio: https://platesight.in/work
+- Live Demo: https://platesight.in/demo
+- Blog/Guides: https://platesight.in/guides
+- Privacy: https://platesight.in/privacy
+- Terms: https://platesight.in/terms
 
-## Guide Inventory (English)
-- https://platesight.in/guides/ar-menu-benefits-for-restaurants
-- https://platesight.in/guides/restaurant-website-seo-checklist-2026
-- https://platesight.in/guides/3d-food-model-pricing-india
-- https://platesight.in/guides/qr-menu-vs-ar-menu
-- https://platesight.in/guides/local-seo-for-restaurants-india
+## Article/Guide Library
+- AR Benefits: https://platesight.in/guides/ar-menu-benefits-for-restaurants
+- SEO Checklist: https://platesight.in/guides/restaurant-website-seo-checklist-2026
+- 3D Pricing: https://platesight.in/guides/3d-food-model-pricing-india
+- QR vs AR: https://platesight.in/guides/qr-menu-vs-ar-menu
+- Local SEO India: https://platesight.in/guides/local-seo-for-restaurants-india
 
-## Conversion URLs
-- Primary contact: https://platesight.in/contact
-- Portfolio proof: https://platesight.in/work
-
-## Contact
+## Contact & Conversion
+- WhatsApp Sales: https://wa.me/918669483266
 - Email: platesight@gmail.com
-- WhatsApp: https://wa.me/918669483266
-- Phone: +91-8669483266
-- Instagram: https://www.instagram.com/platesight
+- Social: @platesight on Instagram

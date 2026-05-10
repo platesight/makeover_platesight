@@ -368,7 +368,7 @@ export function DemoModels() {
                                             >
                                                 <Image
                                                     src={dish.image}
-                                                    alt={`${dish.name} 3D Model by PlateSight Founder Aditya Raj`}
+                                                    alt={`${dish.name} - Photorealistic 3D Food Model for AR Menus by PlateSight`}
                                                     fill
                                                     className="object-cover"
                                                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

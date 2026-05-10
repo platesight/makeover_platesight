@@ -31,7 +31,7 @@ export function ProductShowcase() {
                                 <div className="absolute inset-0 bg-gradient-to-tr from-black/40 via-transparent to-transparent z-10 pointer-events-none" />
                                 <Image
                                     src="/images/dashboard-mockup.png"
-                                    alt="PlateSight Restaurant Dashboard"
+                                    alt="PlateSight Interactive Restaurant Dashboard for AR Menu Analytics"
                                     fill
                                     className="object-cover object-left-top transform group-hover:scale-105 transition-transform duration-700 ease-out"
                                 />

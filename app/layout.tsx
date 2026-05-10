@@ -42,32 +42,34 @@ export const metadata: Metadata = {
     description:
         "Affordable AR, 3D and SEO-powered websites for restaurants and local businesses in Pune & India. Immersive, fast, and conversion-focused web experiences by PlateSight.",
     keywords: [
+        "3D restaurant menu",
+        "AR menu for restaurants",
+        "interactive restaurant menu",
+        "restaurant menu visualization",
+        "restaurant AR experience",
+        "restaurant website with 3D menu",
+        "digital restaurant menu solution",
+        "restaurant conversion optimization",
+        "restaurant menu design agency",
+        "restaurant tech agency",
+        "restaurant website design Pune",
+        "restaurant marketing agency Pune",
+        "restaurant web development Mumbai",
+        "menu design for restaurants India",
+        "restaurant digital solutions Pune",
+        "restaurant branding agency Pune",
+        "AI restaurant menu",
+        "AR food preview",
+        "3D food showcase",
+        "immersive restaurant website",
+        "virtual food preview",
+        "interactive dining experience",
+        "next generation restaurant menus",
+        "spatial restaurant experience",
         "AR Website",
         "3D Website",
         "Restaurant Website Maker",
-        "Web Development India",
-        "Affordable Website India",
-        "AR Menu Website",
-        "3D Food Visualization",
-        "Cafe Website Design",
-        "SEO for Restaurants",
-        "Interactive Website India",
-        "NextJS Web Agency",
         "Pune Website Developer",
-        "Sambhaji Nagar Web Developer",
-        "AR Website Pune",
-        "Restaurant Website Pune",
-        "augmented reality menu",
-        "3D food menu",
-        "restaurant technology",
-        "AR Menu India",
-        "3D Food Models",
-        "Smart Restaurant Menu",
-        "Contactless Menu",
-        "Interactive 3D Dining",
-        "Digital Food Models",
-        "Augmented Reality Hospitality India",
-        "Spatial Menu Solutions",
         "PlateSight",
     ],
     authors: [{ name: SITE_NAME, url: SITE_URL }],
@@ -140,8 +142,8 @@ export default function RootLayout({
                 <ThemeProvider
                     attribute="class"
                     defaultTheme="dark"
-                    enableSystem
-                    disableTransitionOnChange={false}
+                    forcedTheme="dark"
+                    disableTransitionOnChange={true}
                 >
                     <JsonLd />
                     <Header />
