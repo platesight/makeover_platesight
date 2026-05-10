@@ -32,70 +32,73 @@ export function Footer() {
                             </p>
                         </div>
                     </div>
-                    <div className="mt-12 md:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 xl:col-span-2 xl:mt-0">
-                        <div className="md:grid md:grid-cols-2 md:gap-8 lg:col-span-2">
-                            <div>
-                                <h3 className="text-sm font-semibold leading-6 text-foreground">Services</h3>
-                                <ul role="list" className="mt-4 md:mt-6 space-y-1 md:space-y-3">
-                                    <li>
-                                        <Link href="/services" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                            AR Menus
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link href="/services" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                            Web Development
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link href="/services" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                            SEO
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link href="/services" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                            3D Visualization
-                                        </Link>
-                                    </li>
-                                </ul>
-                            </div>
-                            <div className="mt-10 md:mt-0">
-                                <h3 className="text-sm font-semibold leading-6 text-foreground">Studio</h3>
-                                <ul role="list" className="mt-4 md:mt-6 space-y-1 md:space-y-3">
-                                    <li>
-                                        <Link href="/work" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                            Work
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link href="/demo" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                            Live Demo
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link href="/about" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                            About
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link href="/contact" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                            Contact
-                                        </Link>
-                                    </li>
-                                </ul>
-                            </div>
+                    <div className="mt-12 md:mt-16 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-8 xl:col-span-2 xl:mt-0">
+                        <div>
+                            <h3 className="text-sm font-semibold leading-6 text-foreground">Services</h3>
+                            <ul role="list" className="mt-4 md:mt-6 space-y-1 md:space-y-3">
+                                <li>
+                                    <Link href="/ar-menu-for-restaurants" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
+                                        AR Menus
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link href="/3d-restaurant-menu" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
+                                        3D Visualization
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link href="/services" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
+                                        Web Dev
+                                    </Link>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 className="text-sm font-semibold leading-6 text-foreground">Locations</h3>
+                            <ul role="list" className="mt-4 md:mt-6 space-y-1 md:space-y-3">
+                                <li>
+                                    <Link href="/pune" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
+                                        Pune
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link href="/mumbai" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
+                                        Mumbai
+                                    </Link>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 className="text-sm font-semibold leading-6 text-foreground">Studio</h3>
+                            <ul role="list" className="mt-4 md:mt-6 space-y-1 md:space-y-3">
+                                <li>
+                                    <Link href="/work" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
+                                        Work
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link href="/demo" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
+                                        Live Demo
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link href="/about" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
+                                        About
+                                    </Link>
+                                </li>
+                            </ul>
                         </div>
                         <div>
                             <h3 className="text-sm font-semibold leading-6 text-foreground">Legal</h3>
                             <ul role="list" className="mt-4 md:mt-6 space-y-1 md:space-y-3">
                                 <li>
                                     <Link href="/privacy" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        Privacy Policy
+                                        Privacy
                                     </Link>
                                 </li>
                                 <li>
                                     <Link href="/terms" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        Terms of Service
+                                        Terms
                                     </Link>
                                 </li>
                             </ul>
@@ -106,6 +109,11 @@ export function Footer() {
                                 <li>
                                     <Link href="/guides" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
                                         Guides
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link href="/contact" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
+                                        Contact
                                     </Link>
                                 </li>
                             </ul>

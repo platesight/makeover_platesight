@@ -119,3 +119,58 @@
     @apply bg-muted-foreground/30;
   }
 }
+
+/* ═══════════════════════════════════════════════
+   Apple Liquid Glass — Animations
+   ═══════════════════════════════════════════════ */
+
+/* Shimmer: a subtle light sweep across the glass surface */
+@keyframes glass-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.glass-shimmer {
+  animation: glass-shimmer 8s ease-in-out infinite;
+}
+
+/* Rim glow: specular highlight that drifts along the top edge */
+@keyframes glass-rim-glow {
+  0% {
+    background-position: 200% 0;
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    background-position: -200% 0;
+    opacity: 0.6;
+  }
+}
+
+.glass-rim-glow {
+  animation: glass-rim-glow 6s ease-in-out infinite;
+}
+
+/* Hover specular pulse for interactive elements */
+@keyframes glass-specular-pulse {
+  0%, 100% {
+    opacity: 0.04;
+  }
+  50% {
+    opacity: 0.08;
+  }
+}
+
+/* Prefers-reduced-motion: disable animations for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .glass-shimmer,
+  .glass-rim-glow {
+    animation: none;
+  }
+}

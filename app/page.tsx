@@ -12,13 +12,13 @@ const Portfolio = dynamic(() => import("@/components/sections/portfolio").then((
 const Cta = dynamic(() => import("@/components/sections/cta").then((mod) => mod.Cta));
 
 export const metadata: Metadata = {
-    title: "PlateSight | Next-Gen WebAR & Contactless Digital Menus",
+    title: "3D & AR Restaurant Menus That Increase Orders | PlateSight",
     description:
-        "PlateSight builds affordable AR menus, 3D product visualization, and SEO-optimized websites for restaurants, cafes, and local businesses in Pune, Sambhaji Nagar & across India.",
+        "PlateSight builds interactive 3D and AR restaurant menu experiences that help restaurants increase engagement, improve ordering, and boost revenue.",
     openGraph: {
-        title: "PlateSight | Next-Gen WebAR & Contactless Digital Menus",
+        title: "3D & AR Restaurant Menus That Increase Orders | PlateSight",
         description:
-            "Elevate dining with photorealistic 3D AR menus and QR code ordering. Boost revenue and engagement with PlateSight's interactive WebAR restaurant tech. No app download required.",
+            "PlateSight builds interactive 3D and AR restaurant menu experiences that help restaurants increase engagement, improve ordering, and boost revenue.",
         url: "/",
     },
     alternates: {

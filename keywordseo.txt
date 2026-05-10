@@ -1,0 +1,284 @@
+SEO Keyword Strategy for PlateSight
+1. Core Positioning
+
+PlateSight is not “just web design.”
+
+You are in a hybrid category:
+
+Restaurant marketing
+Restaurant tech
+3D food visualization
+AR menu experiences
+Conversion optimization for restaurants
+
+That matters because “restaurant website design” is insanely competitive and low-intent.
+
+Your edge is:
+
+“Interactive 3D/AR menus that increase orders and engagement.”
+
+That is your SEO moat.
+
+2. Main SEO Goals
+Short-Term (0–3 months)
+
+Rank for:
+
+low competition
+high buyer intent
+niche restaurant-tech keywords
+
+Goal:
+
+inbound leads
+portfolio discovery
+authority building
+Mid-Term (3–9 months)
+
+Build authority around:
+
+restaurant conversion optimization
+AR menus
+restaurant digital experiences
+food visualization
+Long-Term (9–18 months)
+
+Own searches around:
+
+“3D restaurant menus”
+“AR restaurant menus”
+“interactive restaurant menus”
+“restaurant menu visualization”
+
+These are emerging categories = huge opportunity.
+
+3. Keyword Buckets
+Bucket A — High Buyer Intent Keywords
+
+These matter MOST.
+
+People searching these are closer to buying.
+
+Keyword	Intent	Difficulty
+3D restaurant menu	Very high	Low
+AR menu for restaurants	Very high	Low
+interactive restaurant menu	High	Medium
+restaurant menu visualization	High	Low
+restaurant AR experience	High	Low
+restaurant website with 3D menu	Very high	Low
+digital restaurant menu solution	Medium	Medium
+restaurant conversion optimization	High	Medium
+restaurant menu design agency	High	Medium
+restaurant tech agency	High	Medium
+Bucket B — Local Commercial Keywords
+
+These convert HARD in India.
+
+City Pages
+
+Create pages like:
+
+/restaurant-web-design-pune
+/restaurant-web-design-mumbai
+/restaurant-marketing-delhi
+/3d-menu-services-bangalore
+
+Target keywords:
+
+Keyword
+restaurant website design Pune
+restaurant marketing agency Pune
+restaurant web development Mumbai
+menu design for restaurants India
+restaurant digital solutions Pune
+restaurant branding agency Pune
+Bucket C — Problem-Based Keywords
+
+These are insane for blogs.
+
+Restaurant owners search problems, not solutions.
+
+Problem Search	Your Angle
+how to increase restaurant orders	show 3D menus
+why customers take long to order	menu visualization
+how to improve restaurant menu	interactive previews
+how to increase average order value restaurant	upselling with visuals
+why online menus fail	bad food visualization
+reduce customer confusion restaurant menu	AR previews
+Bucket D — Future Trend Keywords
+
+THIS is where you can dominate early.
+
+Low competition.
+
+Keyword
+AI restaurant menu
+AR food preview
+3D food showcase
+immersive restaurant website
+virtual food preview
+interactive dining experience
+next generation restaurant menus
+spatial restaurant experience
+4. Content Strategy
+Priority Content Types
+A. Landing Pages (Highest ROI)
+
+Make pages for:
+
+3D restaurant menus
+AR menus
+restaurant website design
+restaurant marketing
+interactive food visualization
+
+These pages sell.
+
+B. Case Studies
+
+EXTREMELY important.
+
+Examples:
+
+“How a Pune café increased orders by 22% using 3D menus”
+“Before vs after interactive menu redesign”
+“Why visual menus outperform PDF menus”
+
+These build trust + rank well.
+
+C. SEO Blog Content
+
+Best format:
+
+“Problem → psychology → solution → demo”
+
+Examples:
+
+“Why Customers Skip Expensive Dishes (And How 3D Menus Fix It)”
+“Restaurant Menus Are Broken in 2026”
+“How Interactive Menus Increase Average Order Value”
+“Why PDF Menus Kill Conversions”
+“Best Restaurant Website Trends in India”
+“AR Menus vs Traditional Menus”
+5. Homepage SEO Structure
+Homepage Title
+3D & AR Restaurant Menus That Increase Orders | PlateSight
+Homepage Meta Description
+PlateSight builds interactive 3D and AR restaurant menu experiences that help restaurants increase engagement, improve ordering, and boost revenue.
+6. Best Pages To Create First
+
+Priority order:
+
+Homepage
+/3d-restaurant-menu
+/ar-menu-for-restaurants
+/restaurant-website-design-pune
+/case-studies
+Blog
+Industry pages
+City pages
+7. SEO Content Flywheel
+
+This is the scalable strategy.
+
+One project becomes:
+homepage portfolio item
+case study
+blog article
+Instagram reel
+LinkedIn post
+YouTube short
+before/after showcase
+SEO internal link cluster
+
+One client = 10+ content assets.
+
+8. Internal Linking Strategy
+
+VERY important.
+
+Example:
+
+Blog:
+
+“How to Increase Restaurant Orders”
+
+Links to:
+
+3D menu service page
+AR menu page
+case study
+
+This helps Google understand:
+
+“PlateSight = authority in restaurant visualization.”
+
+9. Best SEO Opportunities Right Now
+
+These are probably your biggest wins:
+
+Opportunity	Why
+“3D restaurant menu”	low competition
+“AR menu for restaurants”	emerging niche
+“interactive menu”	growing trend
+local city keywords	easy to rank
+case studies	trust + SEO
+restaurant UX blogs	high topical authority
+10. Biggest Mistake To Avoid
+
+Do NOT make the site generic.
+
+Bad:
+
+web agency
+digital solutions
+creative studio
+
+Good:
+
+“We help restaurants increase orders using immersive 3D and AR menu experiences.”
+
+Specificity wins SEO.
+
+11. Suggested Initial Keyword Stack
+
+Focus FIRST on these 15:
+
+3D restaurant menu
+AR menu for restaurants
+interactive restaurant menu
+restaurant menu visualization
+restaurant website design Pune
+restaurant marketing agency Pune
+digital menu for restaurants
+restaurant ordering experience
+restaurant website with 3D menu
+restaurant conversion optimization
+immersive restaurant website
+restaurant UX
+virtual food preview
+restaurant technology solutions
+interactive dining experience
+12. Strategic Reality
+
+You are early in a category.
+
+That is GOOD.
+
+You do not want to compete with:
+
+generic web agencies
+SEO agencies
+marketing firms
+
+You want to own:
+
+“immersive restaurant experiences.”
+
+That category can become your moat if you consistently publish:
+
+demos
+case studies
+visual content
+SEO articles
+interactive showcases

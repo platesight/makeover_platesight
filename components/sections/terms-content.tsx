@@ -35,16 +35,7 @@ const sections = [
         ],
     },
     {
-        title: "4. Buy-Out Option",
-        content: [
-            "If the client chooses to permanently discontinue the subscription but wishes to retain full independent ownership and hosting rights, a one-time buy-out fee is applicable.",
-            "Upon buy-out completion, all transferable assets (including files, AR models, and website data) will be handed over in industry-standard formats.",
-            "Ongoing support, hosting, updates, and infrastructure services will no longer be included after buy-out.",
-            "Buy-out fees are non-refundable.",
-        ],
-    },
-    {
-        title: "5. Client Responsibilities",
+        title: "4. Client Responsibilities",
         content: [
             "Provide accurate menu data, images, and branding assets.",
             "Ensure timely approvals and feedback.",
@@ -52,21 +43,21 @@ const sections = [
         ],
     },
     {
-        title: "6. Limitation of Liability",
+        title: "5. Limitation of Liability",
         content: [
-            "The service provider shall not be liable for indirect damages, revenue loss, or third-party misuse once assets are transferred or buy-out is completed.",
+            "The service provider shall not be liable for indirect damages, revenue loss, or third-party misuse.",
             "Total liability, if any, shall not exceed the total fees paid by the client in the preceding 3 months.",
         ],
     },
     {
-        title: "7. Jurisdiction & Compliance",
+        title: "6. Jurisdiction & Compliance",
         content: [
             "This agreement is intended to comply with Indian commercial and digital service standards and aligns with general international SaaS contractual norms.",
-            "Any disputes shall be subject to jurisdiction in Ch. Sambhaji Nagar, Maharashtra unless otherwise mutually agreed.",
+            "Any disputes shall be subject to jurisdiction in Pune, Maharashtra unless otherwise mutually agreed.",
         ],
     },
     {
-        title: "8. Termination",
+        title: "7. Termination",
         content: [
             "Either party may terminate with written notice of 30 days.",
             "Outstanding payments must be cleared before termination.",
@@ -74,7 +65,7 @@ const sections = [
         ],
     },
     {
-        title: "9. Force Majeure",
+        title: "8. Force Majeure",
         content: [
             "PlateSight shall not be held liable for any delay, interruption, or failure in performance of services arising from events beyond reasonable control, including but not limited to natural disasters, acts of government, war, civil unrest, strikes, power failures, internet or telecommunications outages, server or infrastructure failures, pandemics, or other unforeseen circumstances.",
             "During such events, service obligations may be suspended for the duration of the disruption without penalty or liability. PlateSight shall make reasonable efforts to restore services as soon as practicable once normal conditions resume.",
@@ -174,7 +165,7 @@ export function TermsContent() {
                             .
                         </p>
                         <p className="text-xs text-muted-foreground/50">
-                            Location: Ch. Sambhaji Nagar, Maharashtra, India
+                            Location: Pune, Maharashtra, India
                         </p>
                     </motion.div>
                 </motion.div>
