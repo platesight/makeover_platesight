@@ -114,7 +114,7 @@ export function Hero() {
                     <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent z-10 pointer-events-none" />
                     <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent z-10 pointer-events-none" />
                     <Image
-                        src="/images/hero-mockup.png"
+                        src="/images/hero.webp"
                         alt="PlateSight - Immersive AR Burger Menu Experience on Smartphone"
                         fill
                         className="object-cover object-center"

@@ -110,11 +110,6 @@ export const metadata: Metadata = {
             "Affordable AR menus, 3D websites, and SEO-powered web development for restaurants and local businesses. By PlateSight.",
         images: [DEFAULT_OG_IMAGE_PATH],
     },
-    icons: {
-        icon: "/favicon.ico",
-        shortcut: "/favicon.ico",
-        apple: "/favicon.ico",
-    },
     alternates: {
         canonical: SITE_URL,
     },
