@@ -15,6 +15,7 @@ const mainNav = [
     { name: "AR Menus", href: "/ar-menu-for-restaurants" },
     { name: "Services", href: "/services" },
     { name: "Work", href: "/work" },
+    { name: "Pricing", href: "/pricing" },
 ];
 
 const ctaItem = { name: "Live Demo", href: "/demo" };

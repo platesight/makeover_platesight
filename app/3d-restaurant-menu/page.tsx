@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
+import { PastaViewer } from "@/components/sections/pasta-viewer";
+
 export const metadata: Metadata = {
     title: "3D Restaurant Menus | Interactive Food Visualization | PlateSight",
     description:
@@ -51,11 +53,9 @@ export default function ThreeDMenuPage() {
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-24">
-                        <div className="bg-white/5 rounded-[40px] aspect-square border border-white/10 overflow-hidden relative group">
+                        <div className="bg-white/5 rounded-[40px] aspect-square border border-white/10 overflow-hidden relative group flex items-center justify-center min-h-[380px]">
                             <div className="absolute inset-0 bg-gradient-to-tr from-gold/10 via-transparent to-purple-glow/10" />
-                            <div className="absolute inset-0 flex items-center justify-center">
-                                <div className="text-gold font-serif text-2xl animate-pulse">3D Preview Area</div>
-                            </div>
+                            <PastaViewer />
                         </div>
                         <div className="space-y-8">
                             <h2 className="text-3xl md:text-4xl font-serif">Why 3D Menus?</h2>

@@ -1,78 +1,27 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Check, Sparkles, Info } from "lucide-react";
-import Link from "next/link";
+import { ArrowRight, Check, MessageCircle, MapPin } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
 
-const plans = [
-    {
-        name: "Starter",
-        description:
-            "Go digital for less than ₹34/day. AR menu, hosted website, and SSL included.",
-        price: "₹999",
-        period: "month",
-        features: [
-            "Full AR Menu & Interactive 3D Dining Experience",
-            "Custom Website / Landing Page",
-            "Mobile-First Responsive Design",
-            "Managed Hosting & Maintenance",
-            "Email & Contact Form Setup",
-            "Dedicated Support Team",
-            "SSL Security Certificate",
-        ],
-        cta: "Get Started",
-        whatsappMsg:
-            "Hi! I'm interested in the Starter Plan (₹999/month) for my restaurant.",
-        highlight: false,
-    },
-    {
-        name: "Growth",
-        description:
-            "9+ premium features in one plan. Best value for serious restaurants.",
-        price: "₹1,999",
-        period: "month",
-        features: [
-            "Everything in Starter, plus:",
-            "Advanced AR Menu Optimization & Digital Food Models",
-            "Multi-Page Professional Website",
-            "HD Gallery & Visual Showcase",
-            "Speed & Performance Optimization",
-            "Priority Support (Faster Response)",
-            "Real-Time Analytics Dashboard",
-            "WhatsApp Chat Integration",
-            "Google Maps Integration",
-        ],
-        cta: "Most Popular",
-        whatsappMsg:
-            "Hi! I'm interested in the Growth Plan (₹1,999/month) with extended AR optimization.",
-        highlight: true,
-    },
-    {
-        name: "Premium",
-        description:
-            "Complete digital transformation. Custom design, admin panel, and enterprise security.",
-        price: "₹3,499",
-        period: "month",
-        features: [
-            "Everything in Growth, plus:",
-            "Bespoke UI/UX Design",
-            "Enterprise Performance & Security",
-            "1-on-1 Dedicated Support Manager",
-            "Unlimited Feature Customization",
-            "Reservation & Booking System",
-            "Full Admin Dashboard & Controls",
-        ],
-        cta: "Go Premium",
-        whatsappMsg:
-            "Hi! I'm interested in the Premium Plan (₹3,499/month) with custom design and admin panel.",
-        highlight: false,
-    },
+const included = [
+    "20 photorealistic 3D dish models",
+    "Custom restaurant website",
+    "Custom domain setup & configuration",
+    "NFC tag setup & physical installation",
+    "Onboarding & staff training session",
+    "Managed hosting & maintenance",
+    "Menu updates whenever you need them",
+    "Dedicated support over WhatsApp",
 ];
 
 export function Pricing() {
+    const whatsappMsg = encodeURIComponent(
+        "Hi! I'm interested in PlateSight for my restaurant. I'd like to know more about the ₹8,000/month plan."
+    );
+
     return (
         <Section className="pt-24 pb-12 md:pt-48 md:pb-20">
             <Container>
@@ -84,169 +33,123 @@ export function Pricing() {
                     className="mb-10 md:mb-20 text-center"
                 >
                     <h1 className="mb-3 md:mb-4 text-3xl font-serif tracking-tight text-foreground sm:text-4xl md:text-6xl">
-                        Simple, Transparent Pricing
+                        Simple, Honest Pricing
                     </h1>
                     <p className="max-w-xl mx-auto text-base md:text-lg text-muted-foreground">
-                        Monthly subscription plans with AR Menu and Spatial Menu Solutions
-                        included. No hidden fees — cancel anytime with 30 days
-                        notice.
+                        One plan. Everything included. No setup fees, no hidden charges, no surprises.
                     </p>
                 </motion.div>
 
-                {/* Pricing Grid */}
-                <div className="grid md:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto">
-                    {plans.map((plan, index) => (
-                        <motion.div
-                            key={plan.name}
-                            initial={{ opacity: 0, y: 24 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{
-                                duration: 0.5,
-                                delay: index * 0.1,
-                            }}
-                            viewport={{ once: true }}
-                            className={`relative rounded-2xl p-[1px] group ${plan.highlight
-                                ? "bg-gradient-to-b from-gold/50 via-gold/20 to-transparent"
-                                : "bg-gradient-to-b from-border/60 via-border/20 to-transparent"
-                                }`}
-                        >
-                            {/* Popular badge */}
-                            {plan.highlight && (
-                                <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-10">
-                                    <span className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-xs font-medium bg-gold text-primary-foreground">
-                                        <Sparkles className="h-3 w-3" />
-                                        Most Popular
-                                    </span>
-                                </div>
-                            )}
-
-                            <div
-                                className={`relative h-full rounded-2xl p-6 md:p-8 flex flex-col ${plan.highlight
-                                    ? "bg-card/90 backdrop-blur-sm"
-                                    : "bg-card/60 backdrop-blur-sm"
-                                    }`}
-                            >
-                                {/* Plan name */}
-                                <div className="mb-6">
-                                    <h3 className="text-lg font-medium text-foreground mb-2">
-                                        {plan.name}
-                                    </h3>
-                                    <p className="text-sm text-muted-foreground leading-relaxed">
-                                        {plan.description}
-                                    </p>
-                                </div>
-
-                                {/* Price */}
-                                <div className="mb-6 pb-6 border-b border-border/40">
-                                    <div className="flex items-baseline gap-1">
-                                        <span className="text-3xl md:text-4xl font-bold text-foreground tracking-tight">
-                                            {plan.price}
-                                        </span>
-                                        <span className="text-sm text-muted-foreground ml-1">
-                                            /{plan.period}
-                                        </span>
-                                    </div>
-
-                                </div>
-
-                                {/* Features */}
-                                <ul className="space-y-3 mb-8 flex-1">
-                                    {plan.features.map((feature) => (
-                                        <li
-                                            key={feature}
-                                            className="flex items-start gap-3 text-sm text-muted-foreground"
-                                        >
-                                            <Check
-                                                className={`h-4 w-4 mt-0.5 shrink-0 ${plan.highlight
-                                                    ? "text-gold"
-                                                    : "text-muted-foreground/50"
-                                                    }`}
-                                            />
-                                            {feature}
-                                        </li>
-                                    ))}
-                                </ul>
-
-                                {/* CTA */}
-                                <Button
-                                    variant={
-                                        plan.highlight ? "default" : "outline"
-                                    }
-                                    size="lg"
-                                    className="h-12 w-full rounded-full text-base"
-                                    asChild
-                                >
-                                    <a
-                                        href={`https://wa.me/918669483266?text=${encodeURIComponent(plan.whatsappMsg)}`}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
-                                        {plan.cta}
-                                        <ArrowRight className="ml-2 h-4 w-4" />
-                                    </a>
-                                </Button>
-                            </div>
-                        </motion.div>
-                    ))}
-                </div>
-
-                {/* Setup Fee & Additional Info */}
+                {/* Single Pricing Card */}
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
                     viewport={{ once: true }}
-                    className="mt-12 md:mt-20 max-w-3xl mx-auto"
+                    className="max-w-2xl mx-auto"
                 >
-                    <div className="rounded-2xl border border-border/40 bg-card/40 backdrop-blur-sm p-6 md:p-8">
-                        <div className="flex items-start gap-3 mb-4">
-                            <Info className="h-5 w-5 text-gold mt-0.5 shrink-0" />
-                            <h3 className="text-base font-medium text-foreground">
-                                Setup &amp; AR Model Fees
-                            </h3>
+                    <div className="relative rounded-2xl p-[1px] bg-gradient-to-b from-gold/50 via-gold/20 to-transparent">
+                        {/* Best Value badge */}
+                        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-10">
+                            <span className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-xs font-semibold bg-gold text-black">
+                                Everything Included
+                            </span>
                         </div>
-                        <div className="space-y-3 text-sm text-muted-foreground pl-8">
-                            <p>
-                                A one-time setup fee of{" "}
-                                <span className="text-foreground font-medium">
-                                    ₹169 per AR model
-                                </span>{" "}
-                                applies, covering 3D modeling, optimization, and
-                                deployment into the AR system.
-                            </p>
-                            <p>
-                                Billing is available Monthly, Quarterly, or
-                                Annually via UPI, Bank Transfer, or Online
-                                Payment Gateway.
-                            </p>
-                            <p>
-                                All plans operate on a SaaS model — you own your
-                                content and branding. The platform and
-                                infrastructure remain with PlateSight. A buy-out
-                                option is available for full independent
-                                ownership.
+
+                        <div className="relative h-full rounded-2xl p-8 md:p-12 bg-card/90 backdrop-blur-sm">
+                            {/* Price */}
+                            <div className="text-center mb-10 pb-10 border-b border-border/40">
+                                <div className="flex items-baseline justify-center gap-2 mb-2">
+                                    <span className="text-5xl md:text-7xl font-bold text-foreground tracking-tight">
+                                        ₹8,000
+                                    </span>
+                                    <span className="text-lg text-muted-foreground">/ month</span>
+                                </div>
+                                <p className="text-muted-foreground text-sm mt-3">
+                                    Zero setup fee · Zero hidden charges · Cancel with 30 days notice
+                                </p>
+                            </div>
+
+                            {/* What's included */}
+                            <div className="mb-10">
+                                <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-6">
+                                    What you get
+                                </p>
+                                <ul className="space-y-4">
+                                    {included.map((item) => (
+                                        <li key={item} className="flex items-start gap-3 text-sm text-foreground/90">
+                                            <Check className="h-4 w-4 mt-0.5 shrink-0 text-gold" />
+                                            {item}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+
+                            {/* CTA */}
+                            <a
+                                href={`https://wa.me/918669483266?text=${whatsappMsg}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group flex items-center justify-center gap-2 w-full h-14 rounded-full bg-gold text-black font-semibold text-base hover:bg-gold/90 transition-all shadow-[0_0_30px_rgba(218,165,32,0.25)] hover:shadow-[0_0_50px_rgba(218,165,32,0.45)]"
+                            >
+                                <MessageCircle className="h-5 w-5" />
+                                Get started on WhatsApp
+                                <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                            </a>
+
+                            <p className="text-center text-xs text-muted-foreground/60 mt-4">
+                                We respond within a few hours · Free demo included
                             </p>
                         </div>
+                    </div>
+                </motion.div>
+
+                {/* Per-dish note + Outside Maharashtra */}
+                <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.1 }}
+                    viewport={{ once: true }}
+                    className="mt-10 md:mt-14 max-w-2xl mx-auto space-y-4"
+                >
+                    {/* Per-dish note */}
+                    <div className="rounded-xl border border-border/40 bg-card/40 backdrop-blur-sm p-5 md:p-6 text-sm text-muted-foreground leading-relaxed">
+                        <p>
+                            <span className="text-foreground font-medium">Need more than 20 dishes?</span>{" "}
+                            Each additional 3D model is a one-time fee of{" "}
+                            <span className="text-foreground font-medium">₹200 per dish</span> — not per month, ever.
+                            Your 20 base models are always included in the monthly plan.
+                        </p>
                     </div>
 
-                    {/* Bottom CTA */}
-                    <div className="mt-8 text-center">
-                        <p className="text-muted-foreground text-sm mb-2">
-                            Not sure which plan fits? Every restaurant is
-                            unique.
+                    {/* Outside Maharashtra */}
+                    <div className="rounded-xl border border-border/40 bg-card/40 backdrop-blur-sm p-5 md:p-6 text-sm text-muted-foreground leading-relaxed flex items-start gap-3">
+                        <MapPin className="h-4 w-4 text-gold mt-0.5 shrink-0" />
+                        <p>
+                            <span className="text-foreground font-medium">Outside Maharashtra?</span>{" "}
+                            The ₹8,000/month plan covers restaurants across Maharashtra. For other locations, pricing
+                            varies based on travel and setup logistics.{" "}
+                            <a
+                                href={`https://wa.me/918669483266?text=${encodeURIComponent("Hi! I'm outside Maharashtra and interested in PlateSight. Can you share pricing for my location?")}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-gold underline underline-offset-2 hover:text-gold/80 transition-colors"
+                            >
+                                Message us and we'll work it out.
+                            </a>
                         </p>
-                        <Button
-                            variant="ghost"
-                            size="sm"
-                            className="text-gold hover:text-gold/80"
-                            asChild
-                        >
-                            <Link href="/contact">
-                                Talk to us about your needs
-                                <ArrowRight className="ml-2 h-4 w-4" />
-                            </Link>
-                        </Button>
                     </div>
+
+                    {/* Bottom soft CTA */}
+                    <p className="text-center text-sm text-muted-foreground pt-2">
+                        Not sure if this is right for you?{" "}
+                        <a
+                            href="/contact"
+                            className="text-gold hover:text-gold/80 transition-colors underline underline-offset-2"
+                        >
+                            Let's talk first — no pressure.
+                        </a>
+                    </p>
                 </motion.div>
             </Container>
         </Section>

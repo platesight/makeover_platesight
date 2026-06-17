@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowRight, Smartphone, Zap, BarChart3 } from "lucide-react";
 
+import { PastaViewer } from "@/components/sections/pasta-viewer";
+
 export const metadata: Metadata = {
     title: "AR Menu for Restaurants | Augmented Reality Dining | PlateSight",
     description:
@@ -93,8 +95,8 @@ export default function ARMenuPage() {
                                     </Link>
                                 </Button>
                             </div>
-                            <div className="aspect-[4/3] rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center font-serif text-xl text-gold/40 italic">
-                                [AR Visualization Demo]
+                            <div className="aspect-[4/3] rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center min-h-[380px] overflow-hidden">
+                                <PastaViewer />
                             </div>
                         </div>
                     </div>

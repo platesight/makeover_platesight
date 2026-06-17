@@ -5,3 +5,7 @@ dist
 .claude
 .next
 dev
+*_export-*.md
+user-memory-*.md
+user_memories_*.md
+chcnages.md

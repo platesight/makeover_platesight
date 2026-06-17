@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 
-
 const values = [
     {
         title: "Precision",
@@ -29,26 +28,40 @@ export function Trust() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
-                    className="mb-10 md:mb-24 text-center"
+                    className="mb-10 md:mb-20 text-center"
                 >
                     <h1 className="mb-3 md:mb-4 text-3xl font-serif tracking-tight text-foreground sm:text-4xl md:text-6xl">
                         About PlateSight
-                        <br />
-                        Studio
                     </h1>
-                    <p className="max-w-xl mx-auto text-base md:text-lg text-muted-foreground leading-relaxed">
-                        PlateSight is an AR-first digital studio based in Pune and Sambhaji Nagar, India. We design and build immersive
-                        web experiences for restaurants, cafes, and local businesses.
+                </motion.div>
+
+                {/* Founder Story */}
+                <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5 }}
+                    viewport={{ once: true }}
+                    className="max-w-2xl mx-auto mb-16 md:mb-24"
+                >
+                    <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-6">
+                        PlateSight was started by{" "}
+                        <span className="text-foreground font-medium">Gandhaar</span> and{" "}
+                        <span className="text-foreground font-medium">Aditya</span> — two people who kept watching
+                        restaurants struggle to show customers what their food actually looked like.
+                    </p>
+                    <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
+                        The solution wasn&apos;t a better photo. It was letting customers hold the dish in their hands
+                        before it arrived at the table. That&apos;s what we built.
                     </p>
                 </motion.div>
 
-                {/* Philosophy — simple blockquote */}
+                {/* Philosophy */}
                 <motion.blockquote
                     initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
                     viewport={{ once: true }}
-                    className="border-l-2 border-gold/40 pl-5 md:pl-8 mb-12 md:mb-24 max-w-2xl mx-auto"
+                    className="border-l-2 border-gold/40 pl-5 md:pl-8 mb-16 md:mb-24 max-w-2xl mx-auto"
                 >
                     <p className="text-lg md:text-2xl font-serif text-foreground leading-relaxed">
                         &ldquo;Technology should feel invisible. The best digital experiences
@@ -60,7 +73,7 @@ export function Trust() {
                 {/* Values */}
                 <div>
                     <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground mb-10 text-center">
-                        Core values
+                        How we work
                     </p>
                     <div className="grid gap-0 md:grid-cols-3 border-t border-border/40">
                         {values.map((value, index) => (

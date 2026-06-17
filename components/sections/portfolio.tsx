@@ -1,35 +1,24 @@
 "use client";
 
-
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
+import Image from "next/image";
 
 const projects = [
     {
-        title: "Terra",
-        category: "AR Menu - Cafe",
+        title: "PlateSight Demo Portal",
+        category: "AR Menu Showcase",
         description:
-            "A modern cafe featuring immersive 3D dish previews. Clean design, intuitive AR, and fast performance.",
-        link: "https://terra.platesight.in",
+            "Our primary live demo site highlighting interactive dining. Let your customers experience fluid 3D dish previews and augmented reality right on their table.",
+        link: "https://demo.platesight.in",
+        image: "/images/portfolio-demo.png",
         stats: [
-            { label: "Lighthouse", value: "95+" },
-            { label: "AR Objects", value: "3+" },
+            { label: "AR Ready", value: "Yes" },
+            { label: "Interactions", value: "Smooth" },
         ],
-        tags: ["3D Visualization", "Speed Optimized", "Responsive"],
-    },
-    {
-        title: "BrewBurg",
-        category: "AR Menu - Restaurant",
-        description:
-            "A craft burger restaurant reimagined with AR menus. Scan, view burgers in 3D, and order with confidence.",
-        link: "https://brewburg.platesight.in",
-        stats: [
-            { label: "Load Time", value: "<1s" },
-            { label: "3D Models", value: "3+" },
-        ],
-        tags: ["AR Menu Scan", "3D Preview", "Mobile-First"],
+        tags: ["3D Catalog", "NFC Enabled", "Conversion Optimized"],
     },
 ];
 
@@ -47,66 +36,106 @@ export function Portfolio() {
                         Selected work
                     </h1>
                     <p className="max-w-xl mx-auto text-base md:text-lg text-muted-foreground">
-                        Real projects. Real results.
+                        Real live projects. Interactive dining experiences built for high performance.
                     </p>
-
-
                 </motion.div>
 
-                <div className="space-y-0">
+                <div className="space-y-16 md:space-y-24">
                     {projects.map((project, index) => (
-                        <motion.a
+                        <motion.div
                             key={project.title}
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            initial={{ opacity: 0, y: 24 }}
+                            initial={{ opacity: 0, y: 40 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: index * 0.1 }}
-                            viewport={{ once: true }}
-                            className="group block py-8 md:py-14 px-3 md:px-4 border-b border-border/40 first:border-t transition-colors hover:bg-muted/30 active:bg-muted/40 rounded-lg"
+                            transition={{ duration: 0.6, delay: index * 0.1 }}
+                            viewport={{ once: true, margin: "-100px" }}
+                            className="group relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center py-8 px-4 border-b border-border/40 pb-16 last:border-b-0"
                         >
-                            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 lg:gap-12">
-                                <div className="flex-1">
-                                    <span className="text-xs font-medium text-gold/70 uppercase tracking-widest">
+                            {/* Text Content */}
+                            <div className="lg:col-span-5 space-y-6">
+                                <div>
+                                    <span className="text-xs font-semibold text-gold tracking-widest uppercase">
                                         {project.category}
                                     </span>
-
-                                    <h2 className="text-2xl md:text-3xl font-medium text-foreground mt-2 mb-3 flex items-center gap-3">
+                                    <h2 className="text-2xl md:text-4xl font-serif text-foreground mt-2 mb-3">
                                         {project.title}
-                                        <ArrowUpRight className="h-5 w-5 text-muted-foreground/30 transition-all duration-200 group-hover:text-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                                     </h2>
-
-                                    <p className="text-muted-foreground leading-relaxed text-sm md:text-base max-w-lg mb-5">
+                                    <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
                                         {project.description}
                                     </p>
-
-                                    <div className="flex flex-wrap gap-2">
-                                        {project.tags.map((tag) => (
-                                            <span
-                                                key={tag}
-                                                className="text-xs text-muted-foreground/60 border border-border/50 rounded-md px-2.5 py-1 min-h-[28px] inline-flex items-center"
-                                            >
-                                                {tag}
-                                            </span>
-                                        ))}
-                                    </div>
                                 </div>
 
-                                <div className="flex gap-8 md:gap-12 lg:pt-6 mt-4 lg:mt-0">
+                                <div className="flex gap-8 py-2 border-y border-white/5">
                                     {project.stats.map((stat) => (
-                                        <div key={stat.label} className="text-center">
-                                            <span className="text-2xl font-bold text-foreground block">
+                                        <div key={stat.label}>
+                                            <span className="text-xl md:text-2xl font-bold text-foreground block">
                                                 {stat.value}
                                             </span>
-                                            <span className="text-xs text-muted-foreground mt-1 block">
+                                            <span className="text-xs text-muted-foreground uppercase tracking-wider">
                                                 {stat.label}
                                             </span>
                                         </div>
                                     ))}
                                 </div>
+
+                                <div className="flex flex-wrap gap-2">
+                                    {project.tags.map((tag) => (
+                                        <span
+                                            key={tag}
+                                            className="text-xs text-muted-foreground/60 border border-border/50 rounded-md px-2.5 py-1"
+                                        >
+                                            {tag}
+                                        </span>
+                                    ))}
+                                </div>
+
+                                <a
+                                    href={project.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-2 text-sm font-semibold text-gold hover:text-white transition-colors duration-200 group/link pt-2"
+                                >
+                                    <span>Visit Live Website</span>
+                                    <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                                </a>
                             </div>
-                        </motion.a>
+
+                            {/* Screenshot Mockup Container */}
+                            <div className="lg:col-span-7">
+                                <a
+                                    href={project.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="block group-hover:-translate-y-1 transition-transform duration-300"
+                                >
+                                    {/* Browser frame */}
+                                    <div className="bg-[#1A1A1A] rounded-xl overflow-hidden border border-white/10 shadow-2xl">
+                                        {/* Browser header */}
+                                        <div className="bg-[#121212] px-4 py-3 border-b border-white/5 flex items-center justify-between">
+                                            <div className="flex gap-1.5">
+                                                <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
+                                                <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
+                                                <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
+                                            </div>
+                                            <div className="bg-white/5 rounded-md px-3 py-1 text-[10px] text-muted-foreground/80 font-mono w-1/2 text-center truncate">
+                                                {project.link.replace("https://", "")}
+                                            </div>
+                                            <div className="w-10" />
+                                        </div>
+                                        {/* Screenshot Image wrapper */}
+                                        <div className="relative aspect-[16/10] overflow-hidden bg-black flex items-center justify-center">
+                                            <Image
+                                                src={project.image}
+                                                alt={project.title}
+                                                fill
+                                                className="object-cover object-top opacity-90 transition-transform duration-500 group-hover:scale-105"
+                                                sizes="(max-w-768px) 100vw, 800px"
+                                                priority={index === 0}
+                                            />
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </motion.div>
                     ))}
                 </div>
             </Container>

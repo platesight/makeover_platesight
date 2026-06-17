@@ -60,7 +60,7 @@ export function ContactForm() {
                         Let&apos;s talk
                     </h1>
                     <p className="max-w-xl mx-auto text-base md:text-lg text-muted-foreground">
-                        Tell us about your restaurant. We&apos;ll put together a clear plan — no sales pitch, no pressure.
+                        Tell us about your restaurant. We&apos;ll come back with a clear plan — no sales pitch, no pressure, free demo included.
                     </p>
                 </motion.div>
 
@@ -155,10 +155,13 @@ export function ContactForm() {
 
                             <div className="text-center space-y-1 pt-2">
                                 <p className="text-xs text-muted-foreground/60">
-                                    Opens WhatsApp with your message pre-filled.
+                                    Opens WhatsApp with your message pre-filled — we reply same day.
                                 </p>
                                 <p className="text-xs text-muted-foreground/60">
-                                    We respond within 24 hours · platesight@gmail.com
+                                    Prefer email? Write to{" "}
+                                    <a href="mailto:platesight@gmail.com" className="underline underline-offset-2 hover:text-muted-foreground transition-colors">
+                                        platesight@gmail.com
+                                    </a>
                                 </p>
                             </div>
                         </form>

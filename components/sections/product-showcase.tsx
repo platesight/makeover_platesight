@@ -7,12 +7,12 @@ import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/motion";
 import { CheckCircle2 } from "lucide-react";
 
 const features = [
-    "Real-time analytics and views",
-    "Instant menu updates",
-    "QR code generation",
-    "Customer engagement metrics",
-    "Custom branding & colors",
-    "Seamless POS integration",
+    "See which 3D dishes get the most attention",
+    "Change prices or dishes in under 2 minutes",
+    "Print-ready QR codes for every table",
+    "Know what's selling before it sells out",
+    "Looks exactly like your brand — not ours",
+    "Real-time view counts per dish",
 ];
 
 export function ProductShowcase() {
@@ -23,7 +23,7 @@ export function ProductShowcase() {
 
             <Container>
                 <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
-                    
+
                     {/* Left: Dashboard Mockup */}
                     <div className="w-full lg:w-3/5 relative">
                         <FadeIn duration={1.2}>
@@ -31,12 +31,12 @@ export function ProductShowcase() {
                                 <div className="absolute inset-0 bg-gradient-to-tr from-black/40 via-transparent to-transparent z-10 pointer-events-none" />
                                 <Image
                                     src="/images/dashboard-mockup.png"
-                                    alt="PlateSight Interactive Restaurant Dashboard for AR Menu Analytics"
+                                    alt="PlateSight restaurant dashboard — track which dishes customers view in 3D"
                                     fill
                                     className="object-cover object-left-top transform group-hover:scale-105 transition-transform duration-700 ease-out"
                                 />
                             </div>
-                            
+
                             {/* Floating Stats Card */}
                             <div className="absolute -bottom-8 -right-8 bg-card border border-white/10 rounded-2xl p-6 shadow-2xl backdrop-blur-xl z-20 hidden md:block">
                                 <div className="flex items-center gap-4">
@@ -46,8 +46,8 @@ export function ProductShowcase() {
                                         </svg>
                                     </div>
                                     <div>
-                                        <p className="text-sm text-muted-foreground">Average Order Value</p>
-                                        <p className="text-2xl font-bold text-foreground">+32.4%</p>
+                                        <p className="text-sm text-muted-foreground">Avg. Order Value</p>
+                                        <p className="text-2xl font-bold text-foreground">Goes up</p>
                                     </div>
                                 </div>
                             </div>
@@ -59,13 +59,16 @@ export function ProductShowcase() {
                         <StaggerContainer>
                             <StaggerItem>
                                 <h2 className="text-4xl md:text-5xl font-serif mb-6 text-foreground leading-tight">
-                                    Control your <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold to-purple-accent">digital dining room.</span>
+                                    See exactly{" "}
+                                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold to-purple-accent">
+                                        what&apos;s working.
+                                    </span>
                                 </h2>
                             </StaggerItem>
-                            
+
                             <StaggerItem>
                                 <p className="text-lg text-muted-foreground mb-8">
-                                    Our powerful, intuitive dashboard puts you in complete control. Update prices in real-time, track exactly which dishes customers are viewing in 3D, and optimize your menu for maximum revenue.
+                                    Track which dishes your customers are looking at in 3D, update your menu in real time, and watch your average order value grow — all from one simple dashboard.
                                 </p>
                             </StaggerItem>
 
@@ -81,7 +84,6 @@ export function ProductShowcase() {
                             </StaggerItem>
                         </StaggerContainer>
                     </div>
-
                 </div>
             </Container>
         </Section>

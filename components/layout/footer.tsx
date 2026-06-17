@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MessageCircle } from "lucide-react";
 
 export function Footer() {
     return (
@@ -10,19 +11,31 @@ export function Footer() {
                             PlateSight
                         </Link>
                         <p className="text-sm leading-6 text-muted-foreground max-w-xs">
-                            AR &amp; 3D website development for restaurants, cafes, and local businesses.
+                            We build AR menus and immersive restaurant websites that make customers order more.
                         </p>
-                        <div className="text-sm text-muted-foreground space-y-1">
-                            <p>Pune &amp; Sambhaji Nagar, India</p>
-                            <a
-                                href="https://wa.me/918669483266"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hover:text-foreground transition-colors inline-block min-h-[44px] flex items-center"
-                            >
-                                +91 8669483266 (WhatsApp)
-                            </a>
-                            <p>
+                        <div className="text-sm text-muted-foreground space-y-2">
+                            <p>Pune &amp; Sambhaji Nagar, Maharashtra</p>
+                            <div className="flex flex-col space-y-1.5 pt-1">
+                                <a
+                                    href="https://wa.me/918669483266"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="hover:text-foreground transition-colors inline-flex items-center gap-2 min-h-[24px]"
+                                >
+                                    <MessageCircle className="w-4 h-4 text-[#25D366]" />
+                                    +91 86694 83266 (WhatsApp)
+                                </a>
+                                <a
+                                    href="https://wa.me/917020990988"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="hover:text-foreground transition-colors inline-flex items-center gap-2 min-h-[24px]"
+                                >
+                                    <MessageCircle className="w-4 h-4 text-[#25D366]" />
+                                    +91 70209 90988 (WhatsApp)
+                                </a>
+                            </div>
+                            <p className="pt-1">
                                 <a
                                     href="mailto:platesight@gmail.com"
                                     className="hover:text-foreground transition-colors min-h-[44px] inline-flex items-center"
@@ -49,6 +62,11 @@ export function Footer() {
                                 <li>
                                     <Link href="/services" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
                                         Web Dev
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link href="/pricing" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
+                                        Pricing
                                     </Link>
                                 </li>
                             </ul>
@@ -122,7 +140,7 @@ export function Footer() {
                 </div>
                 <div className="mt-10 md:mt-16 border-t border-border/40 pt-6 md:pt-8">
                     <p className="text-xs leading-5 text-muted-foreground">
-                        &copy; {new Date().getFullYear()} PlateSight. All rights reserved. | AR &amp; 3D Website Development Studio — Pune, India.
+                        &copy; {new Date().getFullYear()} PlateSight. All rights reserved. | AR &amp; 3D Restaurant Menu Studio — Maharashtra, India.
                     </p>
                 </div>
             </div>

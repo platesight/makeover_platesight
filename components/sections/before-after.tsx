@@ -1,5 +1,6 @@
 "use client";
 
+import Script from "next/script";
 import { motion } from "framer-motion";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -9,6 +10,11 @@ import { Frown, Sparkles } from "lucide-react";
 export function BeforeAfter() {
     return (
         <Section className="relative py-24 md:py-32 overflow-hidden border-y border-white/5">
+            <Script
+                type="module"
+                src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
+                strategy="lazyOnload"
+            />
             <Container>
                 <div className="text-center max-w-3xl mx-auto mb-16 md:mb-24">
                     <FadeIn>
@@ -25,7 +31,7 @@ export function BeforeAfter() {
                     {/* The Past */}
                     <FadeIn delay={0.1} className="relative rounded-3xl p-8 md:p-12 border border-white/5 bg-white/5 backdrop-blur-sm overflow-hidden group">
                         <div className="absolute inset-0 bg-gradient-to-br from-transparent to-black/40 z-0" />
-                        <div className="relative z-10 flex flex-col h-full min-h-[400px] justify-between">
+                        <div className="relative z-10 flex flex-col h-full min-h-[420px] justify-between">
                             <div>
                                 <div className="inline-flex items-center gap-2 px-3 py-1 mb-8 rounded-full bg-white/5 border border-white/10 text-muted-foreground text-sm">
                                     <Frown className="w-4 h-4" />
@@ -43,27 +49,36 @@ export function BeforeAfter() {
                                     </li>
                                     <li className="flex items-center gap-3">
                                         <div className="w-1.5 h-1.5 rounded-full bg-destructive/50" />
-                                        Missed upsell opportunities
+                                        Missed upsell opportunities every single day
                                     </li>
                                 </ul>
                             </div>
-                            
-                            {/* Abstract representation of boring menu */}
-                            <div className="mt-12 opacity-50 group-hover:opacity-30 transition-opacity">
-                                <div className="w-full h-4 bg-white/10 rounded mb-3 w-3/4" />
-                                <div className="w-full h-4 bg-white/10 rounded mb-3 w-full" />
-                                <div className="w-full h-4 bg-white/10 rounded mb-8 w-5/6" />
-                                <div className="w-full h-4 bg-white/10 rounded mb-3 w-1/2" />
+
+                            {/* Abstract boring menu mockup */}
+                            <div className="mt-12 opacity-40 group-hover:opacity-20 transition-opacity space-y-3">
+                                <div className="flex gap-3 items-center">
+                                    <div className="h-3 bg-white/10 rounded w-1/3" />
+                                    <div className="h-3 bg-white/10 rounded w-1/4" />
+                                </div>
+                                <div className="h-3 bg-white/10 rounded w-full" />
+                                <div className="h-3 bg-white/10 rounded w-5/6" />
+                                <div className="h-3 bg-white/10 rounded w-3/4" />
+                                <div className="h-px bg-white/5 my-4" />
+                                <div className="flex gap-3 items-center">
+                                    <div className="h-3 bg-white/10 rounded w-1/2" />
+                                    <div className="h-3 bg-white/10 rounded w-1/4" />
+                                </div>
+                                <div className="h-3 bg-white/10 rounded w-4/5" />
                             </div>
                         </div>
                     </FadeIn>
 
-                    {/* The Future */}
+                    {/* The Future — real 3D model */}
                     <FadeIn delay={0.3} className="relative rounded-3xl p-8 md:p-12 border border-gold/30 bg-plum/20 backdrop-blur-md overflow-hidden group shadow-[0_0_50px_rgba(218,165,32,0.1)]">
                         <div className="absolute inset-0 bg-gradient-to-br from-purple-glow/30 to-transparent z-0" />
                         <div className="absolute right-0 bottom-0 w-64 h-64 bg-gold/20 blur-[100px] rounded-full z-0" />
-                        
-                        <div className="relative z-10 flex flex-col h-full min-h-[400px] justify-between">
+
+                        <div className="relative z-10 flex flex-col h-full min-h-[420px] justify-between">
                             <div>
                                 <div className="inline-flex items-center gap-2 px-3 py-1 mb-8 rounded-full bg-gold/10 border border-gold/30 text-gold text-sm font-medium">
                                     <Sparkles className="w-4 h-4" />
@@ -73,37 +88,38 @@ export function BeforeAfter() {
                                 <ul className="space-y-4 text-foreground/90">
                                     <li className="flex items-center gap-3">
                                         <div className="w-1.5 h-1.5 rounded-full bg-gold" />
-                                        Photorealistic 3D visualization
+                                        Photorealistic 3D — customers see every detail
                                     </li>
                                     <li className="flex items-center gap-3">
                                         <div className="w-1.5 h-1.5 rounded-full bg-gold" />
-                                        Interactive ordering experience
+                                        Interactive — spin, zoom, inspect before ordering
                                     </li>
                                     <li className="flex items-center gap-3">
                                         <div className="w-1.5 h-1.5 rounded-full bg-gold" />
-                                        Proven 30% increase in order value
+                                        Customers order more confidently — and more often
                                     </li>
                                 </ul>
                             </div>
 
-                            {/* Abstract representation of 3D AR */}
-                            <div className="mt-12 flex justify-center items-center">
-                                <motion.div 
-                                    className="w-32 h-32 rounded-full border border-gold/50 flex items-center justify-center relative"
-                                    animate={{ 
-                                        rotateY: 360,
-                                        rotateX: [0, 10, -10, 0]
-                                    }}
-                                    transition={{
-                                        duration: 8,
-                                        repeat: Infinity,
-                                        ease: "linear"
-                                    }}
-                                >
-                                    <div className="absolute inset-0 rounded-full border border-gold/20 scale-110" />
-                                    <div className="absolute inset-0 rounded-full border border-gold/10 scale-125" />
-                                    <span className="text-gold font-bold tracking-widest text-sm">3D AR</span>
-                                </motion.div>
+                            {/* Real 3D model instead of the placeholder circle */}
+                            <div className="mt-8 flex flex-col items-center justify-center relative">
+                                <div className="absolute inset-0 bg-gold/5 blur-[40px] rounded-full -z-10" />
+                                <model-viewer
+                                    src="/models/pasta8k.glb?v=3"
+                                    auto-rotate
+                                    camera-controls
+                                    disable-zoom
+                                    interaction-prompt="none"
+                                    shadow-intensity="1.2"
+                                    shadow-softness="0.8"
+                                    exposure="1.0"
+                                    environment-image="neutral"
+                                    camera-orbit="30deg 70deg 105%"
+                                    style={{ width: "100%", height: "220px" }}
+                                />
+                                <p className="text-xs text-gold/70 tracking-wide mt-2">
+                                    Drag to spin · Your customers see this, live
+                                </p>
                             </div>
                         </div>
                     </FadeIn>
