@@ -117,9 +117,7 @@ export function BeforeAfter() {
                                     camera-orbit="30deg 70deg 105%"
                                     style={{ width: "100%", height: "220px" }}
                                 />
-                                <p className="text-xs text-gold/70 tracking-wide mt-2">
-                                    Drag to spin · Your customers see this, live
-                                </p>
+
                             </div>
                         </div>
                     </FadeIn>

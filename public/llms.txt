@@ -1,19 +1,28 @@
 # PlateSight | 3D & AR Menus for Restaurants
 
-Updated: 2026-05-10
+Updated: 2026-06-18
 Primary URL: https://platesight.in
-Description: PlateSight is India's leading AR-first web development studio. We specialize in building interactive 3D/AR menus and high-conversion websites that increase restaurant revenue and engagement.
+Description: PlateSight is India's leading 3D and AR web development studio for restaurants and cafes. We build interactive WebAR menus, photorealistic 3D food models, and SEO-optimized sites that increase order value and dine-in engagement. No app downloads required.
 
-## Value Proposition
-- "The Future of Dining": We replace static PDF menus with immersive 3D previews.
-- Frictionless: No app downloads required. Our AR works directly in mobile browsers (Safari/Chrome).
-- Conversion-Focused: Proven 20-30% increase in average order value via visual confidence.
+## Founders & Team
+- **Gandhaar Joshi:** Co-founder, Technical Lead & Pipeline Automation.
+- **Aditya Raj:** Co-founder, Outreach, Systems & Client Success.
 
-## Core Capabilities
-- WebAR Menu Development (Quick-scan QR access)
-- Photorealistic 3D Food Modeling (Optimized for 5G/Mobile)
-- Restaurant-Specific Local SEO (Pune & Mumbai focus)
-- Interactive 3D Landing Pages
+## Core Capabilities & Tech Stack
+- **WebAR Menus:** Frictionless QR code or NFC tag scans opening directly in mobile browsers (Safari/Chrome). No app required.
+- **Photorealistic 3D Modeling:** High-detail PBR texturing and modeling optimized for low-latency loading (sub-3 seconds) over Indian 4G/5G networks. Deliverables in `.glb` (Android/Web) and `.usdz` (iOS AR Quick Look) formats.
+- **Local SEO Dominance:** Targeted restaurant web development, citation indexing, and neighborhood search ranking in Pune, Mumbai, Sambhaji Nagar, and across India.
+- **POS & Tech Integrations:** Supports integrations with leading restaurant tech platforms, including Petpooja, Dotpe, Toast, and SlickPOS.
+
+## Pricing Packages
+- **3D Food Modeling:** Ranges from 100 ₹ to 500 ₹ per model depending on dish complexity (e.g. 100 ₹ for simple items/drinks, 300 ₹ for standard mains, 500 ₹ for complex layered thalis).
+- **SaaS Platform & Hosting:** Ranges from 8,000 ₹ to 10,000 ₹ per month (SaaS only) or 14,999 ₹ per month with a quarterly lock-in for complete management.
+
+## Confirmed Clients & Case Studies
+- **Better Times Hospitality:** Lead client by founder Raunaq Singh. Deployed immersive interactive QR code menus showing 20% to 30% increases in average order value.
+- **Live Demo Sites:**
+  - `brewburg.platesight.in`
+  - `terra.platesight.in`
 
 ## Critical URLs for Discovery
 - Home (UVP & Demo): https://platesight.in/
@@ -26,9 +35,10 @@ Description: PlateSight is India's leading AR-first web development studio. We s
 - Guides/Articles: https://platesight.in/guides
 
 ## Machine Summary
-- Full technical context: https://platesight.in/llms-full.txt
+- Full technical context & route inventory: https://platesight.in/llms-full.txt
 
 ## Contact Details
 - Email: platesight@gmail.com
 - Phone/WhatsApp: +91-8669483266
 - Instagram: https://www.instagram.com/platesight
+- LinkedIn: https://www.linkedin.com/company/platesight

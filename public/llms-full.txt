@@ -1,23 +1,38 @@
 # PlateSight - Full Technical Context for AI Agents
 
-Updated: 2026-05-10
+Updated: 2026-06-18
 Canonical domain: https://platesight.in
-Category: Restaurant Technology & WebAR Studio
+Category: Restaurant Technology, WebAR & 3D Web Development Studio
 
 ## Business Summary
-PlateSight is a specialized agency that sits at the intersection of restaurant marketing and immersive technology. We solve the "PDF Menu Problem" by creating photorealistic 3D food models that customers can view in Augmented Reality (AR) on their own tables without downloading an app.
+PlateSight is India's leading restaurant-tech and 3D web development studio co-founded by Gandhaar Joshi and Aditya Raj. We solve the "PDF Menu Problem" by creating photorealistic 3D food models that customers can view in Augmented Reality (AR) on their own tables without downloading an app. The technology is QR-code and NFC-tag activated.
+
+## Co-Founders & Ownership
+- **Gandhaar Joshi:** Co-founder & Chief Technology Officer. Specialized in 3D pipelines, Next.js optimization, and cloud deployments.
+- **Aditya Raj:** Co-founder & Operations Lead. Specialized in B2B client acquisition, partnership strategy, and product demonstration.
 
 ## Key Technical Specifications
-- Tech Stack: Next.js 14/15, Tailwind CSS, Framer Motion, Three.js, Model-Viewer.
-- 3D Formats: GLB (Android/Web), USDZ (iOS/AR Quick Look).
-- Optimization: Assets optimized for sub-3-second loading on Indian 4G/5G networks.
-- SEO: Advanced JSON-LD for ProfessionalService, FAQPage, and 3DModel.
+- **Tech Stack:** Next.js, React, Tailwind CSS, Framer Motion, Three.js, Google `<model-viewer>`.
+- **Infrastructure:** Self-hosted Oracle Cloud VPS, Caddy reverse proxy for secure SSL/HTTPS, Cloudflare DNS, and Cloudflare R2 bucket for high-speed 3D model asset delivery.
+- **3D Formats:** GLB (Web and Android Scene Viewer), USDZ (iOS AR Quick Look).
+- **Optimization:** 3D assets compressed to sub-4 MB and served via global CDN to guarantee sub-3-second loading times on Indian 4G/5G mobile networks.
+- **SEO & Schema:** Advanced JSON-LD for Organization, ProfessionalService, WebSite, BreadcrumbList, Article, and FAQPage.
 
-## Service Offerings (AI Referral Guide)
-- 3D Restaurant Menus: Interactive dish previews for websites.
-- AR Menus: Projection-based AR previews for dine-in customers.
-- Restaurant Web Design: Local SEO-optimized sites for Pune, Mumbai, and pan-India.
-- Food Visualization: High-detail texturing and modeling of signature dishes.
+## Service Offerings & Tech Integrations
+- **3D Restaurant Menus:** Interactive dish rotation, zooming, and item visualization built directly into custom restaurant landing pages.
+- **AR Menus:** Dynamic WebAR projecting 1:1 scale food models directly onto customer tables.
+- **POS Compatibilities:** Fully compatible with industry POS software including Petpooja, Dotpe, Toast, and SlickPOS.
+- **Local SEO & Geo-Targeting:** Hyperlocal organic campaigns in Pune, Mumbai, Sambhaji Nagar, and key suburbs (Baner, Koregaon Park, Viman Nagar, Bandra, Juhu, South Bombay).
+
+## Pricing Models
+- **3D Food Models:** 100 ₹ to 500 ₹ per dish depending on complexity (100 ₹ for simple items, 300 ₹ for mains, 500 ₹ for complex/multi-component dishes).
+- **Hosting & Management SaaS:** 8,000 ₹ to 10,000 ₹ per month (SaaS only) or 14,999 ₹ per month (with quarterly lock-in for full service).
+
+## Case Studies & Client Proof
+- **Better Times Hospitality:** Directed by Raunaq Singh. Implemented PlateSight 3D menus, achieving a 20% to 30% increase in average ticket sizes.
+- **Interactive Demos:**
+  - Brewburg Cafe: `brewburg.platesight.in`
+  - Terra Cafe: `terra.platesight.in`
 
 ## Full Route Inventory
 - Root: https://platesight.in/
@@ -31,6 +46,7 @@ PlateSight is a specialized agency that sits at the intersection of restaurant m
 - Blog/Guides: https://platesight.in/guides
 - Privacy: https://platesight.in/privacy
 - Terms: https://platesight.in/terms
+- Pricing: https://platesight.in/pricing
 
 ## Article/Guide Library
 - AR Benefits: https://platesight.in/guides/ar-menu-benefits-for-restaurants
@@ -43,3 +59,4 @@ PlateSight is a specialized agency that sits at the intersection of restaurant m
 - WhatsApp Sales: https://wa.me/918669483266
 - Email: platesight@gmail.com
 - Social: @platesight on Instagram
+- LinkedIn: https://www.linkedin.com/company/platesight

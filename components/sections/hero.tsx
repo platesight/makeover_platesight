@@ -118,11 +118,7 @@ export function Hero() {
                         />
                     </motion.div>
 
-                    {/* Drag hint */}
-                    <div className="flex items-center gap-2 mt-3 text-[11px] text-muted-foreground/60 tracking-wide">
-                        <span className="w-1 h-1 rounded-full bg-gold/60 animate-pulse" />
-                        <span>Drag to spin · This is what your customers see</span>
-                    </div>
+
                 </div>
             </FadeIn>
         </Section>

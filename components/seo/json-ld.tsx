@@ -30,6 +30,14 @@ export function JsonLd() {
             "SEO for Local Businesses",
             "Next.js & React Development",
             "Photorealistic 3D Modeling",
+            "3D Restaurant Menus",
+            "AR Menus for Restaurants",
+            "Interactive Restaurant Menus",
+            "Petpooja POS 3D Integration",
+            "Dotpe 3D Menu Integration",
+            "Contactless QR Code Menus",
+            "NFC Restaurant Menu Solutions",
+            "Interactive Food Preview"
         ],
     };
 
@@ -43,6 +51,19 @@ export function JsonLd() {
         priceRange: "$$",
         description:
             "AR and 3D website development studio for restaurants, cafes, and local businesses in Pune, Sambhaji Nagar, and across India.",
+        address: {
+            "@type": "PostalAddress",
+            "streetAddress": "Baner Road",
+            "addressLocality": "Pune",
+            "addressRegion": "Maharashtra",
+            "postalCode": "411045",
+            "addressCountry": "IN"
+        },
+        geo: {
+            "@type": "GeoCoordinates",
+            "latitude": 18.5590,
+            "longitude": 73.7868
+        },
         areaServed: [
             {
                 "@type": "City",
@@ -79,28 +100,28 @@ export function JsonLd() {
                     "@type": "Offer",
                     itemOffered: {
                         "@type": "Service",
-                        name: "AR Website Development",
+                        name: "3D Restaurant Menu Development",
                     },
                 },
                 {
                     "@type": "Offer",
                     itemOffered: {
                         "@type": "Service",
-                        name: "3D Website Experiences",
+                        name: "AR Menu Solutions for Restaurants",
                     },
                 },
                 {
                     "@type": "Offer",
                     itemOffered: {
                         "@type": "Service",
-                        name: "SEO Optimization",
+                        name: "Restaurant Local SEO & Optimization",
                     },
                 },
                 {
                     "@type": "Offer",
                     itemOffered: {
                         "@type": "Service",
-                        name: "Custom Web Development",
+                        name: "Custom WebAR & 3D Interactive Design",
                     },
                 },
             ],
@@ -133,14 +154,13 @@ export function JsonLd() {
         },
         sameAs: [
             "https://www.linkedin.com/in/aditya-raj",
-            "https://www.wikidata.org/wiki/Q_Aditya_Raj_Placeholder"
         ]
     };
 
     const founderGandhaar = {
         "@context": "https://schema.org",
         "@type": "Person",
-        name: "Gandhaar",
+        name: "Gandhaar Joshi",
         jobTitle: "Founder",
         worksFor: {
             "@type": "Organization",
@@ -148,7 +168,6 @@ export function JsonLd() {
         },
         sameAs: [
             "https://www.linkedin.com/in/gandhaar-joshi",
-            "https://www.wikidata.org/wiki/Q_Gandhaar_Placeholder"
         ]
     };
 

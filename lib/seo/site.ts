@@ -14,7 +14,10 @@ export const SITE_NAME = "PlateSight";
 export const DEFAULT_OG_IMAGE_PATH = "/og-image.png";
 export const DEFAULT_OG_IMAGE_URL = `${SITE_URL}${DEFAULT_OG_IMAGE_PATH}`;
 
-export const SOCIAL_PROFILES: string[] = [];
+export const SOCIAL_PROFILES: string[] = [
+    "https://www.instagram.com/platesight",
+    "https://www.linkedin.com/company/platesight",
+];
 
 export const CRAWLER_USER_AGENTS = [
     "*",
