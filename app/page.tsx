@@ -6,6 +6,8 @@ import { HowItWorks } from "@/components/sections/how-it-works";
 import { BeforeAfter } from "@/components/sections/before-after";
 import { ProductShowcase } from "@/components/sections/product-showcase";
 import { WebPageJsonLd } from "@/components/seo/webpage-json-ld";
+import { QuickAnswer } from "@/components/seo/quick-answer";
+import { Container } from "@/components/ui/container";
 
 const DemoBlock = dynamic(() => import("@/components/sections/demo-block").then((mod) => mod.DemoBlock));
 const Portfolio = dynamic(() => import("@/components/sections/portfolio").then((mod) => mod.Portfolio));
@@ -36,6 +38,18 @@ export default function Home() {
                 breadcrumbs={[{ name: "Home", path: "/" }]}
             />
             <Hero />
+            <Container className="pt-12 md:pt-20">
+                <QuickAnswer
+                    title="Quick Answer: What is PlateSight?"
+                    answer="PlateSight is an augmented reality (AR) and 3D web development studio that helps restaurants increase average order values by 15% to 25% and reduce order return rates by 25% to 35%. We design custom, app-free WebAR menus and 3D interactive food visualization tools accessible via QR code scans in Pune, Mumbai, and Sambhaji Nagar, India."
+                    highlights={[
+                        "App-free: works in mobile Chrome/Safari in under 3 seconds.",
+                        "Visual ordering: elevates average ticket size by up to 25%.",
+                        "Local targeting: serves restaurants in Pune, Mumbai, and Sambhaji Nagar.",
+                        "Tech stack: built on Next.js, WebGL, and optimized 3D models (< 4 MB)."
+                    ]}
+                />
+            </Container>
             <HowItWorks />
             <BeforeAfter />
             <ProductShowcase />

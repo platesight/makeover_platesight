@@ -19,11 +19,34 @@ export function GuideJsonLd({ guide, path, inLanguage }: GuideJsonLdProps) {
         dateModified: guide.updatedAt,
         inLanguage,
         mainEntityOfPage: articleUrl,
-        author: {
-            "@type": "Organization",
-            name: SITE_NAME,
-            url: SITE_URL,
-        },
+        author: [
+            {
+                "@type": "Person",
+                name: "Gandhaar Joshi",
+                jobTitle: "Co-Founder & Technical Lead",
+                worksFor: {
+                    "@type": "Organization",
+                    name: SITE_NAME,
+                    url: SITE_URL,
+                },
+                sameAs: [
+                    "https://www.linkedin.com/in/gandhaar-joshi",
+                ],
+            },
+            {
+                "@type": "Person",
+                name: "Aditya Raj",
+                jobTitle: "Co-Founder & Product Lead",
+                worksFor: {
+                    "@type": "Organization",
+                    name: SITE_NAME,
+                    url: SITE_URL,
+                },
+                sameAs: [
+                    "https://www.linkedin.com/in/aditya-raj",
+                ],
+            },
+        ],
         publisher: {
             "@type": "Organization",
             name: SITE_NAME,

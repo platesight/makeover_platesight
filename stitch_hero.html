@@ -1,0 +1,242 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Platesight - The Future of Dining</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface": "#e6e1e1",
+                      "tertiary-fixed-dim": "#e9c349",
+                      "secondary-container": "#474744",
+                      "secondary": "#c8c6c2",
+                      "on-surface-variant": "#cbc4ca",
+                      "surface-variant": "#363435",
+                      "inverse-on-surface": "#313030",
+                      "surface-container-highest": "#363435",
+                      "charcoal-leaf": "#1A171C",
+                      "background": "#141314",
+                      "surface-container-lowest": "#0f0e0e",
+                      "on-error": "#690005",
+                      "on-secondary-container": "#b7b5b1",
+                      "on-primary-fixed": "#1e1a20",
+                      "tertiary-container": "#100a00",
+                      "tertiary": "#e9c349",
+                      "error": "#ffb4ab",
+                      "on-tertiary": "#3c2f00",
+                      "on-secondary": "#31302e",
+                      "surface-dim": "#141314",
+                      "on-secondary-fixed": "#1c1c1a",
+                      "secondary-fixed": "#e5e2de",
+                      "on-background": "#e6e1e1",
+                      "on-primary-fixed-variant": "#4a454b",
+                      "surface": "#141314",
+                      "bone": "#F9F6F2",
+                      "surface-container-high": "#2b2a2a",
+                      "surface-container": "#201f20",
+                      "on-error-container": "#ffdad6",
+                      "outline-variant": "#49454a",
+                      "error-container": "#93000a",
+                      "secondary-fixed-dim": "#c8c6c2",
+                      "primary": "#ccc4cc",
+                      "midnight": "#0D0A0F",
+                      "on-tertiary-fixed-variant": "#574500",
+                      "on-primary": "#332f35",
+                      "outline": "#958f94",
+                      "on-primary-container": "#7e787f",
+                      "tertiary-fixed": "#ffe088",
+                      "on-tertiary-fixed": "#241a00",
+                      "surface-bright": "#3a3939",
+                      "sage": "#8A9A5B",
+                      "primary-container": "#0d0a0f",
+                      "saffron": "#D4AF37",
+                      "surface-tint": "#ccc4cc",
+                      "surface-container-low": "#1c1b1c",
+                      "on-tertiary-container": "#947600",
+                      "inverse-primary": "#625d63",
+                      "primary-fixed-dim": "#ccc4cc",
+                      "inverse-surface": "#e6e1e1",
+                      "primary-fixed": "#e8e0e8",
+                      "on-secondary-fixed-variant": "#474744"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "24px",
+                      "margin-desktop": "64px",
+                      "gutter": "24px",
+                      "container-max": "1100px",
+                      "unit": "8px"
+              },
+              "fontFamily": {
+                      "headline-sm": [
+                              "Playfair Display"
+                      ],
+                      "headline-md": [
+                              "Playfair Display"
+                      ],
+                      "display-lg-mobile": [
+                              "Playfair Display"
+                      ],
+                      "display-lg": [
+                              "Playfair Display"
+                      ],
+                      "ui-button": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-caps": [
+                              "Hanken Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg": [
+                              "64px",
+                              {
+                                      "lineHeight": "72px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "ui-button": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .noise-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.02;
+            pointer-events: none;
+        }
+        .cinematic-gradient {
+            background: linear-gradient(to top, rgba(13, 10, 15, 1) 0%, rgba(13, 10, 15, 0.4) 50%, rgba(13, 10, 15, 0.1) 100%);
+        }
+        .btn-mechanic {
+            transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), background-color 0.2s ease;
+        }
+        .btn-mechanic:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body class="bg-midnight text-on-surface antialiased selection:bg-saffron selection:text-midnight overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto bg-transparent border-none">
+<div class="flex items-center gap-4 cursor-pointer hover:opacity-80 transition-opacity">
+<img alt="LUMIÈRE Logo" class="h-10 w-10 object-contain rounded-full border border-bone/10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv2SHIMQ6glTmzJ8HNBgSUHq9PxZ75Qdbi-S5UQNAsAUsK0Nm_yVfj3goADujM4bFRz1j69Z5-EIM_gJr72617isRzRGo7u28XQ3xXDs6tpyEuQ73oVFio3h0RRFmUIO96pfXFms1KBHWCLxsajrIOKd-Oo2UBPz-LlQmTva8utMHCyqJJ-sjxxm_g2OkiPCIQ5SBA8Zq54wu5vwB8qglTsplcdTDTt0gYnBxIeRW8cv8it_yOux1jXPLzuhpt_MeLKeyxPlJCzzwD">
+<span class="font-display-lg text-headline-sm text-saffron tracking-tighter">PlateSight</span>
+</div>
+<nav class="hidden md:flex items-center gap-8 font-ui-button text-ui-button uppercase tracking-widest">
+<a class="text-saffron border-b border-saffron pb-1 active:scale-95 transition-transform duration-200" href="#">The Experience</a>
+<a class="text-secondary hover:text-on-surface hover:bg-surface-bright/20 transition-all duration-300 py-1 px-2 rounded active:scale-95" href="#">Cuisine</a>
+<a class="text-secondary hover:text-on-surface hover:bg-surface-bright/20 transition-all duration-300 py-1 px-2 rounded active:scale-95" href="#">AR Tech</a>
+<a class="text-secondary hover:text-on-surface hover:bg-surface-bright/20 transition-all duration-300 py-1 px-2 rounded active:scale-95" href="#">Reserve</a>
+</nav>
+<button class="hidden md:block font-ui-button text-ui-button uppercase tracking-widest bg-saffron text-midnight px-6 py-3 hover:bg-tertiary-fixed-dim transition-colors btn-mechanic">
+            Get Started
+        </button>
+<button class="md:hidden text-saffron p-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+</header>
+<!-- Hero Section -->
+<main class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+<!-- Background Image -->
+<div class="absolute inset-0 w-full h-full">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A person sitting at a dimly lit, high-end restaurant table holding a smartphone. A glowing, photorealistic 3D holographic rendering of an ornate chocolate dessert with gold leaf floats magically above the phone screen, surrounded by subtle wisps of steam. The scene is cinematic, moody, and deeply immersive, focusing on the intersection of advanced AR technology and fine dining." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCoI2iJcGw2ZEzffo5mNqHvot9eT_LZnlSSP95vT1EzMb1KstlpNZJWlrWpNa1zPchHSviFM9eaazsqe3GRDN2Z4yU-ncrohQZQPQFgx3SAaYgmntRZFWdFxjt_g1FFCfihcK1dx8AMAzIjPN6pwta1bK3dVSajDgh94fUjlXfI940AdpOgmNzezYkKHauQuCOlE37ziK9xKap_II7bwgzBvIrSRRnsuOhPYaAoh3bNE90sONVT8jshAARzgY09ZCXsuslWRVbGmhR2');"></div>
+<div class="absolute inset-0 cinematic-gradient"></div>
+<div class="absolute inset-0 noise-overlay"></div>
+</div>
+<!-- Content -->
+<div class="relative z-10 flex flex-col items-center text-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mt-20">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-bone mb-6 drop-shadow-xl max-w-3xl">
+                The Future of Dining is Here.
+            </h1>
+<p class="font-body-lg text-body-lg text-secondary mb-12 max-w-2xl mx-auto drop-shadow-md">
+                Experience the invisible technology that brings culinary artistry to life before the first bite.
+            </p>
+<div class="flex flex-col sm:flex-row items-center gap-6">
+<button class="btn-mechanic font-ui-button text-ui-button uppercase tracking-widest bg-saffron text-midnight px-8 py-4 w-full sm:w-auto hover:bg-tertiary-fixed-dim">
+                    Discover AR Dining
+                </button>
+<button class="btn-mechanic font-ui-button text-ui-button uppercase tracking-widest border border-bone text-bone px-8 py-4 w-full sm:w-auto hover:bg-bone/10 backdrop-blur-sm">
+                    Watch the Experience
+                </button>
+</div>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-secondary/50 animate-pulse">
+<span class="font-label-caps text-label-caps uppercase tracking-widest">Scroll</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_downward</span>
+</div>
+</main>
+
+
+</body></html>

@@ -50,7 +50,7 @@ export function JsonLd() {
         email: "platesight@gmail.com",
         priceRange: "$$",
         description:
-            "AR and 3D website development studio for restaurants, cafes, and local businesses in Pune, Sambhaji Nagar, and across India.",
+            "AR and 3D website development studio for restaurants, cafes, and local businesses in Pune, Mumbai, Sambhaji Nagar, and across India.",
         address: {
             "@type": "PostalAddress",
             "streetAddress": "Baner Road",
@@ -68,6 +68,11 @@ export function JsonLd() {
             {
                 "@type": "City",
                 name: "Pune",
+                containedInPlace: { "@type": "State", name: "Maharashtra" },
+            },
+            {
+                "@type": "City",
+                name: "Mumbai",
                 containedInPlace: { "@type": "State", name: "Maharashtra" },
             },
             {

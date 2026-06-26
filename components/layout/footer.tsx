@@ -14,7 +14,7 @@ export function Footer() {
                             We build AR menus and immersive restaurant websites that make customers order more.
                         </p>
                         <div className="text-sm text-muted-foreground space-y-2">
-                            <p>Pune &amp; Sambhaji Nagar, Maharashtra</p>
+                            <p>Pune, Maharashtra</p>
                             <div className="flex flex-col space-y-1.5 pt-1">
                                 <a
                                     href="https://wa.me/918669483266"

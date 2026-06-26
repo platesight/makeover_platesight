@@ -88,7 +88,7 @@ function MobileTab({ name, href, pathname }: { name: string; href: string; pathn
                     layoutId="mobile-glow"
                     className="absolute inset-0 rounded-[9px] pointer-events-none"
                     style={{
-                        boxShadow: "0 0 12px 1px rgba(168, 130, 255, 0.08)",
+                        boxShadow: "0 0 12px 1px rgba(212, 175, 55, 0.08)",
                     }}
                     transition={pillSpring}
                 />
@@ -120,7 +120,7 @@ export function Header() {
                     <div
                         className="absolute inset-0"
                         style={{
-                            background: "rgba(8, 6, 11, 0.65)",
+                            background: "rgba(0, 0, 0, 0.75)",
                             backdropFilter: "blur(32px) saturate(180%)",
                             WebkitBackdropFilter: "blur(32px) saturate(180%)",
                         }}
@@ -149,7 +149,7 @@ export function Header() {
                         className="absolute top-0 left-0 right-0 h-px pointer-events-none glass-rim-glow"
                         style={{
                             background:
-                                "linear-gradient(90deg, transparent 5%, rgba(168,130,255,0.25) 30%, rgba(218,165,32,0.12) 50%, rgba(168,130,255,0.25) 70%, transparent 95%)",
+                                "linear-gradient(90deg, transparent 5%, rgba(212,175,55,0.2) 30%, rgba(212,175,55,0.08) 50%, rgba(212,175,55,0.2) 70%, transparent 95%)",
                             backgroundSize: "200% 100%",
                         }}
                     />
@@ -167,12 +167,17 @@ export function Header() {
                        ═══════════════════════════════════════ */}
                     <div className="hidden md:flex container h-[56px] items-center justify-between relative z-10">
                         {/* Logo */}
-                        <Link href="/" className="flex items-center gap-2 shrink-0 group">
+                        <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
+                            <img
+                                src="/logo.png"
+                                alt="PlateSight Logo"
+                                className="h-9 w-9 object-contain rounded-full border border-white/10"
+                            />
                             <motion.span
-                                className="text-[15px] font-semibold tracking-tight text-foreground"
+                                className="font-headline-sm text-saffron tracking-tighter text-[22px]"
                                 whileHover={{ opacity: 0.8 }}
                             >
-                                Platesight
+                                PlateSight
                             </motion.span>
                         </Link>
 
@@ -213,9 +218,14 @@ export function Header() {
                         {/* Tier 1: Brand bar — logo + CTA */}
                         <div className="flex items-center justify-between h-12 px-4">
                             {/* Logo */}
-                            <Link href="/" className="flex items-center">
-                                <span className="text-[14px] font-semibold tracking-tight text-foreground">
-                                    Platesight
+                            <Link href="/" className="flex items-center gap-2">
+                                <img
+                                    src="/logo.png"
+                                    alt="PlateSight Logo"
+                                    className="h-7 w-7 object-contain rounded-full border border-white/10"
+                                />
+                                <span className="font-headline-sm text-[18px] text-saffron tracking-tighter">
+                                    PlateSight
                                 </span>
                             </Link>
 

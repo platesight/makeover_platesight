@@ -23,7 +23,7 @@ const services = [
     {
         number: "03",
         title: "Restaurant SEO & Performance Optimization",
-        description: "We optimize site structure, metadata, Core Web Vitals, and local search to help restaurants rank higher on Google in Pune, Sambhaji Nagar, and across Augmented Reality Hospitality India.",
+        description: "We optimize site structure, metadata, Core Web Vitals, and local search to help restaurants rank higher on Google in Pune, Mumbai, Sambhaji Nagar, and across India.",
         highlights: ["Local SEO for restaurants", "Core Web Vitals tuning", "Schema markup setup", "Monthly performance reports"],
     },
     {

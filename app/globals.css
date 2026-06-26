@@ -42,39 +42,41 @@
   }
 
   .dark {
-    --background: 270 10% 2%; /* Deep, cinematic black */
+    --background: 0 0% 0%; /* True black #000000 */
     --foreground: 0 0% 98%;   /* Soft white */
 
-    --card: 270 15% 4%;       /* Slightly lighter for depth */
+    --card: 0 0% 3%;       /* Neutral dark gray #080808 */
     --card-foreground: 0 0% 98%;
 
-    --popover: 270 10% 2%;
+    --popover: 0 0% 3%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 43 90% 60%;    /* Vibrant Gold */
-    --primary-foreground: 270 10% 2%;
+    --primary: 46 65% 52%;    /* Vibrant Saffron/Gold, matches #D4AF37 */
+    --primary-foreground: 0 0% 0%;
 
-    --secondary: 270 20% 8%;
+    --secondary: 0 0% 75%;    /* Soft neutral gray */
     --secondary-foreground: 0 0% 98%;
 
-    --muted: 270 20% 8%;
-    --muted-foreground: 270 5% 65%;
+    --muted: 0 0% 8%;
+    --muted-foreground: 0 0% 63%;
 
-    --accent: 270 20% 8%;
+    --accent: 0 0% 8%;
     --accent-foreground: 0 0% 98%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 270 15% 12%;
-    --input: 270 15% 12%;
-    --ring: 270 80% 60%;
+    --border: 0 0% 10%;       /* Subtle border #1a1a1a */
+    --input: 0 0% 10%;
+    --ring: 46 65% 52%;
 
-    /* Enhanced Brand Palette */
+    /* Enhanced Brand Palette — Redefined purple glows to warm saffron/gold */
     --plum: 270 40% 30%;
-    --gold: 43 90% 60%;
-    --purple-glow: 270 70% 35%; /* Brighter glow */
-    --purple-accent: 270 90% 70%;
+    --gold: 46 65% 52%;        /* matches #D4AF37 */
+    --purple-glow: 46 65% 52%; /* project-wide glow is now gold! */
+    --purple-accent: 46 65% 52%;
+    --midnight: 0 0% 0%;       /* midnight is now true black #000000 */
+    --bone: 34 30% 96%;        /* matches #F9F6F2 */
   }
 }
 
@@ -117,6 +119,24 @@
 
   ::-webkit-scrollbar-thumb:hover {
     @apply bg-muted-foreground/30;
+  }
+
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.02;
+    pointer-events: none;
+  }
+
+  .cinematic-gradient {
+    background: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.4) 50%, rgba(0, 0, 0, 0.1) 100%);
+  }
+
+  .btn-mechanic {
+    transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), background-color 0.2s ease;
+  }
+
+  .btn-mechanic:active {
+    transform: scale(0.98);
   }
 }
 

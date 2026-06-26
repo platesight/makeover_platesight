@@ -7,6 +7,7 @@ import Link from "next/link";
 import { ArrowRight, Smartphone, Zap, BarChart3 } from "lucide-react";
 
 import { PastaViewer } from "@/components/sections/pasta-viewer";
+import { QuickAnswer } from "@/components/seo/quick-answer";
 
 export const metadata: Metadata = {
     title: "AR Menu for Restaurants | Augmented Reality Dining | PlateSight",
@@ -47,6 +48,17 @@ export default function ARMenuPage() {
                             Bring your signature dishes to life. Let customers project 1:1 scale, photorealistic 3D models of your food onto their table using just their smartphone camera.
                         </p>
                     </div>
+
+                    <QuickAnswer
+                        title="Quick Answer: How do AR menus benefit restaurants?"
+                        answer="Augmented Reality (AR) menus let customers project life-sized, 1:1 scale 3D models of restaurant dishes directly onto their physical dining tables. Accessible via a simple QR code scan without app downloads, WebAR menus drive 20% to 35% higher selection rates for premium and unfamiliar menu items."
+                        highlights={[
+                            "No app download: scans QR code to view live in browser.",
+                            "Saves waitstaff time: answers portion size and appearance questions.",
+                            "High performance: optimized to load under 3 seconds over 4G.",
+                            "Social sharing: increases user-generated content and brand buzz."
+                        ]}
+                    />
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24">
                         <div className="bg-white/5 border border-white/10 rounded-3xl p-8 hover:border-gold/30 transition-colors">

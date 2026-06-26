@@ -149,7 +149,7 @@ export function PrivacyContent() {
                             </a>
                         </p>
                         <p className="text-xs text-muted-foreground/50 mt-3">
-                            Ch. Sambhaji Nagar, Maharashtra, India
+                            Pune, Maharashtra, India
                         </p>
                     </motion.div>
                 </motion.div>

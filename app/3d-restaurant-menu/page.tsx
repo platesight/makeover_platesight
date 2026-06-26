@@ -7,6 +7,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 import { PastaViewer } from "@/components/sections/pasta-viewer";
+import { QuickAnswer } from "@/components/seo/quick-answer";
 
 export const metadata: Metadata = {
     title: "3D Restaurant Menus | Interactive Food Visualization | PlateSight",
@@ -51,6 +52,17 @@ export default function ThreeDMenuPage() {
                             Static menus are a thing of the past. Give your customers the ability to rotate, zoom, and inspect your dishes in stunning 3D before they even order.
                         </p>
                     </div>
+
+                    <QuickAnswer
+                        title="Quick Answer: What is a 3D restaurant menu?"
+                        answer="A 3D restaurant menu is an interactive digital showcase that lets customers rotate, zoom, and inspect photorealistic dish models on a restaurant's website. Compared to flat text or PDF menus, 3D menus increase consumer purchase intent by 40% and overall order confidence, resulting in higher transaction values."
+                        highlights={[
+                            "Interactive: rotate and inspect food dishes from all angles.",
+                            "Increase value: boosts average order values by up to 25%.",
+                            "Optimized: 3D models load fast on mobile devices (< 4 MB).",
+                            "Integration: embeds into existing POS and digital menu systems."
+                        ]}
+                    />
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-24">
                         <div className="bg-white/5 rounded-[40px] aspect-square border border-white/10 overflow-hidden relative group flex items-center justify-center min-h-[380px]">

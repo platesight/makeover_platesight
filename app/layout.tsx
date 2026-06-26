@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Outfit, Playfair_Display } from "next/font/google";
+import { Inter, Outfit, Playfair_Display, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Header } from "@/components/layout/header";
@@ -11,6 +11,7 @@ import { DEFAULT_OG_IMAGE_PATH, SITE_NAME, SITE_URL } from "@/lib/seo/site";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
 
 const verification: Metadata["verification"] = {};
 
@@ -93,7 +94,7 @@ export const metadata: Metadata = {
         siteName: SITE_NAME,
         title: "AR & 3D Website Development for Restaurants | PlateSight",
         description:
-            "PlateSight builds affordable AR menus, 3D product visualization, and SEO-optimized websites for restaurants and local businesses in Pune, Sambhaji Nagar & across India.",
+            "PlateSight builds affordable AR menus, 3D product visualization, and SEO-optimized websites for restaurants and local businesses in Pune, Mumbai, Sambhaji Nagar & across India.",
         images: [
             {
                 url: DEFAULT_OG_IMAGE_PATH,
@@ -128,6 +129,7 @@ export default function RootLayout({
                     inter.variable,
                     outfit.variable,
                     playfair.variable,
+                    hanken.variable,
                     "min-h-screen bg-background font-sans antialiased flex flex-col overflow-x-hidden relative"
                 )}
             >
