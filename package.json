@@ -3,9 +3,9 @@
     "version": "0.1.0",
     "private": true,
     "scripts": {
-        "dev": "next dev",
+        "dev": "next dev --port 303",
         "build": "next build",
-        "start": "next start",
+        "start": "next start --port 303",
         "lint": "next lint",
         "indexnow": "node scripts/indexnow-submit.mjs"
     },

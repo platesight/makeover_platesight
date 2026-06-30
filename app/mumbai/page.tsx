@@ -4,7 +4,7 @@ import { Section } from "@/components/ui/section";
 import { WebPageJsonLd } from "@/components/seo/webpage-json-ld";
 
 export const metadata: Metadata = {
-    title: "Restaurant Web Development Mumbai | 3D & AR Menus | PlateSight",
+    title: "Restaurant Web Development Mumbai | 3D & AR Menus",
     description:
         "Top-tier restaurant web development in Mumbai. PlateSight builds immersive 3D menus and AR experiences for fine dining and rooftop bars in Bandra, Juhu, and South Bombay.",
     keywords: [

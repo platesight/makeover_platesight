@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     description:
         "Interactive AR menu development, 3D website experiences, SEO optimization, and custom Next.js web development for restaurants and local businesses. Starting at ₹999.",
     openGraph: {
-        title: "Services — AR Menus, 3D Websites, SEO & Web Development | PlateSight",
+        title: "Services — AR Menus, 3D Websites, SEO & Web Development",
         description:
             "Interactive AR menu development, 3D website experiences, SEO optimization, and custom web development for restaurants. Starting at ₹999.",
         url: "/services",

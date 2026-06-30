@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     description:
         "Explore PlateSight's portfolio of AR menu integrations, 3D website experiences, and high-performance restaurant websites. Real projects with measurable results.",
     openGraph: {
-        title: "Portfolio — AR Menu & 3D Website Projects | PlateSight",
+        title: "Portfolio — AR Menu & 3D Website Projects",
         description:
             "AR menu integrations, 3D website experiences, and high-performance restaurant websites. Real projects, real results.",
         url: "/work",

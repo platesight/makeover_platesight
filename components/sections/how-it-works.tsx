@@ -84,7 +84,7 @@ export function HowItWorks() {
                     </div>
 
                     {/* Right Side Visuals */}
-                    <FadeIn delay={0.3} className="relative h-[600px] lg:h-[800px] rounded-3xl overflow-hidden border border-white/10 bg-black/50 shadow-2xl flex items-center justify-center group">
+                    <FadeIn delay={0.3} className="relative h-[400px] lg:h-[800px] rounded-3xl overflow-hidden border border-white/10 bg-black/50 shadow-2xl flex items-center justify-center group">
                         <div className="absolute inset-0 bg-gradient-to-tr from-purple-glow/20 via-transparent to-gold/10" />
                         
                         {/* Abstract visual representation of the process */}

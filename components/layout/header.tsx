@@ -236,10 +236,10 @@ export function Header() {
                             </Link>
                         </div>
 
-                        {/* Tier 2: Segmented navigation bar */}
-                        <div className="px-3 pb-2.5">
+                        {/* Tier 2: Segmented navigation bar — horizontally scrollable */}
+                        <div className="px-3 pb-2.5 overflow-x-auto hide-scrollbar" style={{ WebkitOverflowScrolling: "touch" }}>
                             <nav
-                                className="flex items-center gap-0 p-[3px] rounded-[11px]"
+                                className="flex items-center gap-0 p-[3px] rounded-[11px] w-max min-w-full"
                                 style={{
                                     background: "rgba(255, 255, 255, 0.035)",
                                     border: "1px solid rgba(255, 255, 255, 0.05)",

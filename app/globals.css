@@ -120,6 +120,15 @@
   }
 }
 
+/* Hide scrollbar for overflow containers (mobile nav, etc.) */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* ═══════════════════════════════════════════════
    Apple Liquid Glass — Animations
    ═══════════════════════════════════════════════ */

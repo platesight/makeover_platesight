@@ -6,19 +6,20 @@ import { HowItWorks } from "@/components/sections/how-it-works";
 import { BeforeAfter } from "@/components/sections/before-after";
 import { ProductShowcase } from "@/components/sections/product-showcase";
 import { WebPageJsonLd } from "@/components/seo/webpage-json-ld";
+import { FaqHome } from "@/components/sections/faq-home";
 
 const DemoBlock = dynamic(() => import("@/components/sections/demo-block").then((mod) => mod.DemoBlock));
 const Portfolio = dynamic(() => import("@/components/sections/portfolio").then((mod) => mod.Portfolio));
 const Cta = dynamic(() => import("@/components/sections/cta").then((mod) => mod.Cta));
 
 export const metadata: Metadata = {
-    title: "3D & AR Restaurant Menus That Increase Orders | PlateSight",
+    title: "3D & AR Restaurant Menus That Increase Orders",
     description:
-        "PlateSight builds interactive 3D and AR restaurant menu experiences that help restaurants increase engagement, improve ordering, and boost revenue.",
+        "PlateSight is India's WebAR menu platform for restaurants that increases average order value by 20–30%. Photorealistic 3D food visualization — no app download. Trusted by Better Times Hospitality, Brewburg & Terra Cafe.",
     openGraph: {
         title: "3D & AR Restaurant Menus That Increase Orders | PlateSight",
         description:
-            "PlateSight builds interactive 3D and AR restaurant menu experiences that help restaurants increase engagement, improve ordering, and boost revenue.",
+            "PlateSight is India's WebAR menu platform for restaurants that increases average order value by 20–30%. Photorealistic 3D food visualization — no app download.",
         url: "/",
     },
     alternates: {
@@ -31,7 +32,7 @@ export default function Home() {
         <>
             <WebPageJsonLd
                 name="Home"
-                description="Elevate dining with photorealistic 3D AR menus and QR code ordering. Boost revenue and engagement with PlateSight's interactive WebAR restaurant tech. No app download required."
+                description="PlateSight is India's WebAR menu platform for restaurants — photorealistic 3D food visualization that increases order value by 20-30% with no app download. Trusted by Better Times Hospitality, Brewburg & Terra Cafe."
                 path="/"
                 breadcrumbs={[{ name: "Home", path: "/" }]}
             />
@@ -41,6 +42,7 @@ export default function Home() {
             <ProductShowcase />
             <DemoBlock />
             <Portfolio />
+            <FaqHome />
             <Cta />
         </>
     );

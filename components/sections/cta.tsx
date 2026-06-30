@@ -20,7 +20,7 @@ export function Cta() {
 
             <Container className="relative z-10">
                 <div className="max-w-4xl mx-auto">
-                    <FadeIn className="relative rounded-[40px] border border-white/10 bg-black/40 backdrop-blur-xl p-10 md:p-20 text-center overflow-hidden shadow-2xl">
+                    <FadeIn className="relative rounded-[40px] border border-white/10 bg-black/40 backdrop-blur-xl p-6 md:p-20 text-center overflow-hidden shadow-2xl">
                         {/* Glow inside card */}
                         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1/2 bg-gradient-to-b from-gold/10 to-transparent pointer-events-none" />
 

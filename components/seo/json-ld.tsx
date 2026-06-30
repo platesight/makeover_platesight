@@ -37,7 +37,12 @@ export function JsonLd() {
             "Dotpe 3D Menu Integration",
             "Contactless QR Code Menus",
             "NFC Restaurant Menu Solutions",
-            "Interactive Food Preview"
+            "Interactive Food Preview",
+            "AI-Powered Menu Analytics",
+            "Agentic AI Restaurant Ordering",
+            "Multi-modal Restaurant Discovery",
+            "Generative Engine Optimization",
+            "Computer Vision Food Recognition"
         ],
     };
 
@@ -68,14 +73,16 @@ export function JsonLd() {
             {
                 "@type": "City",
                 name: "Pune",
-                containedInPlace: { "@type": "State", name: "Maharashtra" },
+                sameAs: "https://www.wikidata.org/wiki/Q155711",
+                containedInPlace: { "@type": "State", name: "Maharashtra", sameAs: "https://www.wikidata.org/wiki/Q1191" },
             },
             {
                 "@type": "City",
                 name: "Sambhaji Nagar",
-                containedInPlace: { "@type": "State", name: "Maharashtra" },
+                sameAs: "https://www.wikidata.org/wiki/Q982456",
+                containedInPlace: { "@type": "State", name: "Maharashtra", sameAs: "https://www.wikidata.org/wiki/Q1191" },
             },
-            { "@type": "Country", name: "India" },
+            { "@type": "Country", name: "India", sameAs: "https://www.wikidata.org/wiki/Q668" },
         ],
         openingHoursSpecification: {
             "@type": "OpeningHoursSpecification",
@@ -185,6 +192,33 @@ export function JsonLd() {
         ]
     };
 
+    const productOffer = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: "PlateSight AR Menu Platform",
+        description:
+            "Complete AR menu SaaS platform for restaurants. Includes 20 3D food models, custom restaurant website, NFC/QR setup, onboarding, hosting, and support.",
+        brand: { "@type": "Brand", name: SITE_NAME },
+        offers: {
+            "@type": "Offer",
+            price: "8000",
+            priceCurrency: "INR",
+            priceValidUntil: "2027-12-31",
+            availability: "https://schema.org/InStock",
+            url: `${SITE_URL}/pricing`,
+            description: "All-inclusive monthly plan for AR menu platform and hosting",
+            areaServed: [
+                { "@type": "City", name: "Pune", sameAs: "https://www.wikidata.org/wiki/Q155711" },
+                { "@type": "City", name: "Mumbai", sameAs: "https://www.wikidata.org/wiki/Q987" },
+                { "@type": "City", name: "Delhi", sameAs: "https://www.wikidata.org/wiki/Q1353" },
+                { "@type": "City", name: "Bangalore", sameAs: "https://www.wikidata.org/wiki/Q1355" },
+                { "@type": "Country", name: "India", sameAs: "https://www.wikidata.org/wiki/Q668" },
+            ],
+        },
+        category: "Restaurant Technology Platform",
+        applicationCategory: "FoodService, OrderManagement, AugmentedReality",
+    };
+
     return (
         <>
             <script
@@ -210,6 +244,10 @@ export function JsonLd() {
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(model3D) }}
+            />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(productOffer) }}
             />
         </>
     );

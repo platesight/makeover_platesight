@@ -9,7 +9,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { PastaViewer } from "@/components/sections/pasta-viewer";
 
 export const metadata: Metadata = {
-    title: "3D Restaurant Menus | Interactive Food Visualization | PlateSight",
+    title: "3D Restaurant Menus | Interactive Food Visualization",
     description:
         "Transform your restaurant with photorealistic 3D menus. Increase average order value and customer engagement with interactive food visualization by PlateSight.",
     keywords: [
@@ -53,7 +53,7 @@ export default function ThreeDMenuPage() {
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-24">
-                        <div className="bg-white/5 rounded-[40px] aspect-square border border-white/10 overflow-hidden relative group flex items-center justify-center min-h-[380px]">
+                        <div className="bg-white/5 rounded-[40px] aspect-square border border-white/10 overflow-hidden relative group flex items-center justify-center min-h-[280px] md:min-h-[380px]">
                             <div className="absolute inset-0 bg-gradient-to-tr from-gold/10 via-transparent to-purple-glow/10" />
                             <PastaViewer />
                         </div>
@@ -79,7 +79,7 @@ export default function ThreeDMenuPage() {
                         </div>
                     </div>
 
-                    <div className="bg-card border border-white/10 rounded-[40px] p-8 md:p-16 text-center">
+                    <div className="bg-card border border-white/10 rounded-[40px] p-6 md:p-16 text-center">
                         <h2 className="text-3xl md:text-5xl font-serif mb-8">Ready to evolve?</h2>
                         <p className="text-lg text-muted-foreground mb-12 max-w-2xl mx-auto">
                             Our 3D models are built with precision and optimized for lightning-fast loading on mobile devices. Don't let your competitors outshine you.

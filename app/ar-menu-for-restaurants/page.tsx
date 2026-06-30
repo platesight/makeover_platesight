@@ -9,7 +9,7 @@ import { ArrowRight, Smartphone, Zap, BarChart3 } from "lucide-react";
 import { PastaViewer } from "@/components/sections/pasta-viewer";
 
 export const metadata: Metadata = {
-    title: "AR Menu for Restaurants | Augmented Reality Dining | PlateSight",
+    title: "AR Menu for Restaurants | Augmented Reality Dining",
     description:
         "Experience the future of dining with AR menus. PlateSight builds augmented reality food previews that customers can view right on their table with no app download.",
     keywords: [
@@ -78,7 +78,7 @@ export default function ARMenuPage() {
                         </div>
                     </div>
 
-                    <div className="relative rounded-[40px] overflow-hidden border border-white/10 bg-black/50 p-8 md:p-20 mb-24">
+                    <div className="relative rounded-[40px] overflow-hidden border border-white/10 bg-black/50 p-6 md:p-20 mb-24">
                         <div className="absolute inset-0 bg-gradient-to-tr from-purple-glow/20 via-transparent to-gold/10" />
                         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                             <div>
@@ -95,7 +95,7 @@ export default function ARMenuPage() {
                                     </Link>
                                 </Button>
                             </div>
-                            <div className="aspect-[4/3] rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center min-h-[380px] overflow-hidden">
+                            <div className="aspect-[4/3] rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center min-h-[280px] md:min-h-[380px] overflow-hidden">
                                 <PastaViewer />
                             </div>
                         </div>

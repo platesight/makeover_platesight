@@ -114,7 +114,7 @@ export function Hero() {
                             exposure="1.0"
                             environment-image="neutral"
                             camera-orbit="30deg 70deg 105%"
-                            style={{ width: "100%", height: "340px" }}
+                            style={{ width: "100%", height: "clamp(240px, 50vw, 340px)" }}
                         />
                     </motion.div>
 

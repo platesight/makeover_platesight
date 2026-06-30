@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     description:
         "Read the Terms & Conditions for PlateSight's AR menu, 3D website development, SEO, and web design services for restaurants and local businesses.",
     openGraph: {
-        title: "Terms & Conditions | PlateSight",
+        title: "Terms & Conditions",
         description:
             "Terms & Conditions governing the use of PlateSight's web development and AR services.",
         url: "/terms",

@@ -4,7 +4,7 @@ import { Cta } from "@/components/sections/cta";
 import { WebPageJsonLd } from "@/components/seo/webpage-json-ld";
 
 export const metadata: Metadata = {
-    title: "Pricing — ₹8,000/month Flat | PlateSight",
+    title: "Pricing — ₹8,000/month Flat",
     description:
         "One simple plan. ₹8,000/month includes 20 3D dish models, custom website, NFC setup, onboarding, hosting, and support. No setup fee. No hidden charges. Maharashtra-wide.",
     openGraph: {
