@@ -5,7 +5,7 @@ import { ArrowRight, Check, MessageCircle, MapPin } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
-
+import { RazorpayButton } from "@/components/ui/razorpay-button";
 const included = [
     "20 photorealistic 3D dish models",
     "Custom restaurant website",
@@ -86,19 +86,28 @@ export function Pricing() {
                             </div>
 
                             {/* CTA */}
-                            <a
-                                href={`https://wa.me/918669483266?text=${whatsappMsg}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="group flex items-center justify-center gap-2 w-full h-14 rounded-full bg-gold text-black font-semibold text-base hover:bg-gold/90 transition-all shadow-[0_0_30px_rgba(218,165,32,0.25)] hover:shadow-[0_0_50px_rgba(218,165,32,0.45)]"
-                            >
-                                <MessageCircle className="h-5 w-5" />
-                                Get started on WhatsApp
-                                <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                            </a>
+                            <div className="flex flex-col gap-3">
+                                <RazorpayButton
+                                    amount={8000}
+                                    className="group flex items-center justify-center gap-2 w-full h-14 rounded-full bg-gold text-black font-semibold text-base hover:bg-gold/90 transition-all shadow-[0_0_30px_rgba(218,165,32,0.25)] hover:shadow-[0_0_50px_rgba(218,165,32,0.45)]"
+                                >
+                                    Subscribe for ₹8,000/month
+                                    <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                                </RazorpayButton>
+                                
+                                <a
+                                    href={`https://wa.me/918669483266?text=${whatsappMsg}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="group flex items-center justify-center gap-2 w-full h-12 rounded-full border border-border bg-transparent text-foreground font-medium text-sm hover:bg-accent transition-all"
+                                >
+                                    <MessageCircle className="h-4 w-4" />
+                                    Have questions? Message us
+                                </a>
+                            </div>
 
                             <p className="text-center text-xs text-muted-foreground/60 mt-4">
-                                We respond within a few hours · Free demo included
+                                Secure payment via Razorpay · Cancel anytime
                             </p>
                         </div>
                     </div>

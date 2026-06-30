@@ -1,4 +1,5 @@
 /** @type {import('next').NextConfig} */
+// App runs on port 3003 (set via --port in the start script; Caddy proxies to localhost:3003)
 const nextConfig = {
     reactStrictMode: true,
     compress: true,
