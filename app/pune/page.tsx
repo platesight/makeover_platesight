@@ -4,7 +4,7 @@ import { Section } from "@/components/ui/section";
 import { WebPageJsonLd } from "@/components/seo/webpage-json-ld";
 
 export const metadata: Metadata = {
-    title: "Restaurant Website Design Pune | AR & 3D Menus",
+    title: "Restaurant Website Design Pune | AR & 3D Menus | PlateSight",
     description:
         "The leading restaurant website design agency in Pune. We build AR menus and 3D food visualizations for cafes and restaurants in Baner, Koregaon Park, and Viman Nagar.",
     keywords: [

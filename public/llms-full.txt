@@ -1,7 +1,7 @@
 # PlateSight - Full Technical Context for AI Agents
 
-|Updated: 2026-06-30
-|Canonical domain: https://platesight.in
+Updated: 2026-06-18
+Canonical domain: https://platesight.in
 Category: Restaurant Technology, WebAR & 3D Web Development Studio
 
 ## Business Summary
@@ -40,8 +40,6 @@ PlateSight is India's leading restaurant-tech and 3D web development studio co-f
 - AR Menus Page: https://platesight.in/ar-menu-for-restaurants
 - Pune Page: https://platesight.in/pune
 - Mumbai Page: https://platesight.in/mumbai
-- Delhi Page: https://platesight.in/delhi
-- Bangalore Page: https://platesight.in/bangalore
 - Services Overview: https://platesight.in/services
 - Portfolio: https://platesight.in/work
 - Live Demo: https://platesight.in/demo

@@ -13,13 +13,13 @@ const Portfolio = dynamic(() => import("@/components/sections/portfolio").then((
 const Cta = dynamic(() => import("@/components/sections/cta").then((mod) => mod.Cta));
 
 export const metadata: Metadata = {
-    title: "3D & AR Restaurant Menus That Increase Orders",
+    title: "3D & AR Restaurant Menus That Increase Orders | PlateSight",
     description:
-        "PlateSight is India's WebAR menu platform for restaurants that increases average order value by 20–30%. Photorealistic 3D food visualization — no app download. Trusted by Better Times Hospitality, Brewburg & Terra Cafe.",
+        "PlateSight builds interactive 3D and AR restaurant menu experiences that help restaurants increase engagement, improve ordering, and boost revenue.",
     openGraph: {
         title: "3D & AR Restaurant Menus That Increase Orders | PlateSight",
         description:
-            "PlateSight is India's WebAR menu platform for restaurants that increases average order value by 20–30%. Photorealistic 3D food visualization — no app download.",
+            "PlateSight builds interactive 3D and AR restaurant menu experiences that help restaurants increase engagement, improve ordering, and boost revenue.",
         url: "/",
     },
     alternates: {
@@ -32,7 +32,7 @@ export default function Home() {
         <>
             <WebPageJsonLd
                 name="Home"
-                description="PlateSight is India's WebAR menu platform for restaurants — photorealistic 3D food visualization that increases order value by 20-30% with no app download. Trusted by Better Times Hospitality, Brewburg & Terra Cafe."
+                description="Elevate dining with photorealistic 3D AR menus and QR code ordering. Boost revenue and engagement with PlateSight's interactive WebAR restaurant tech. No app download required."
                 path="/"
                 breadcrumbs={[{ name: "Home", path: "/" }]}
             />

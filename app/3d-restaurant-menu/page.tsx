@@ -9,7 +9,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { PastaViewer } from "@/components/sections/pasta-viewer";
 
 export const metadata: Metadata = {
-    title: "3D Restaurant Menus | Interactive Food Visualization",
+    title: "3D Restaurant Menus | Interactive Food Visualization | PlateSight",
     description:
         "Transform your restaurant with photorealistic 3D menus. Increase average order value and customer engagement with interactive food visualization by PlateSight.",
     keywords: [

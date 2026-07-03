@@ -1,6 +1,6 @@
 # PlateSight | 3D & AR Menus for Restaurants
 
-|Updated: 2026-06-30
+Updated: 2026-06-18
 Primary URL: https://platesight.in
 Description: PlateSight is India's leading 3D and AR web development studio for restaurants and cafes. We build interactive WebAR menus, photorealistic 3D food models, and SEO-optimized sites that increase order value and dine-in engagement. No app downloads required.
 
@@ -30,8 +30,6 @@ Description: PlateSight is India's leading 3D and AR web development studio for 
 - AR Menu Solutions: https://platesight.in/ar-menu-for-restaurants
 - Pune Services: https://platesight.in/pune
 - Mumbai Services: https://platesight.in/mumbai
-- Delhi Services: https://platesight.in/delhi
-- Bangalore Services: https://platesight.in/bangalore
 - Live Demo: https://platesight.in/demo
 - Work/Portfolio: https://platesight.in/work
 - Guides/Articles: https://platesight.in/guides

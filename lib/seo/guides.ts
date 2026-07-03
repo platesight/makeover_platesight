@@ -23,7 +23,7 @@ export interface GuideEntry {
     relatedSlugs: string[];
 }
 
-const UPDATED_AT = "2026-06-30";
+const UPDATED_AT = "2026-02-18";
 
 const EN_GUIDES: GuideEntry[] = [
     {

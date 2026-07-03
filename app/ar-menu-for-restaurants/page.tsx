@@ -9,7 +9,7 @@ import { ArrowRight, Smartphone, Zap, BarChart3 } from "lucide-react";
 import { PastaViewer } from "@/components/sections/pasta-viewer";
 
 export const metadata: Metadata = {
-    title: "AR Menu for Restaurants | Augmented Reality Dining",
+    title: "AR Menu for Restaurants | Augmented Reality Dining | PlateSight",
     description:
         "Experience the future of dining with AR menus. PlateSight builds augmented reality food previews that customers can view right on their table with no app download.",
     keywords: [
