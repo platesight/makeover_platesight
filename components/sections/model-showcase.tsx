@@ -13,7 +13,7 @@ import { GLTFLoader, DRACOLoader, KTX2Loader } from "three-stdlib";
 import { motion, AnimatePresence } from "framer-motion";
 import * as THREE from "three";
 
-const MODEL_URL = "https://bucket.demo.platesight.in/pasta.glb?nocache=1";
+const MODEL_URL = "/api/model";
 
 // ─── The actual 3D model ───────────────────────────────────────────────────
 function PastaModel({
