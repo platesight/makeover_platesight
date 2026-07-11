@@ -19,9 +19,11 @@ const MODEL_URL = "/api/model";
 function PastaModel({
     hovered,
     setHovered,
+    isInteracting,
 }: {
     hovered: boolean;
     setHovered: (v: boolean) => void;
+    isInteracting: React.MutableRefObject<boolean>;
 }) {
     const { gl } = useThree();
     const groupRef = useRef<THREE.Group>(null);
@@ -39,9 +41,13 @@ function PastaModel({
 
     useFrame((state) => {
         if (!groupRef.current) return;
-        // Subtle floating only — rotation is handled by OrbitControls autoRotate
-        groupRef.current.position.y =
-            Math.sin(state.clock.elapsedTime * 0.7) * 0.04;
+        // When the user is dragging, lerp float offset back to 0 smoothly.
+        // This prevents the sin-wave position from fighting OrbitControls input.
+        const target = isInteracting.current
+            ? 0
+            : Math.sin(state.clock.elapsedTime * 0.7) * 0.04;
+        groupRef.current.position.y +=
+            (target - groupRef.current.position.y) * 0.08;
     });
 
     return (
@@ -65,6 +71,10 @@ function Scene({
     setHovered: (v: boolean) => void;
     fill?: boolean;
 }) {
+    // Shared ref so OrbitControls can signal PastaModel to pause its
+    // float animation — avoids position fighting during user drag.
+    const isInteracting = useRef(false);
+
     return (
         <>
             <ambientLight intensity={0.5} />
@@ -84,11 +94,16 @@ function Scene({
                             <PastaModel
                                 hovered={hovered}
                                 setHovered={setHovered}
+                                isInteracting={isInteracting}
                             />
                         </Center>
                     </Bounds>
                 ) : (
-                    <PastaModel hovered={hovered} setHovered={setHovered} />
+                    <PastaModel
+                        hovered={hovered}
+                        setHovered={setHovered}
+                        isInteracting={isInteracting}
+                    />
                 )}
 
                 <Environment preset="city" />
@@ -111,6 +126,8 @@ function Scene({
                 rotateSpeed={0.6}
                 dampingFactor={0.1}
                 enableDamping
+                onStart={() => { isInteracting.current = true; }}
+                onEnd={() => { isInteracting.current = false; }}
             />
         </>
     );
