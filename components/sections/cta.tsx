@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { FadeIn } from "@/components/ui/motion";
@@ -48,18 +46,6 @@ export function Cta() {
                                     WhatsApp us now
                                     <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                                 </a>
-
-                                {/* Secondary: Contact form */}
-                                <Button
-                                    variant="outline"
-                                    size="lg"
-                                    className="h-14 px-10 text-base rounded-full border-white/10 text-muted-foreground hover:text-foreground hover:border-white/20 w-full sm:w-auto"
-                                    asChild
-                                >
-                                    <Link href="/contact">
-                                        Or fill the form
-                                    </Link>
-                                </Button>
                             </div>
 
                             <p className="mt-6 text-xs text-muted-foreground/50">

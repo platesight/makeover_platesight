@@ -25,14 +25,11 @@ Description: PlateSight is India's leading 3D and AR web development studio for 
   - `terra.platesight.in`
 
 ## Critical URLs for Discovery
-- Home (UVP & Demo): https://platesight.in/
-- 3D Menu Services: https://platesight.in/3d-restaurant-menu
-- AR Menu Solutions: https://platesight.in/ar-menu-for-restaurants
-- Pune Services: https://platesight.in/pune
-- Mumbai Services: https://platesight.in/mumbai
-- Live Demo: https://platesight.in/demo
-- Work/Portfolio: https://platesight.in/work
+- Home: https://platesight.in/
+- About PlateSight: https://platesight.in/about
 - Guides/Articles: https://platesight.in/guides
+- Privacy Policy: https://platesight.in/privacy
+- Terms of Service: https://platesight.in/terms
 
 ## Machine Summary
 - Full technical context & route inventory: https://platesight.in/llms-full.txt
@@ -40,5 +37,5 @@ Description: PlateSight is India's leading 3D and AR web development studio for 
 ## Contact Details
 - Email: platesight@gmail.com
 - Phone/WhatsApp: +91-8669483266
-- Instagram: https://www.instagram.com/platesight
+- Instagram: https://www.instagram.com/platesight_
 - LinkedIn: https://www.linkedin.com/company/platesight

@@ -2,13 +2,10 @@ import dynamic from "next/dynamic";
 import type { Metadata } from "next";
 
 import { Hero } from "@/components/sections/hero";
-import { HowItWorks } from "@/components/sections/how-it-works";
-import { BeforeAfter } from "@/components/sections/before-after";
-import { ProductShowcase } from "@/components/sections/product-showcase";
+import { MarqueeScroller } from "@/components/sections/marquee-scroller";
+import { CinematicInfo } from "@/components/sections/cinematic-info";
 import { WebPageJsonLd } from "@/components/seo/webpage-json-ld";
-import { FaqHome } from "@/components/sections/faq-home";
 
-const DemoBlock = dynamic(() => import("@/components/sections/demo-block").then((mod) => mod.DemoBlock));
 const Portfolio = dynamic(() => import("@/components/sections/portfolio").then((mod) => mod.Portfolio));
 const Cta = dynamic(() => import("@/components/sections/cta").then((mod) => mod.Cta));
 
@@ -37,12 +34,9 @@ export default function Home() {
                 breadcrumbs={[{ name: "Home", path: "/" }]}
             />
             <Hero />
-            <HowItWorks />
-            <BeforeAfter />
-            <ProductShowcase />
-            <DemoBlock />
+            <MarqueeScroller />
+            <CinematicInfo />
             <Portfolio />
-            <FaqHome />
             <Cta />
         </>
     );

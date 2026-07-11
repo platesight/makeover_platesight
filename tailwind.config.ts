@@ -61,6 +61,12 @@ const config: Config = {
                     glow: "hsl(var(--purple-glow))",
                     accent: "hsl(var(--purple-accent))",
                 },
+                brand: {
+                    black: "#050505",
+                    dark: "#0a0a0a",
+                    light: "#f0f0f0",
+                    glow: "rgba(59, 130, 246, 0.5)",
+                },
             },
             borderRadius: {
                 lg: "var(--radius)",
@@ -68,9 +74,8 @@ const config: Config = {
                 sm: "calc(var(--radius) - 4px)",
             },
             fontFamily: {
-                sans: ["var(--font-inter)", "sans-serif"],
-                display: ["var(--font-outfit)", "sans-serif"],
-                serif: ["var(--font-playfair)", "serif"],
+                sans: ["var(--font-outfit)", "sans-serif"],
+                heading: ["var(--font-space-grotesk)", "sans-serif"],
             },
             keyframes: {
                 "fade-in-up": {

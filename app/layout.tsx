@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Outfit, Playfair_Display } from "next/font/google";
+import { Space_Grotesk, Outfit } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Header } from "@/components/layout/header";
@@ -8,9 +8,8 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { JsonLd } from "@/components/seo/json-ld";
 import { DEFAULT_OG_IMAGE_PATH, SITE_NAME, SITE_URL } from "@/lib/seo/site";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" });
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
-const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
 
 const verification: Metadata["verification"] = {};
 
@@ -125,14 +124,16 @@ export default function RootLayout({
         <html lang="en" suppressHydrationWarning>
             <body
                 className={cn(
-                    inter.variable,
+                    spaceGrotesk.variable,
                     outfit.variable,
-                    playfair.variable,
-                    "min-h-screen bg-background font-sans antialiased flex flex-col overflow-x-hidden relative"
+                    "min-h-screen bg-brand-black text-brand-light font-sans antialiased flex flex-col overflow-x-hidden relative"
                 )}
             >
+                {/* Cinematic film grain noise */}
+                <div className="noise"></div>
+                
                 {/* Global background glow */}
-                <div className="fixed inset-0 -z-10 h-full w-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-glow/20 via-background to-background pointer-events-none" />
+                <div className="fixed inset-0 -z-10 h-full w-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-500/5 via-brand-black to-brand-black pointer-events-none" />
 
                 <ThemeProvider
                     attribute="class"

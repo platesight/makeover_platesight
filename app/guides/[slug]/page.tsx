@@ -192,7 +192,7 @@ export default async function GuidePage({ params }: PageProps) {
                     {/* CTA */}
                     <div className="mt-10 md:mt-14 flex flex-col sm:flex-row gap-3">
                         <Button asChild className="rounded-full" size="lg">
-                            <Link href="/contact">
+                            <Link href="/#contact">
                                 Get a free consultation
                                 <ArrowRight className="ml-2 h-4 w-4" />
                             </Link>

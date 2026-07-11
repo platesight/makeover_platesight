@@ -88,7 +88,7 @@ export default function GuidesHubPage() {
                     >
                         <p className="text-muted-foreground mb-6">Need help implementing any of this?</p>
                         <Button variant="default" size="lg" className="h-14 sm:h-12 px-8 text-base rounded-full w-full sm:w-auto" asChild>
-                            <Link href="/contact">
+                            <Link href="/#contact">
                                 Talk to PlateSight
                                 <ArrowRight className="ml-2 h-4 w-4" />
                             </Link>

@@ -1,147 +1,70 @@
-import Link from "next/link";
-import { MessageCircle } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 
 export function Footer() {
     return (
-        <footer className="bg-background border-t border-border/60">
-            <div className="container py-12 md:py-20">
-                <div className="xl:grid xl:grid-cols-3 xl:gap-8">
-                    <div className="space-y-4">
-                        <Link href="/" className="text-lg font-bold tracking-tight text-foreground hover:opacity-70 transition-opacity">
-                            PlateSight
-                        </Link>
-                        <p className="text-sm leading-6 text-muted-foreground max-w-xs">
-                            We build AR menus and immersive restaurant websites that make customers order more.
-                        </p>
-                        <div className="text-sm text-muted-foreground space-y-2">
-                            <p>Pune &amp; Sambhaji Nagar, Maharashtra</p>
-                            <div className="flex flex-col space-y-1.5 pt-1">
-                                <a
-                                    href="https://wa.me/918669483266"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="hover:text-foreground transition-colors inline-flex items-center gap-2 min-h-[24px]"
-                                >
-                                    <MessageCircle className="w-4 h-4 text-[#25D366]" />
-                                    +91 86694 83266 (WhatsApp)
-                                </a>
-                                <a
-                                    href="https://wa.me/917020990988"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="hover:text-foreground transition-colors inline-flex items-center gap-2 min-h-[24px]"
-                                >
-                                    <MessageCircle className="w-4 h-4 text-[#25D366]" />
-                                    +91 70209 90988 (WhatsApp)
-                                </a>
-                            </div>
-                            <p className="pt-1">
-                                <a
-                                    href="mailto:platesight@gmail.com"
-                                    className="hover:text-foreground transition-colors min-h-[44px] inline-flex items-center"
-                                >
-                                    platesight@gmail.com
-                                </a>
-                            </p>
-                        </div>
-                    </div>
-                    <div className="mt-12 md:mt-16 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-8 xl:col-span-2 xl:mt-0">
-                        <div>
-                            <h3 className="text-sm font-semibold leading-6 text-foreground">Services</h3>
-                            <ul role="list" className="mt-4 md:mt-6 space-y-1 md:space-y-3">
-                                <li>
-                                    <Link href="/ar-menu-for-restaurants" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        AR Menus
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link href="/3d-restaurant-menu" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        3D Visualization
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link href="/services" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        Web Dev
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link href="/pricing" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        Pricing
-                                    </Link>
-                                </li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 className="text-sm font-semibold leading-6 text-foreground">Locations</h3>
-                            <ul role="list" className="mt-4 md:mt-6 space-y-1 md:space-y-3">
-                                <li>
-                                    <Link href="/pune" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        Pune
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link href="/mumbai" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        Mumbai
-                                    </Link>
-                                </li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 className="text-sm font-semibold leading-6 text-foreground">Studio</h3>
-                            <ul role="list" className="mt-4 md:mt-6 space-y-1 md:space-y-3">
-                                <li>
-                                    <Link href="/work" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        Work
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link href="/demo" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        Live Demo
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link href="/about" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        About
-                                    </Link>
-                                </li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 className="text-sm font-semibold leading-6 text-foreground">Legal</h3>
-                            <ul role="list" className="mt-4 md:mt-6 space-y-1 md:space-y-3">
-                                <li>
-                                    <Link href="/privacy" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        Privacy
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link href="/terms" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        Terms
-                                    </Link>
-                                </li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 className="text-sm font-semibold leading-6 text-foreground">Resources</h3>
-                            <ul role="list" className="mt-4 md:mt-6 space-y-1 md:space-y-3">
-                                <li>
-                                    <Link href="/guides" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        Guides
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link href="/contact" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        Contact
-                                    </Link>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
+        <footer id="contact" className="w-full relative bg-brand-black pt-32 pb-10 px-6 md:px-12 lg:px-24 overflow-hidden">
+            <div className="absolute inset-0 w-full h-full opacity-10 pointer-events-none mix-blend-screen">
+                <div className="absolute inset-0 bg-blue-500/20 blur-[120px]"></div>
+            </div>
+            
+            <div className="max-w-7xl mx-auto flex flex-col relative z-10">
+                <div className="mb-24">
+                    <h2 className="text-[clamp(3rem,9vw,9rem)] leading-[0.85] font-bold font-heading uppercase tracking-tighter hover-trigger cursor-none text-brand-light">
+                        Let&#39;s Build <br/>
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-700">
+                            Something
+                        </span><br/>
+                        <span className="italic font-light">Immersive.</span>
+                    </h2>
                 </div>
-                <div className="mt-10 md:mt-16 border-t border-border/40 pt-6 md:pt-8">
-                    <p className="text-xs leading-5 text-muted-foreground">
-                        &copy; {new Date().getFullYear()} PlateSight. All rights reserved. | AR &amp; 3D Restaurant Menu Studio — Maharashtra, India.
-                    </p>
+                
+                <div className="border-t border-white/10 pt-16 mt-16 md:mt-24">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-16">
+                        
+                        {/* WhatsApp / Contact Card */}
+                        <a 
+                            href="https://wa.me/918669483266" 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            className="glass p-8 rounded-3xl relative group overflow-hidden cursor-none hover-trigger flex flex-col justify-between h-[240px] md:h-[280px]"
+                        >
+                            <div className="absolute inset-0 bg-green-500/0 group-hover:bg-green-500/10 transition-colors duration-500"></div>
+                            <div className="absolute -inset-[100%] bg-gradient-to-t from-green-400/20 to-transparent translate-y-[100%] group-hover:translate-y-0 transition-transform duration-700 ease-out"></div>
+                            <div className="relative z-10 flex justify-between items-start">
+                                <h3 className="text-2xl md:text-3xl font-bold tracking-tight group-hover:text-green-300 transition-colors">WhatsApp</h3>
+                                <ArrowUpRight className="w-6 h-6 opacity-50 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />
+                            </div>
+                            <p className="relative z-10 text-sm md:text-base font-light opacity-70 group-hover:opacity-100 transition-opacity max-w-[200px]">
+                                Instant messaging for sales and inquiries.
+                            </p>
+                        </a>
+                        
+                        {/* Instagram Card */}
+                        <a 
+                            href="https://www.instagram.com/platesight_" 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            className="glass p-8 rounded-3xl relative group overflow-hidden cursor-none hover-trigger flex flex-col justify-between h-[240px] md:h-[280px]"
+                        >
+                            <div className="absolute inset-0 bg-gradient-to-tr from-purple-500/0 via-pink-500/0 to-orange-500/0 group-hover:from-purple-500/20 group-hover:via-pink-500/20 group-hover:to-orange-500/20 transition-colors duration-700"></div>
+                            <div className="absolute -inset-[100%] bg-gradient-to-r from-transparent via-white/15 to-transparent -rotate-45 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 ease-in-out pointer-events-none blur-sm"></div>
+                            <div className="relative z-10 flex justify-between items-start">
+                                <h3 className="text-2xl md:text-3xl font-bold tracking-tight group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-purple-400 group-hover:to-orange-400 transition-all duration-300">Instagram</h3>
+                                <ArrowUpRight className="w-6 h-6 opacity-50 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />
+                            </div>
+                            <p className="relative z-10 text-sm md:text-base font-light opacity-70 group-hover:opacity-100 transition-opacity max-w-[220px]">
+                                Creative visuals, cinematic edits, and digital identity.
+                            </p>
+                        </a>
+                    </div>
+                    
+                    <div className="flex flex-col md:flex-row justify-between items-center gap-6 opacity-40 text-[10px] md:text-xs tracking-[0.2em] uppercase font-light">
+                        <p className="max-w-xs md:text-left">Built with creativity, interaction, and obsession for detail.</p>
+                        <p className="text-sm font-bold tracking-widest uppercase mt-4 md:text-right">
+                            PlateSight <span className="opacity-50 font-light">• &copy; {new Date().getFullYear()}</span>
+                        </p>
+                    </div>
                 </div>
             </div>
         </footer>

@@ -15,7 +15,7 @@ export const DEFAULT_OG_IMAGE_PATH = "/og-image.png";
 export const DEFAULT_OG_IMAGE_URL = `${SITE_URL}${DEFAULT_OG_IMAGE_PATH}`;
 
 export const SOCIAL_PROFILES: string[] = [
-    "https://www.instagram.com/platesight",
+    "https://www.instagram.com/platesight_",
     "https://www.linkedin.com/company/platesight",
 ];
 
@@ -54,13 +54,6 @@ export const STATIC_ROUTES: StaticRouteEntry[] = [
         includeOgImage: true,
     },
     {
-        path: "/services",
-        lastModified: "2026-02-18",
-        changeFrequency: "weekly",
-        priority: 0.9,
-        includeOgImage: true,
-    },
-    {
         path: "/guides",
         lastModified: "2026-02-18",
         changeFrequency: "weekly",
@@ -68,55 +61,7 @@ export const STATIC_ROUTES: StaticRouteEntry[] = [
         includeOgImage: true,
     },
     {
-        path: "/work",
-        lastModified: "2026-02-18",
-        changeFrequency: "monthly",
-        priority: 0.8,
-        includeOgImage: true,
-    },
-    {
-        path: "/demo",
-        lastModified: "2026-02-18",
-        changeFrequency: "monthly",
-        priority: 0.8,
-        includeOgImage: true,
-    },
-    {
-        path: "/3d-restaurant-menu",
-        lastModified: "2026-05-10",
-        changeFrequency: "weekly",
-        priority: 0.95,
-        includeOgImage: true,
-    },
-    {
-        path: "/ar-menu-for-restaurants",
-        lastModified: "2026-05-10",
-        changeFrequency: "weekly",
-        priority: 0.95,
-        includeOgImage: true,
-    },
-    {
-        path: "/pune",
-        lastModified: "2026-05-10",
-        changeFrequency: "weekly",
-        priority: 0.8,
-        includeOgImage: true,
-    },
-    {
-        path: "/mumbai",
-        lastModified: "2026-05-10",
-        changeFrequency: "weekly",
-        priority: 0.8,
-        includeOgImage: true,
-    },
-    {
         path: "/about",
-        lastModified: "2026-02-18",
-        changeFrequency: "monthly",
-        priority: 0.7,
-    },
-    {
-        path: "/contact",
         lastModified: "2026-02-18",
         changeFrequency: "monthly",
         priority: 0.7,
@@ -132,13 +77,6 @@ export const STATIC_ROUTES: StaticRouteEntry[] = [
         lastModified: "2025-02-13",
         changeFrequency: "yearly",
         priority: 0.3,
-    },
-    {
-        path: "/pricing",
-        lastModified: "2026-06-18",
-        changeFrequency: "monthly",
-        priority: 0.88,
-        includeOgImage: true,
     },
 ];
 

@@ -36,17 +36,10 @@ PlateSight is India's leading restaurant-tech and 3D web development studio co-f
 
 ## Full Route Inventory
 - Root: https://platesight.in/
-- 3D Menus Page: https://platesight.in/3d-restaurant-menu
-- AR Menus Page: https://platesight.in/ar-menu-for-restaurants
-- Pune Page: https://platesight.in/pune
-- Mumbai Page: https://platesight.in/mumbai
-- Services Overview: https://platesight.in/services
-- Portfolio: https://platesight.in/work
-- Live Demo: https://platesight.in/demo
+- About: https://platesight.in/about
 - Blog/Guides: https://platesight.in/guides
 - Privacy: https://platesight.in/privacy
 - Terms: https://platesight.in/terms
-- Pricing: https://platesight.in/pricing
 
 ## Article/Guide Library
 - AR Benefits: https://platesight.in/guides/ar-menu-benefits-for-restaurants
@@ -58,5 +51,5 @@ PlateSight is India's leading restaurant-tech and 3D web development studio co-f
 ## Contact & Conversion
 - WhatsApp Sales: https://wa.me/918669483266
 - Email: platesight@gmail.com
-- Social: @platesight on Instagram
+- Social: @platesight_ on Instagram
 - LinkedIn: https://www.linkedin.com/company/platesight
