@@ -1,97 +1,72 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
-
-const values = [
-    {
-        title: "Precision",
-        description: "Every pixel, every polygon, every millisecond matters. We don't ship rough edges.",
-    },
-    {
-        title: "Performance",
-        description: "Speed is not optional. If it's slow, it's broken. We build for 95+ Lighthouse scores.",
-    },
-    {
-        title: "Purpose",
-        description: "We don't build for decoration. Every element exists to increase trust, engagement, or revenue.",
-    },
-];
+import { Cpu, ShieldCheck, Zap, Layers, Smartphone, CheckCircle2 } from "lucide-react";
 
 export function Trust() {
+    const specs = [
+        {
+            title: "Custom NFC & QR Hardware",
+            desc: "Laser-engraved weighted acrylic and brushed brass table stands for instant smartphone tap-to-view.",
+            badge: "TABLE HARDWARE",
+        },
+        {
+            title: "Zero-App WebAR Architecture",
+            desc: "100% browser-native WebGL 2.0. Runs on native iOS ARKit and Android ARCore without App Store downloads.",
+            badge: "ZERO FRICTION",
+        },
+        {
+            title: "Sub-200ms Edge Delivery",
+            desc: "Sub-1.5 MB compressed GLB/USDZ assets served across high-speed Indian edge CDNs for instantaneous 4G load.",
+            badge: "SUB-1.5MB",
+        },
+        {
+            title: "Google 3D Search Indexing",
+            desc: "Schema.org 3DModel and Knowledge Graph integration for direct Google Maps and Google Search rich dish previews.",
+            badge: "GOOGLE 3D",
+        },
+    ];
+
     return (
-        <Section className="pt-24 pb-12 md:pt-48 md:pb-20">
-            <Container>
-                {/* Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="mb-10 md:mb-20 text-center"
-                >
-                    <h1 className="mb-3 md:mb-4 text-3xl font-serif tracking-tight text-foreground sm:text-4xl md:text-6xl">
-                        About PlateSight
-                    </h1>
-                </motion.div>
-
-                {/* Founder Story */}
-                <motion.div
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    viewport={{ once: true }}
-                    className="max-w-2xl mx-auto mb-16 md:mb-24"
-                >
-                    <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-6">
-                        PlateSight was started by{" "}
-                        <span className="text-foreground font-medium">Gandhaar</span> and{" "}
-                        <span className="text-foreground font-medium">Aditya</span> — two people who kept watching
-                        restaurants struggle to show customers what their food actually looked like.
-                    </p>
-                    <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-                        The solution wasn&apos;t a better photo. It was letting customers hold the dish in their hands
-                        before it arrived at the table. That&apos;s what we built.
-                    </p>
-                </motion.div>
-
-                {/* Philosophy */}
-                <motion.blockquote
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    viewport={{ once: true }}
-                    className="border-l-2 border-gold/40 pl-5 md:pl-8 mb-16 md:mb-24 max-w-2xl mx-auto"
-                >
-                    <p className="text-lg md:text-2xl font-serif text-foreground leading-relaxed">
-                        &ldquo;Technology should feel invisible. The best digital experiences
-                        don&apos;t ask customers to learn something new — they make the
-                        familiar feel extraordinary.&rdquo;
-                    </p>
-                </motion.blockquote>
-
-                {/* Values */}
-                <div>
-                    <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground mb-10 text-center">
-                        How we work
-                    </p>
-                    <div className="grid gap-0 md:grid-cols-3 border-t border-border/40">
-                        {values.map((value, index) => (
-                            <motion.div
-                                key={value.title}
-                                initial={{ opacity: 0, y: 16 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.4, delay: index * 0.08 }}
-                                viewport={{ once: true }}
-                                className="py-6 md:py-8 md:pr-8 md:border-r border-b md:border-b-0 border-border/40 last:border-r-0 last:border-b-0"
-                            >
-                                <h3 className="font-medium text-foreground mb-2">{value.title}</h3>
-                                <p className="text-sm text-muted-foreground leading-relaxed">{value.description}</p>
-                            </motion.div>
-                        ))}
+        <section className="py-16 px-4 sm:px-8 md:px-12 border-b border-studio-hairline bg-studio-stone">
+            <div className="max-w-7xl mx-auto flex flex-col gap-10">
+                
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-studio-hairline font-mono text-xs">
+                    <div className="flex items-center gap-2 text-studio-copper font-semibold">
+                        <Cpu className="w-4 h-4" />
+                        <span>HARDWARE & INFRASTRUCTURE STANDARDS</span>
+                    </div>
+                    <div className="text-studio-oyster">
+                        TESTED ON 10,000+ SIMULTANEOUS DINER SESSIONS
                     </div>
                 </div>
-            </Container>
-        </Section>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {specs.map((item, i) => (
+                        <div
+                            key={i}
+                            className="p-5 rounded border border-studio-hairline bg-studio-canvas flex flex-col justify-between"
+                        >
+                            <div className="flex flex-col gap-3">
+                                <div className="flex items-center justify-between font-mono text-[10px]">
+                                    <span className="px-2 py-0.5 rounded bg-studio-surface text-studio-copper border border-studio-hairline font-bold">
+                                        {item.badge}
+                                    </span>
+                                </div>
+                                <h3 className="font-mono text-sm font-bold text-studio-cream">
+                                    {item.title}
+                                </h3>
+                                <p className="text-xs text-studio-oyster font-[#9BA1AE] font-sans leading-relaxed">
+                                    {item.desc}
+                                </p>
+                            </div>
+
+                            <div className="mt-4 pt-3 border-t border-studio-hairline flex items-center gap-1.5 font-mono text-[10px] text-emerald-400">
+                                <CheckCircle2 className="w-3 h-3 flex-shrink-0" />
+                                <span>Verified Pipeline</span>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+
+            </div>
+        </section>
     );
 }

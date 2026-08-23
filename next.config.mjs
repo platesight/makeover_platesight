@@ -3,6 +3,7 @@ const nextConfig = {
     reactStrictMode: true,
     compress: true,
     allowedDevOrigins: [
+        "192.168.1.11",
         "192.168.1.8",
         "beaten-nongelatinously-brittaney.ngrok-free.dev",
         "*.ngrok-free.app",

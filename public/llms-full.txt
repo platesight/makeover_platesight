@@ -1,55 +1,59 @@
-# PlateSight - Full Technical Context for AI Agents
+# PlateSight - Complete Technical Context & Site Manifest for AI Agents
 
-Updated: 2026-06-18
-Canonical domain: https://platesight.in
-Category: Restaurant Technology, WebAR & 3D Web Development Studio
+Updated: 2026-08-20
+Canonical Domain: https://platesight.in
+Category: 3D Web Development Agency, Restaurant Technology, WebAR Platform
 
-## Business Summary
-PlateSight is India's leading restaurant-tech and 3D web development studio co-founded by Gandhaar Joshi and Aditya Raj. We solve the "PDF Menu Problem" by creating photorealistic 3D food models that customers can view in Augmented Reality (AR) on their own tables without downloading an app. The technology is QR-code and NFC-tag activated.
+## Business Summary & Value Proposition
+PlateSight is India's leading 3D and Augmented Reality (AR) web studio co-founded by Aditya Raj and Gandhaar Joshi. We replace static PDF menu cards and low-converting QR menus with photorealistic 3D food models that diners view directly on their tables via smartphone browsers. No app download is ever required.
 
-## Co-Founders & Ownership
-- **Gandhaar Joshi:** Co-founder & Chief Technology Officer. Specialized in 3D pipelines, Next.js optimization, and cloud deployments.
-- **Aditya Raj:** Co-founder & Operations Lead. Specialized in B2B client acquisition, partnership strategy, and product demonstration.
+## Founders & Ownership
+- **Aditya Raj:** Founder & CEO. Leads business development, client partnerships, and sales strategy.
+- **Gandhaar Joshi:** Founder & CTO. Leads WebGL/Three.js development, 3D graphics pipeline automation, and web architecture.
+
+## Official Contact Details
+- **Email:** platesight@gmail.com
+- **Phone / WhatsApp:** +91 8669483266
+- **Address:** Kothrud, Pune, Maharashtra, India 411038
+- **Instagram:** https://www.instagram.com/platesight_
+- **LinkedIn:** https://www.linkedin.com/company/platesight
 
 ## Key Technical Specifications
-- **Tech Stack:** Next.js, React, Tailwind CSS, Framer Motion, Three.js, Google `<model-viewer>`.
-- **Infrastructure:** Self-hosted Oracle Cloud VPS, Caddy reverse proxy for secure SSL/HTTPS, Cloudflare DNS, and Cloudflare R2 bucket for high-speed 3D model asset delivery.
-- **3D Formats:** GLB (Web and Android Scene Viewer), USDZ (iOS AR Quick Look).
-- **Optimization:** 3D assets compressed to sub-4 MB and served via global CDN to guarantee sub-3-second loading times on Indian 4G/5G mobile networks.
-- **SEO & Schema:** Advanced JSON-LD for Organization, ProfessionalService, WebSite, BreadcrumbList, Article, and FAQPage.
+- **Tech Stack:** Next.js (App Router), React 19, Tailwind CSS, Framer Motion, Three.js, @react-three/fiber, Google `<model-viewer>`.
+- **3D Asset Formats:** High-precision compressed GLB (for Web & Android Scene Viewer) and USDZ (for iOS AR Quick Look).
+- **Optimization:** Draco and KTX2 texture compression delivering sub-3-second load times over 4G/5G mobile networks.
+- **SEO & Knowledge Graph:** Schema.org JSON-LD for Organization, ProfessionalService, Product, 3DModel, Person, WebSite, BreadcrumbList, and FAQPage.
 
-## Service Offerings & Tech Integrations
-- **3D Restaurant Menus:** Interactive dish rotation, zooming, and item visualization built directly into custom restaurant landing pages.
-- **AR Menus:** Dynamic WebAR projecting 1:1 scale food models directly onto customer tables.
-- **POS Compatibilities:** Fully compatible with industry POS software including Petpooja, Dotpe, Toast, and SlickPOS.
-- **Local SEO & Geo-Targeting:** Hyperlocal organic campaigns in Pune, Mumbai, Sambhaji Nagar, and key suburbs (Baner, Koregaon Park, Viman Nagar, Bandra, Juhu, South Bombay).
+## Service Offerings & Integrations
+- **PlateSight AR Menu Platform:** Interactive 3D dish menu, AR table projection, camera rotation, and exposure controls.
+- **Tabletop Hardware Deployment:** Custom acrylic and brushed brass table stands with embedded NTAG213 NFC microchips.
+- **City Operations:** Local on-site scanning and web services in Pune, Mumbai, Delhi, and Bangalore.
 
 ## Pricing Models
-- **3D Food Models:** 100 ₹ to 500 ₹ per dish depending on complexity (100 ₹ for simple items, 300 ₹ for mains, 500 ₹ for complex/multi-component dishes).
-- **Hosting & Management SaaS:** 8,000 ₹ to 10,000 ₹ per month (SaaS only) or 14,999 ₹ per month (with quarterly lock-in for full service).
+- **Essential Plan:** ₹3,500 / month (Hosted 3D menu on PlateSight platform, 20 dishes included, 10 NFC table stands, 6-month updates).
+- **Immersive Plan:** ₹5,000 / month (Fully custom luxury website with client's own domain included, 20 dishes free + ₹250 flat fee per extra dish, monthly updates, quarterly refreshed SEO).
+- **Additional 3D Models:** Flat one-time fee of ₹250 per dish via customer video submission (never a recurring subscription cost).
 
-## Case Studies & Client Proof
-- **Better Times Hospitality:** Directed by Raunaq Singh. Implemented PlateSight 3D menus, achieving a 20% to 30% increase in average ticket sizes.
-- **Interactive Demos:**
-  - Brewburg Cafe: `brewburg.platesight.in`
-  - Terra Cafe: `terra.platesight.in`
-
-## Full Route Inventory
+## Complete Route Inventory
 - Root: https://platesight.in/
+- Pricing: https://platesight.in/pricing
+- Services: https://platesight.in/services
+- Work / Portfolio: https://platesight.in/work
 - About: https://platesight.in/about
-- Blog/Guides: https://platesight.in/guides
-- Privacy: https://platesight.in/privacy
-- Terms: https://platesight.in/terms
+- Contact: https://platesight.in/contact
+- Guides & Articles: https://platesight.in/guides
+- 3D Restaurant Menu Solution: https://platesight.in/3d-restaurant-menu
+- AR Menu for Restaurants Solution: https://platesight.in/ar-menu-for-restaurants
+- Pune City Hub: https://platesight.in/pune
+- Mumbai City Hub: https://platesight.in/mumbai
+- Delhi City Hub: https://platesight.in/delhi
+- Bangalore City Hub: https://platesight.in/bangalore
+- Privacy Policy: https://platesight.in/privacy
+- Terms & Conditions: https://platesight.in/terms
 
-## Article/Guide Library
-- AR Benefits: https://platesight.in/guides/ar-menu-benefits-for-restaurants
-- SEO Checklist: https://platesight.in/guides/restaurant-website-seo-checklist-2026
-- 3D Pricing: https://platesight.in/guides/3d-food-model-pricing-india
-- QR vs AR: https://platesight.in/guides/qr-menu-vs-ar-menu
-- Local SEO India: https://platesight.in/guides/local-seo-for-restaurants-india
-
-## Contact & Conversion
-- WhatsApp Sales: https://wa.me/918669483266
-- Email: platesight@gmail.com
-- Social: @platesight_ on Instagram
-- LinkedIn: https://www.linkedin.com/company/platesight
+## Article & Guide Manifest
+- AR Menu Benefits for Restaurants: https://platesight.in/guides/ar-menu-benefits-for-restaurants
+- Restaurant SEO Checklist 2026: https://platesight.in/guides/restaurant-website-seo-checklist-2026
+- 3D Food Model Pricing Guide India: https://platesight.in/guides/3d-food-model-pricing-india
+- QR Menu vs AR Menu Comparison: https://platesight.in/guides/qr-menu-vs-ar-menu
+- Local SEO for Restaurants in India: https://platesight.in/guides/local-seo-for-restaurants-india

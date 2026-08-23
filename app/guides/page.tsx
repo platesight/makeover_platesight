@@ -6,14 +6,16 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
+import { BackBreadcrumb } from "@/components/ui/back-breadcrumb";
 import { getGuidePath, getGuidesByLocale } from "@/lib/seo/guides";
 
 const guides = getGuidesByLocale("en");
 
 export default function GuidesHubPage() {
     return (
-        <>
-            <Section className="pt-24 pb-12 md:pt-44 md:pb-20">
+        <div className="pt-20 md:pt-24 min-h-screen bg-[#0A0B0E] text-[#F4F1EA]">
+            <BackBreadcrumb items={[{ name: "Growth Guides" }]} />
+            <Section className="pt-8 pb-12 md:pt-12 md:pb-20">
                 <Container>
                     {/* Animated Header */}
                     <motion.div
@@ -88,7 +90,7 @@ export default function GuidesHubPage() {
                     >
                         <p className="text-muted-foreground mb-6">Need help implementing any of this?</p>
                         <Button variant="default" size="lg" className="h-14 sm:h-12 px-8 text-base rounded-full w-full sm:w-auto" asChild>
-                            <Link href="/#contact">
+                            <Link href="/contact">
                                 Talk to PlateSight
                                 <ArrowRight className="ml-2 h-4 w-4" />
                             </Link>
@@ -96,6 +98,6 @@ export default function GuidesHubPage() {
                     </motion.div>
                 </Container>
             </Section>
-        </>
+        </div>
     );
 }

@@ -1,5 +1,6 @@
 import { TermsContent } from "@/components/sections/terms-content";
 import { WebPageJsonLd } from "@/components/seo/webpage-json-ld";
+import { BackBreadcrumb } from "@/components/ui/back-breadcrumb";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -19,7 +20,8 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
     return (
-        <>
+        <div className="pt-20 md:pt-24 min-h-screen bg-[#0A0B0E] text-[#F4F1EA]">
+            <BackBreadcrumb items={[{ name: "Terms & Conditions" }]} />
             <WebPageJsonLd
                 name="Terms and Conditions"
                 description="Terms and conditions for PlateSight AR menu and web development services."
@@ -30,6 +32,6 @@ export default function TermsPage() {
                 ]}
             />
             <TermsContent />
-        </>
+        </div>
     );
 }

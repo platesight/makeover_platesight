@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
+import { BackBreadcrumb } from "@/components/ui/back-breadcrumb";
 import { WebPageJsonLd } from "@/components/seo/webpage-json-ld";
 import { GuideJsonLd } from "@/components/seo/guide-json-ld";
 import {
@@ -74,7 +75,15 @@ export default async function GuidePage({ params }: PageProps) {
     const guidePath = getGuidePath("en", slug);
 
     return (
-        <>
+        <div className="pt-20 md:pt-24 min-h-screen bg-[#0A0B0E] text-[#F4F1EA]">
+            <BackBreadcrumb
+                items={[
+                    { name: "Guides", href: "/guides" },
+                    { name: guide.title },
+                ]}
+                backHref="/guides"
+                backLabel="Back to Guides"
+            />
             <WebPageJsonLd
                 name={guide.title}
                 description={guide.description}
@@ -87,17 +96,11 @@ export default async function GuidePage({ params }: PageProps) {
             />
             <GuideJsonLd guide={guide} path={guidePath} inLanguage="en-IN" />
 
-            <Section className="pt-24 pb-12 md:pt-44 md:pb-20">
+            <Section className="pt-8 pb-12 md:pt-12 md:pb-20">
                 <Container className="max-w-4xl">
                     {/* Header */}
                     <div className="mb-10 md:mb-14">
-                        <Link
-                            href="/guides"
-                            className="inline-flex items-center text-sm text-muted-foreground hover:text-gold transition-colors"
-                        >
-                            {"<- Back to all guides"}
-                        </Link>
-                        <h1 className="mt-4 text-3xl md:text-5xl font-serif tracking-tight leading-tight">
+                        <h1 className="mt-4 text-3xl md:text-5xl font-serif tracking-tight leading-tight text-[#F4F1EA]">
                             {guide.title}
                         </h1>
                         <p className="mt-4 text-base md:text-lg text-muted-foreground leading-relaxed">
@@ -192,16 +195,14 @@ export default async function GuidePage({ params }: PageProps) {
                     {/* CTA */}
                     <div className="mt-10 md:mt-14 flex flex-col sm:flex-row gap-3">
                         <Button asChild className="rounded-full" size="lg">
-                            <Link href="/#contact">
+                            <Link href="/contact">
                                 Get a free consultation
                                 <ArrowRight className="ml-2 h-4 w-4" />
                             </Link>
                         </Button>
-
-
                     </div>
                 </Container>
             </Section>
-        </>
+        </div>
     );
 }

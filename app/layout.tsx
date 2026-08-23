@@ -1,33 +1,33 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Outfit } from "next/font/google";
+import { Newsreader, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { ThemeProvider } from "@/components/theme-provider";
 import { JsonLd } from "@/components/seo/json-ld";
 import { DEFAULT_OG_IMAGE_PATH, SITE_NAME, SITE_URL } from "@/lib/seo/site";
 
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" });
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
+const newsreader = Newsreader({
+    subsets: ["latin"],
+    variable: "--font-newsreader",
+    style: ["normal", "italic"],
+    display: "swap",
+});
 
-const verification: Metadata["verification"] = {};
+const jakarta = Plus_Jakarta_Sans({
+    subsets: ["latin"],
+    variable: "--font-sans",
+    display: "swap",
+});
 
-if (process.env.GOOGLE_SITE_VERIFICATION) {
-    verification.google = process.env.GOOGLE_SITE_VERIFICATION;
-}
-
-if (process.env.BING_SITE_VERIFICATION) {
-    verification.other = {
-        "msvalidate.01": process.env.BING_SITE_VERIFICATION,
-    };
-}
+const mono = JetBrains_Mono({
+    subsets: ["latin"],
+    variable: "--font-mono",
+    display: "swap",
+});
 
 export const viewport: Viewport = {
-    themeColor: [
-        { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-        { media: "(prefers-color-scheme: dark)", color: "#0d0a0f" },
-    ],
+    themeColor: "#0A0B0E",
     width: "device-width",
     initialScale: 1,
 };
@@ -35,84 +35,56 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
     title: {
-        default: "AR & 3D Website Development for Restaurants | PlateSight",
+        default: "PlateSight — Culinary 3D Photogrammetry & WebAR Menus",
         template: "%s | PlateSight",
     },
     description:
-        "Affordable AR, 3D and SEO-powered websites for restaurants and local businesses in Pune & India. Immersive, fast, and conversion-focused web experiences by PlateSight.",
+        "PlateSight is an on-site culinary 3D photogrammetry studio and table-activated WebAR menu platform for India’s finest dining rooms. Zero app download required.",
     keywords: [
         "3D restaurant menu",
-        "AR menu for restaurants",
-        "interactive restaurant menu",
-        "restaurant menu visualization",
-        "restaurant AR experience",
-        "restaurant website with 3D menu",
-        "digital restaurant menu solution",
-        "restaurant conversion optimization",
-        "restaurant menu design agency",
-        "restaurant tech agency",
-        "restaurant website design Pune",
-        "restaurant marketing agency Pune",
-        "restaurant web development Mumbai",
-        "menu design for restaurants India",
-        "restaurant digital solutions Pune",
-        "restaurant branding agency Pune",
-        "AI restaurant menu",
-        "AR food preview",
-        "3D food showcase",
-        "immersive restaurant website",
-        "virtual food preview",
-        "interactive dining experience",
-        "next generation restaurant menus",
-        "spatial restaurant experience",
-        "AR Website",
-        "3D Website",
-        "Restaurant Website Maker",
-        "Pune Website Developer",
-        "PlateSight",
+        "Culinary photogrammetry studio",
+        "WebAR food menu",
+        "Restaurant 3D food scanning Pune",
+        "Augmented reality menu India",
+        "NFC table stand 3D menu",
+        "Interactive dining experience",
     ],
-    authors: [{ name: SITE_NAME, url: SITE_URL }],
-    creator: SITE_NAME,
-    publisher: SITE_NAME,
-    robots: {
-        index: true,
-        follow: true,
-        googleBot: {
-            index: true,
-            follow: true,
-            "max-video-preview": -1,
-            "max-image-preview": "large",
-            "max-snippet": -1,
-        },
-    },
+    authors: [
+        { name: "Aditya Raj", url: "https://platesight.in" },
+        { name: "Gandhaar Joshi", url: "https://platesight.in" },
+    ],
+    creator: "PlateSight Studio",
     openGraph: {
         type: "website",
         locale: "en_IN",
         url: SITE_URL,
         siteName: SITE_NAME,
-        title: "AR & 3D Website Development for Restaurants | PlateSight",
+        title: "PlateSight — Culinary 3D Photogrammetry & WebAR Menus",
         description:
-            "PlateSight builds affordable AR menus, 3D product visualization, and SEO-optimized websites for restaurants and local businesses in Pune, Sambhaji Nagar & across India.",
+            "Transforming signature kitchen creations into tactile, sub-millimeter 3D digital twins for dining tables.",
         images: [
             {
                 url: DEFAULT_OG_IMAGE_PATH,
                 width: 1200,
                 height: 630,
-                alt: "PlateSight - AR and 3D Website Development for Restaurants",
+                alt: "PlateSight Culinary 3D Studio",
             },
         ],
     },
     twitter: {
         card: "summary_large_image",
-        title: "AR & 3D Website Development for Restaurants | PlateSight",
-        description:
-            "Affordable AR menus, 3D websites, and SEO-powered web development for restaurants and local businesses. By PlateSight.",
+        title: "PlateSight — Culinary 3D Photogrammetry & WebAR Menus",
+        description: "Tactile 3D food digital twins and zero-install WebAR dining experiences.",
         images: [DEFAULT_OG_IMAGE_PATH],
+        creator: "@platesight_",
+    },
+    robots: {
+        index: true,
+        follow: true,
     },
     alternates: {
-        canonical: SITE_URL,
+        canonical: "/",
     },
-    verification,
 };
 
 export default function RootLayout({
@@ -121,35 +93,22 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang="en" className="dark" suppressHydrationWarning>
             <body
                 className={cn(
-                    spaceGrotesk.variable,
-                    outfit.variable,
-                    "min-h-screen bg-brand-black text-brand-light font-sans antialiased flex flex-col overflow-x-hidden relative"
+                    newsreader.variable,
+                    jakarta.variable,
+                    mono.variable,
+                    "min-h-screen bg-[#0A0B0E] text-[#F4F1EA] font-sans antialiased flex flex-col selection:bg-terracotta selection:text-white"
                 )}
             >
-                {/* Cinematic film grain noise */}
-                <div className="noise"></div>
-                
-                {/* Global background glow */}
-                <div className="fixed inset-0 -z-10 h-full w-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-500/5 via-brand-black to-brand-black pointer-events-none" />
-
-                <ThemeProvider
-                    attribute="class"
-                    defaultTheme="dark"
-                    forcedTheme="dark"
-                    disableTransitionOnChange={true}
-                >
-                    <JsonLd />
-                    <Header />
-                    <main className="flex-1 relative" id="main-content">
-                        {children}
-                    </main>
-                    <Footer />
-                </ThemeProvider>
+                <JsonLd />
+                <Header />
+                <main className="flex-1 relative" id="main-content">
+                    {children}
+                </main>
+                <Footer />
             </body>
         </html>
     );
 }
-

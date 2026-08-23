@@ -1,159 +1,88 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
+import { Mail, Phone, MapPin, ShieldCheck, Camera } from "lucide-react";
 
-const lastUpdated = "13 February 2025";
+const lastUpdated = "20 August 2026";
 
 const sections = [
     {
-        title: "Introduction",
+        title: "1. Studio Overview & Intent",
         content: [
-            "Welcome to PlateSight.",
-            "Your privacy is important to us. This Privacy Policy explains what information we collect and how it is used when you visit our website.",
+            "Welcome to PlateSight (PlateSight Web Studio), an on-site culinary 3D photogrammetry and WebAR studio based in Baner, Pune, Maharashtra.",
+            "This Privacy Policy describes how PlateSight collects, handles, and safeguards data when you visit https://platesight.in, interact with our 3D model turntables, or schedule kitchen scanning sessions.",
         ],
     },
     {
-        title: "Information We Collect",
+        title: "2. Information Collected",
         content: [
-            "We do not collect personal information such as names, phone numbers, email addresses, or payment details through our website.",
-            "We do not offer user accounts, login systems, or direct data submission forms that store personal data.",
+            "• Kitchen Intake & Contact Records: When you submit an on-site scan booking or contact us, we receive your name, restaurant brand, city, phone number, email address, and menu specifications.",
+            "• Culinary 3D Assets: Raw photogrammetry photographs, GLB/USDZ digital twins, and logos provided during restaurant onboarding are securely archived exclusively for your project.",
+            "• No Sensitive Credentials: We never store consumer payment passwords or unencrypted banking credentials on our web servers.",
         ],
     },
     {
-        title: "Automatic Data Collection",
+        title: "3. Device Telemetry & WebGL Optimization",
         content: [
-            "We use Google Search Console and basic website analytics tools to monitor website performance and visibility in search results. These tools may automatically collect anonymous, non-personal data, including:",
-            "• Search queries that lead users to our website\n• Device and browser type\n• General location (country or region level only)\n• Website performance metrics such as clicks and impressions",
-            "This data is aggregated and anonymous and cannot be used to identify individual users.",
+            "To ensure sub-200ms WebGL rendering across mobile devices, we evaluate non-identifiable hardware telemetry:",
+            "• GPU & WebGL Capabilities: Screen resolution, viewport scale, and mobile OS (iOS ARKit / Android ARCore support).",
+            "• Session Cookies: Used strictly to remember theme choices and 3D turntable interaction states without tracking third-party browsing.",
         ],
     },
     {
-        title: "Cookies",
+        title: "4. Infrastructure & CDN Partners",
         content: [
-            "Our website may use essential cookies required for proper functionality and basic analytics. These cookies do not store personal information and are only used to improve user experience and website performance.",
-            "Users can disable cookies through their browser settings if they prefer.",
+            "• Indian Edge CDN Delivery: High-speed asset caching for sub-1.5MB 3D food models.",
+            "• Google Model-Viewer Library: Official Google CDN script for standard WebXR and QuickLook AR execution.",
         ],
     },
     {
-        title: "Third-Party Services",
+        title: "5. 3D Model Ownership Rights",
         content: [
-            "We may use third-party services such as website hosting providers, analytics tools, and search performance tools.",
-            "These providers may collect limited technical information according to their own privacy policies. We do not control or access personal user data through these services.",
-        ],
-    },
-    {
-        title: "Data Security",
-        content: [
-            "Since we do not directly collect or store personal data, risks related to personal information storage are minimal.",
-            "However, we take reasonable measures to maintain website security and reliability.",
-        ],
-    },
-    {
-        title: "External Links",
-        content: [
-            "Our website may contain links to external websites. We are not responsible for the privacy practices or content of those third-party websites.",
-            "Users are encouraged to review their privacy policies separately.",
-        ],
-    },
-    {
-        title: "Changes to This Policy",
-        content: [
-            "We may update this Privacy Policy from time to time. Any updates will be reflected by revising the \"Last Updated\" date at the top of this page.",
-            "Continued use of the website implies acceptance of the updated policy.",
+            "Custom 3D photogrammetry models (GLB/USDZ format) digitized for client restaurants become the exclusive intellectual property of the respective restaurant client upon settlement of invoice fees.",
         ],
     },
 ];
 
 export function PrivacyContent() {
     return (
-        <Section className="pt-24 pb-12 md:pt-48 md:pb-20">
-            <Container>
-                {/* Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="mb-10 md:mb-20 text-center"
-                >
-                    <h1 className="mb-3 md:mb-4 text-3xl font-serif tracking-tight text-foreground sm:text-4xl md:text-6xl">
+        <section className="py-16 sm:py-24 px-4 sm:px-8 md:px-12 border-b border-studio-hairline bg-studio-canvas">
+            <div className="max-w-4xl mx-auto flex flex-col gap-10">
+                
+                <div className="flex flex-col gap-3 pb-6 border-b border-studio-hairline">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-studio-stone border border-studio-copper/30 font-mono text-xs text-studio-copper w-fit">
+                        <ShieldCheck className="w-3.5 h-3.5" />
+                        <span>LEGAL ARCHIVE // DATA PRIVACY COMPLIANCE</span>
+                    </div>
+                    <h1 className="font-editorial text-4xl sm:text-5xl font-normal text-studio-cream">
                         Privacy Policy
                     </h1>
-                    <p className="text-sm text-muted-foreground/60 mt-2">
-                        Last updated: {lastUpdated}
-                    </p>
-                </motion.div>
+                    <span className="font-mono text-xs text-studio-oyster">
+                        Last Updated: {lastUpdated} • Kothrud, Pune, Maharashtra 411038
+                    </span>
+                </div>
 
-                {/* Content */}
-                <motion.div
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.1 }}
-                    className="max-w-3xl mx-auto"
-                >
-                    <div className="space-y-10 md:space-y-14">
-                        {sections.map((section, index) => (
-                            <div
-                                key={section.title}
-                                className={
-                                    index < sections.length - 1
-                                        ? "border-b border-border/40 pb-8 md:pb-10"
-                                        : ""
-                                }
-                            >
-                                <h2 className="text-lg md:text-xl font-medium text-foreground mb-4">
-                                    {section.title}
-                                </h2>
-                                <div className="space-y-3">
-                                    {section.content.map((paragraph, pIdx) => (
-                                        <p
-                                            key={pIdx}
-                                            className="text-sm md:text-base text-muted-foreground leading-relaxed whitespace-pre-line"
-                                        >
-                                            {paragraph}
-                                        </p>
-                                    ))}
-                                </div>
+                <div className="flex flex-col gap-8">
+                    {sections.map((section, idx) => (
+                        <div key={idx} className="p-6 rounded-lg border border-studio-hairline bg-studio-stone flex flex-col gap-3">
+                            <h2 className="font-mono text-sm font-bold text-studio-copper uppercase tracking-loose-spec">
+                                {section.title}
+                            </h2>
+                            <div className="flex flex-col gap-2 font-sans text-xs sm:text-sm text-studio-oyster leading-relaxed">
+                                {section.content.map((p, pIdx) => (
+                                    <p key={pIdx}>{p}</p>
+                                ))}
                             </div>
-                        ))}
-                    </div>
+                        </div>
+                    ))}
+                </div>
 
-                    {/* Contact */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5 }}
-                        viewport={{ once: true }}
-                        className="mt-12 md:mt-16 rounded-2xl border border-border/40 bg-card/40 backdrop-blur-sm p-6 md:p-8 text-center"
-                    >
-                        <h3 className="text-base font-medium text-foreground mb-2">
-                            Contact Information
-                        </h3>
-                        <p className="text-sm text-muted-foreground mb-1">
-                            If you have any questions regarding this Privacy
-                            Policy, you may contact:
-                        </p>
-                        <p className="text-sm text-muted-foreground mt-3">
-                            <span className="text-foreground font-medium">
-                                PlateSight
-                            </span>
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                            Email:{" "}
-                            <a
-                                href="mailto:platesight@gmail.com"
-                                className="text-gold hover:underline"
-                            >
-                                platesight@gmail.com
-                            </a>
-                        </p>
-                        <p className="text-xs text-muted-foreground/50 mt-3">
-                            Ch. Sambhaji Nagar, Maharashtra, India
-                        </p>
-                    </motion.div>
-                </motion.div>
-            </Container>
-        </Section>
+                <div className="p-6 rounded-lg border border-studio-copper/30 bg-studio-stone font-mono text-xs text-studio-oyster flex flex-col gap-2">
+                    <strong className="text-studio-cream">Direct Privacy Inquiries:</strong>
+                    <span>Email: platesight@gmail.com • WhatsApp: +91 8669483266</span>
+                    <span>Studio HQ: Kothrud, Pune, Maharashtra 411038, India</span>
+                </div>
+
+            </div>
+        </section>
     );
 }

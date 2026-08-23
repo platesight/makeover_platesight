@@ -1,69 +1,189 @@
-import { ArrowUpRight } from "lucide-react";
-import Image from "next/image";
+import Link from "next/link";
+import { MapPin, Mail, Phone, ArrowUpRight, Compass } from "lucide-react";
+import { Logo } from "@/components/ui/logo";
 
 export function Footer() {
     return (
-        <footer id="contact" className="w-full relative bg-brand-black pt-32 pb-10 px-6 md:px-12 lg:px-24 overflow-hidden">
-            <div className="absolute inset-0 w-full h-full opacity-10 pointer-events-none mix-blend-screen">
-                <div className="absolute inset-0 bg-blue-500/20 blur-[120px]"></div>
-            </div>
-            
-            <div className="max-w-7xl mx-auto flex flex-col relative z-10">
-                <div className="mb-24">
-                    <h2 className="text-[clamp(3rem,9vw,9rem)] leading-[0.85] font-bold font-heading uppercase tracking-tighter hover-trigger cursor-none text-brand-light">
-                        Let&#39;s Build <br/>
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-700">
-                            Something
-                        </span><br/>
-                        <span className="italic font-light">Immersive.</span>
-                    </h2>
-                </div>
-                
-                <div className="border-t border-white/10 pt-16 mt-16 md:mt-24">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-16">
-                        
-                        {/* WhatsApp / Contact Card */}
-                        <a 
-                            href="https://wa.me/918669483266" 
-                            target="_blank" 
-                            rel="noopener noreferrer" 
-                            className="glass p-8 rounded-3xl relative group overflow-hidden cursor-none hover-trigger flex flex-col justify-between h-[240px] md:h-[280px]"
-                        >
-                            <div className="absolute inset-0 bg-green-500/0 group-hover:bg-green-500/10 transition-colors duration-500"></div>
-                            <div className="absolute -inset-[100%] bg-gradient-to-t from-green-400/20 to-transparent translate-y-[100%] group-hover:translate-y-0 transition-transform duration-700 ease-out"></div>
-                            <div className="relative z-10 flex justify-between items-start">
-                                <h3 className="text-2xl md:text-3xl font-bold tracking-tight group-hover:text-green-300 transition-colors">WhatsApp</h3>
-                                <ArrowUpRight className="w-6 h-6 opacity-50 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />
-                            </div>
-                            <p className="relative z-10 text-sm md:text-base font-light opacity-70 group-hover:opacity-100 transition-opacity max-w-[200px]">
-                                Instant messaging for sales and inquiries.
-                            </p>
-                        </a>
-                        
-                        {/* Instagram Card */}
-                        <a 
-                            href="https://www.instagram.com/platesight_" 
-                            target="_blank" 
-                            rel="noopener noreferrer" 
-                            className="glass p-8 rounded-3xl relative group overflow-hidden cursor-none hover-trigger flex flex-col justify-between h-[240px] md:h-[280px]"
-                        >
-                            <div className="absolute inset-0 bg-gradient-to-tr from-purple-500/0 via-pink-500/0 to-orange-500/0 group-hover:from-purple-500/20 group-hover:via-pink-500/20 group-hover:to-orange-500/20 transition-colors duration-700"></div>
-                            <div className="absolute -inset-[100%] bg-gradient-to-r from-transparent via-white/15 to-transparent -rotate-45 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 ease-in-out pointer-events-none blur-sm"></div>
-                            <div className="relative z-10 flex justify-between items-start">
-                                <h3 className="text-2xl md:text-3xl font-bold tracking-tight group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-purple-400 group-hover:to-orange-400 transition-all duration-300">Instagram</h3>
-                                <ArrowUpRight className="w-6 h-6 opacity-50 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />
-                            </div>
-                            <p className="relative z-10 text-sm md:text-base font-light opacity-70 group-hover:opacity-100 transition-opacity max-w-[220px]">
-                                Creative visuals, cinematic edits, and digital identity.
-                            </p>
-                        </a>
-                    </div>
+        <footer className="bg-[#08090C] text-[#F4F1EA] border-t border-white/10 py-16 sm:py-20 px-4 sm:px-8 md:px-12 relative overflow-hidden">
+            {/* Subtle background texture */}
+            <div className="absolute inset-0 paper-grain-dark opacity-30 pointer-events-none" />
+
+            <div className="max-w-7xl mx-auto relative z-10">
+                {/* Main 4-Column Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8 pb-14 border-b border-white/10">
                     
-                    <div className="flex flex-col md:flex-row justify-between items-center gap-6 opacity-40 text-[10px] md:text-xs tracking-[0.2em] uppercase font-light">
-                        <p className="max-w-xs md:text-left">Built with creativity, interaction, and obsession for detail.</p>
-                        <p className="text-sm font-bold tracking-widest uppercase mt-4 md:text-right">
-                            PlateSight <span className="opacity-50 font-light">• &copy; {new Date().getFullYear()}</span>
+                    {/* Col 1: Brand & Atelier Telemetry (2 cols) */}
+                    <div className="lg:col-span-2 flex flex-col gap-5">
+                        <Link href="/" className="flex items-center">
+                            <Logo variant="gold" size="lg" showTagline={true} />
+                        </Link>
+                        
+                        <p className="text-sm text-[#9BA1AE] leading-relaxed font-sans max-w-sm">
+                            On-site culinary 3D photogrammetry and table-activated augmented reality for premium restaurants. We transform physical dishes into tactile digital twins with zero app download friction.
                         </p>
+
+                        <div className="mt-2 flex flex-col gap-2.5 font-mono text-xs text-[#9BA1AE]">
+                            <div className="flex items-center gap-2">
+                                <Compass className="w-3.5 h-3.5 text-gold flex-shrink-0" />
+                                <span className="tracking-wide text-[#F4F1EA]">18.5074° N, 73.8077° E · KOTHRUD RIG LAB</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <MapPin className="w-3.5 h-3.5 text-gold flex-shrink-0" />
+                                <span>Kothrud, Pune, MH 411038</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <Phone className="w-3.5 h-3.5 text-gold flex-shrink-0" />
+                                <a
+                                    href="https://wa.me/918669483266"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="hover:text-gold transition-colors"
+                                >
+                                    +91 8669483266 (Direct WhatsApp)
+                                </a>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <Mail className="w-3.5 h-3.5 text-gold flex-shrink-0" />
+                                <a href="mailto:platesight@gmail.com" className="hover:text-gold transition-colors">
+                                    platesight@gmail.com
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Col 2: Pipeline & Systems */}
+                    <div className="flex flex-col gap-3.5">
+                        <span className="font-mono text-[11px] text-gold tracking-telemetry uppercase font-semibold">
+                            // Pipeline
+                        </span>
+                        <ul className="flex flex-col gap-2 text-xs font-sans text-[#9BA1AE]">
+                            <li>
+                                <Link href="/services" className="hover:text-[#F4F1EA] transition-colors">
+                                    3D Food Photogrammetry
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/services" className="hover:text-[#F4F1EA] transition-colors">
+                                    Zero-Install WebAR Engine
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/services" className="hover:text-[#F4F1EA] transition-colors">
+                                    NFC & QR Table Hardware
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/services" className="hover:text-[#F4F1EA] transition-colors">
+                                    Google Maps 3D SEO
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/3d-restaurant-menu" className="hover:text-[#F4F1EA] transition-colors">
+                                    3D Restaurant Menu Guide
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/ar-menu-for-restaurants" className="hover:text-[#F4F1EA] transition-colors">
+                                    AR Menus Architecture
+                                </Link>
+                            </li>
+                        </ul>
+                    </div>
+
+                    {/* Col 3: Field Coverage (Cities) */}
+                    <div className="flex flex-col gap-3.5">
+                        <span className="font-mono text-[11px] text-gold tracking-telemetry uppercase font-semibold">
+                            // Coverage
+                        </span>
+                        <ul className="flex flex-col gap-2 text-xs font-sans text-[#9BA1AE]">
+                            <li>
+                                <Link href="/pune" className="hover:text-[#F4F1EA] transition-colors">
+                                    Pune (Baner, KP, Viman Nagar)
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/mumbai" className="hover:text-[#F4F1EA] transition-colors">
+                                    Mumbai (Bandra, Juhu, BKC)
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/delhi" className="hover:text-[#F4F1EA] transition-colors">
+                                    Delhi NCR (CP, Gurgaon, HKV)
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/bangalore" className="hover:text-[#F4F1EA] transition-colors">
+                                    Bangalore (Indiranagar, KRM)
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/work" className="hover:text-[#F4F1EA] transition-colors">
+                                    Selected Spec Archive
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/pricing" className="hover:text-[#F4F1EA] transition-colors">
+                                    Rate Card (From ₹3,500/mo)
+                                </Link>
+                            </li>
+                        </ul>
+                    </div>
+
+                    {/* Col 4: Atelier & Legal */}
+                    <div className="flex flex-col gap-3.5">
+                        <span className="font-mono text-[11px] text-gold tracking-telemetry uppercase font-semibold">
+                            // Atelier
+                        </span>
+                        <ul className="flex flex-col gap-2 text-xs font-sans text-[#9BA1AE]">
+                            <li>
+                                <Link href="/about" className="hover:text-[#F4F1EA] transition-colors">
+                                    The Atelier Story
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/contact" className="hover:text-[#F4F1EA] transition-colors">
+                                    Request Kitchen Scan
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/privacy" className="hover:text-[#F4F1EA] transition-colors">
+                                    Privacy Policy
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/terms" className="hover:text-[#F4F1EA] transition-colors">
+                                    Terms & Conditions
+                                </Link>
+                            </li>
+                            <li>
+                                <a href="/llms.txt" className="hover:text-gold transition-colors inline-flex items-center gap-1">
+                                    <span>llms.txt</span>
+                                    <ArrowUpRight className="w-3 h-3 text-gold" />
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/llms-full.txt" className="hover:text-gold transition-colors inline-flex items-center gap-1">
+                                    <span>llms-full.txt</span>
+                                    <ArrowUpRight className="w-3 h-3 text-gold" />
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                {/* Bottom Telemetry Bar */}
+                <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#9BA1AE]">
+                    <div>
+                        © {new Date().getFullYear()} PlateSight Studio. Founders: Aditya Raj & Gandhaar Joshi.
+                    </div>
+                    <div className="flex items-center gap-4 text-[11px]">
+                        <span className="text-gold flex items-center gap-1.5">
+                            <span className="w-2 h-2 rounded-full bg-gold animate-pulse" />
+                            CAPTURE RIG ONLINE
+                        </span>
+                        <span className="hidden md:inline-block">•</span>
+                        <span className="hidden md:inline-block">PBR 4K / WebGL 2.0 / WebAR QuickLook</span>
                     </div>
                 </div>
             </div>
