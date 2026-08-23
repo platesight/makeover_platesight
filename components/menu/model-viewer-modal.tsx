@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import Script from "next/script";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Smartphone, Sparkles, RotateCcw, AlertCircle, QrCode, Camera } from "lucide-react";
+import { X, Smartphone, RotateCcw, QrCode, Camera } from "lucide-react";
 import { PlainThreeViewer } from "@/components/ui/plain-three-viewer";
 import { R2_MODELS } from "@/lib/models";
 import { isMobile, isARSupported } from "@/lib/device";
@@ -27,11 +28,15 @@ export function ModelViewerModal({
     price,
 }: ModelViewerModalProps) {
     const [mobileDevice, setMobileDevice] = useState(false);
+    const [arSupported, setArSupported] = useState(false);
     const [showQrCode, setShowQrCode] = useState(false);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const modelViewerRef = useRef<any>(null);
 
     useEffect(() => {
         if (typeof window === "undefined") return;
         setMobileDevice(isMobile());
+        setArSupported(isARSupported());
     }, []);
 
     // Lock body scroll when modal is open
@@ -47,18 +52,24 @@ export function ModelViewerModal({
     }, [isOpen]);
 
     const handleTriggerAR = () => {
-        if (typeof window === "undefined") return;
-        const fullUrl = window.location.origin + (modelUrl.startsWith("/") ? modelUrl : `/${modelUrl}`);
-        const intentUrl = `intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(
-            fullUrl
-        )}&mode=ar_only#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;end;`;
-        window.location.href = intentUrl;
+        const mv = modelViewerRef.current;
+        if (mv && typeof mv.activateAR === "function") {
+            // model-viewer handles Scene Viewer (Android) and QuickLook (iOS) natively
+            mv.activateAR();
+        }
     };
 
     if (!isOpen) return null;
 
     return (
         <AnimatePresence>
+            {/* Load model-viewer web component once */}
+            <Script
+                src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
+                type="module"
+                strategy="lazyOnload"
+            />
+
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -103,12 +114,39 @@ export function ModelViewerModal({
 
                     {/* Main Content Area */}
                     <div className="relative flex-1 w-full h-full flex flex-col items-center justify-center overflow-hidden bg-studio-canvas optical-grid">
-                        {/* Plain Three.js Viewer */}
-                        <PlainThreeViewer
-                            modelUrl={modelUrl}
-                            alt={title}
-                            className="w-full h-full"
-                        />
+
+                        {/* Three.js viewer for desktop, model-viewer on mobile (for AR support) */}
+                        {mobileDevice ? (
+                            /* model-viewer handles AR natively on mobile — same as demo.platesight.in */
+                            // @ts-ignore model-viewer is a custom element registered by the script
+                            <model-viewer
+                                ref={modelViewerRef}
+                                src={modelUrl}
+                                ios-src={iosModelUrl}
+                                alt={title}
+                                ar={arSupported ? true : undefined}
+                                ar-modes={arSupported ? "quick-look scene-viewer" : undefined}
+                                ar-scale="auto"
+                                camera-controls
+                                auto-rotate
+                                rotation-per-second="30deg"
+                                shadow-intensity="1"
+                                exposure="1"
+                                environment-image="neutral"
+                                camera-orbit="45deg 55deg 2.5m"
+                                field-of-view="30deg"
+                                interaction-prompt="auto"
+                                loading="eager"
+                                suppressHydrationWarning
+                                style={{ width: "100%", height: "100%", backgroundColor: "transparent" }}
+                            />
+                        ) : (
+                            <PlainThreeViewer
+                                modelUrl={modelUrl}
+                                alt={title}
+                                className="w-full h-full"
+                            />
+                        )}
 
                         {/* Controls & Hints Overlay */}
                         <div className="absolute bottom-4 left-6 right-6 flex flex-col md:flex-row items-center justify-between gap-4 pointer-events-none z-10">
@@ -130,7 +168,7 @@ export function ModelViewerModal({
                                             <span>VIEW ON PHONE (QR)</span>
                                         </button>
                                     </div>
-                                ) : (
+                                ) : arSupported ? (
                                     <button
                                         onClick={handleTriggerAR}
                                         className="px-5 py-2.5 rounded bg-studio-copper text-studio-canvas font-mono font-bold text-xs tracking-loose-spec hover:bg-studio-copper-light transition-all flex items-center gap-2"
@@ -138,7 +176,7 @@ export function ModelViewerModal({
                                         <Smartphone className="w-4 h-4" />
                                         <span>PROJECT ON TABLE (AR)</span>
                                     </button>
-                                )}
+                                ) : null}
                             </div>
                         </div>
 

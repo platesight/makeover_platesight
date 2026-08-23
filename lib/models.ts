@@ -16,3 +16,4 @@ export function getR2ModelUrl(filename: string): string {
     const cleanFilename = filename.replace(/^\/models\//, "").replace(/^\//, "");
     return `${R2_BASE_URL}/${cleanFilename}`;
 }
+
