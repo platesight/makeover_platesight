@@ -22,22 +22,23 @@ export function ExperienceModal({ isOpen, onClose }: ExperienceModalProps) {
         };
     }, [isOpen]);
 
-    if (!isOpen) return null;
-
     return (
         <AnimatePresence>
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md overflow-hidden"
-            >
+            {isOpen && (
                 <motion.div
-                    initial={{ scale: 0.95, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    exit={{ scale: 0.95, opacity: 0 }}
-                    className="relative w-full max-w-4xl max-h-[90vh] bg-[#12141A] rounded-2xl border border-white/10 shadow-2xl overflow-hidden flex flex-col text-[#F4F1EA]"
+                    key="experience-modal-backdrop"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md overflow-hidden"
                 >
+                    <motion.div
+                        key="experience-modal-content"
+                        initial={{ scale: 0.95, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        exit={{ scale: 0.95, opacity: 0 }}
+                        className="relative w-full max-w-4xl max-h-[90vh] bg-[#12141A] rounded-2xl border border-white/10 shadow-2xl overflow-hidden flex flex-col text-[#F4F1EA]"
+                    >
                     {/* Header */}
                     <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#0A0B0E]">
                         <div className="flex items-center gap-3">
@@ -125,6 +126,7 @@ export function ExperienceModal({ isOpen, onClose }: ExperienceModalProps) {
                     </div>
                 </motion.div>
             </motion.div>
-        </AnimatePresence>
-    );
+        )}
+    </AnimatePresence>
+);
 }

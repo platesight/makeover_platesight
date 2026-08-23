@@ -126,9 +126,9 @@ export default async function GuidePage({ params }: PageProps) {
                                     <h2 className="text-xl md:text-2xl font-medium">{section.heading}</h2>
                                 </div>
                                 <div className="space-y-3 md:pl-10">
-                                    {section.paragraphs.map((paragraph) => (
+                                    {section.paragraphs.map((paragraph, pIdx) => (
                                         <p
-                                            key={paragraph}
+                                            key={pIdx}
                                             className="text-sm md:text-base text-muted-foreground leading-relaxed"
                                         >
                                             {paragraph}
@@ -137,9 +137,9 @@ export default async function GuidePage({ params }: PageProps) {
                                 </div>
                                 {section.bullets && section.bullets.length > 0 ? (
                                     <ul className="mt-4 space-y-2 md:pl-10">
-                                        {section.bullets.map((bullet) => (
+                                        {section.bullets.map((bullet, bIdx) => (
                                             <li
-                                                key={bullet}
+                                                key={bIdx}
                                                 className="text-sm md:text-base text-muted-foreground flex items-start gap-2"
                                             >
                                                 <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gold/40 shrink-0" />

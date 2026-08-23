@@ -225,6 +225,7 @@ function CircleShowcase() {
             <AnimatePresence>
                 {isLoaded && (
                     <motion.div
+                        key="drag-hint-circle"
                         initial={{ opacity: 0, y: 6 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.3, duration: 0.5 }}
@@ -298,6 +299,7 @@ function FillShowcase() {
             <AnimatePresence>
                 {isLoaded && (
                     <motion.div
+                        key="drag-hint-fill"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.5 }}

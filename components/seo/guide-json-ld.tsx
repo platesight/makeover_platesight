@@ -53,10 +53,12 @@ export function GuideJsonLd({ guide, path, inLanguage }: GuideJsonLdProps) {
     return (
         <>
             <script
+                id={`guide-article-jsonld-${path.replace(/[^a-zA-Z0-9_-]/g, "-")}`}
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(article) }}
             />
             <script
+                id={`guide-faq-jsonld-${path.replace(/[^a-zA-Z0-9_-]/g, "-")}`}
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPage) }}
             />

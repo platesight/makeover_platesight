@@ -217,6 +217,7 @@ export function JsonLd() {
 
     return (
         <script
+            id="global-knowledge-graph-jsonld"
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(knowledgeGraph) }}
         />

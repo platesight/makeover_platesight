@@ -50,10 +50,12 @@ export function WebPageJsonLd({
     return (
         <>
             <script
+                id={`webpage-jsonld-${path.replace(/[^a-zA-Z0-9_-]/g, "-")}`}
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(webPage) }}
             />
             <script
+                id={`breadcrumb-jsonld-${path.replace(/[^a-zA-Z0-9_-]/g, "-")}`}
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbList) }}
             />
