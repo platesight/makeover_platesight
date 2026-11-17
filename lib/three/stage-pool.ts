@@ -52,7 +52,7 @@ export async function loadGlbCached(
     url: string,
     gltfLoader: GLTFLoader,
     signal?: AbortSignal,
-    onProgress?: (pct: number) => void
+    onProgress?: (pct: number | null) => void
 ): Promise<GLTF> {
     const cached = bufferCache.get(url);
     if (cached) {
@@ -98,8 +98,9 @@ export async function loadGlbCached(
         }
         arrayBuffer = merged.buffer;
     } else {
+        onProgress?.(null);
         arrayBuffer = await response.arrayBuffer();
-        onProgress?.(95);
+        onProgress?.(100);
     }
 
     if (bufferCache.size >= MAX_BUFFER_CACHE) {

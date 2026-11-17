@@ -33,11 +33,11 @@ export const DISH_CATALOG: DishSpec[] = [
         posterUrl: "/images/dishes/pasta-pomodoro.webp",
         dimensionsCm: [18, 9, 18],
         viewer: {
-            cameraOrbit: "24deg 58deg 104%",
-            exposure: 0.84,
+            cameraOrbit: "20deg 67deg 134%",
+            exposure: 0.86,
         },
-        heroRadius: 0.136,
-        heroOrbit: "22deg 65deg 112%",
+        heroRadius: 0.142,
+        heroOrbit: "18deg 68deg 134%",
     },
     {
         id: "sushi-boat",
@@ -52,11 +52,11 @@ export const DISH_CATALOG: DishSpec[] = [
         posterUrl: "/images/dishes/sushi_boat_nigiri.webp",
         dimensionsCm: [46, 4, 16],
         viewer: {
-            cameraOrbit: "34deg 55deg 106%",
-            exposure: 0.86,
+            cameraOrbit: "28deg 65deg 118%",
+            exposure: 0.88,
         },
-        heroRadius: 0.168,
-        heroOrbit: "34deg 66deg 108%",
+        heroRadius: 0.178,
+        heroOrbit: "28deg 66deg 118%",
     },
     {
         id: "samosa",
@@ -71,30 +71,11 @@ export const DISH_CATALOG: DishSpec[] = [
         posterUrl: "/images/dishes/samosa-platter.webp",
         dimensionsCm: [17, 10, 17],
         viewer: {
-            cameraOrbit: "30deg 58deg 104%",
-            exposure: 0.84,
+            cameraOrbit: "24deg 67deg 132%",
+            exposure: 0.86,
         },
-        heroRadius: 0.130,
-        heroOrbit: "26deg 65deg 110%",
-    },
-    {
-        id: "raisukaree",
-        slug: "chicken-raisukaree",
-        name: "Chicken Raisukaree",
-        shortName: "Chicken Curry",
-        category: "Signature Bowl",
-        description:
-            "Aromatic coconut curry with steamed rice, fresh lime, chilies and coriander in a deep ceramic bowl.",
-        portionNote: "30 × 30 cm ceramic bowl",
-        modelUrl: "/models/wagamama_chicken_raisukaree_ar.glb",
-        posterUrl: "/images/dishes/wagamama_chicken_raisukaree.webp",
-        dimensionsCm: [30, 7, 30],
-        viewer: {
-            cameraOrbit: "25deg 54deg 106%",
-            exposure: 0.88,
-        },
-        heroRadius: 0.158,
-        heroOrbit: "24deg 64deg 110%",
+        heroRadius: 0.138,
+        heroOrbit: "22deg 68deg 132%",
     },
     {
         id: "coolberg",
@@ -109,16 +90,12 @@ export const DISH_CATALOG: DishSpec[] = [
         posterUrl: "/images/dishes/coolberg-brew.webp",
         dimensionsCm: [12, 45, 13],
         viewer: {
-            cameraOrbit: "24deg 66deg 112%",
-            exposure: 0.88,
+            cameraOrbit: "22deg 71deg 152%",
+            exposure: 0.90,
         },
-        heroRadius: 0.132,
-        heroOrbit: "22deg 70deg 116%",
+        heroRadius: 0.135,
+        heroOrbit: "20deg 71deg 152%",
     },
-];
-
-export const EXTENDED_DEMO_DISHES: DishSpec[] = [
-    ...DISH_CATALOG,
     {
         id: "pink-berry",
         slug: "pink-berry-drink",
@@ -132,16 +109,20 @@ export const EXTENDED_DEMO_DISHES: DishSpec[] = [
         posterUrl: "/images/dishes/pinkmonster.webp",
         dimensionsCm: [13, 15, 13],
         viewer: {
-            cameraOrbit: "28deg 64deg 108%",
-            exposure: 0.85,
+            cameraOrbit: "24deg 68deg 146%",
+            exposure: 0.88,
         },
+        heroRadius: 0.128,
+        heroOrbit: "22deg 68deg 146%",
     },
 ];
+
+export const EXTENDED_DEMO_DISHES: DishSpec[] = DISH_CATALOG;
 
 export function getDishBySlug(slug: string | null | undefined): DishSpec {
     if (!slug) return DISH_CATALOG[0];
     return (
-        EXTENDED_DEMO_DISHES.find((d) => d.slug === slug || d.id === slug) ??
+        DISH_CATALOG.find((d) => d.slug === slug || d.id === slug) ??
         DISH_CATALOG[0]
     );
 }

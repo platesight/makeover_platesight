@@ -7,6 +7,8 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/utils";
 
+export const DEMO_WEBSITE_URL = "https://demo.platesight.in/";
+
 export const NAV_ITEMS = [
     {
         name: "Product",
@@ -62,12 +64,12 @@ export function Header() {
         <>
             <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 pointer-events-none">
                 <div className="max-w-[1400px] mx-auto pointer-events-auto">
-                    <div className="atelier-glass-nav rounded-full px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4">
+                    <div className="atelier-glass-nav rounded-full px-4 sm:px-5 xl:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 xl:gap-4">
                         <Logo href="/" tone="dark" />
 
                         <nav
                             aria-label="Primary navigation"
-                            className="hidden lg:flex items-center gap-1"
+                            className="hidden lg:flex items-center gap-0.5 xl:gap-1"
                         >
                             {NAV_ITEMS.map((item) => {
                                 const isActive =
@@ -79,7 +81,7 @@ export function Header() {
                                         href={item.href}
                                         aria-current={isActive ? "page" : undefined}
                                         className={cn(
-                                            "px-3.5 min-h-[42px] inline-flex items-center rounded-full text-sm font-medium transition-colors whitespace-nowrap",
+                                            "px-2.5 xl:px-3.5 min-h-[40px] inline-flex items-center rounded-full text-[13px] xl:text-sm font-medium transition-colors whitespace-nowrap",
                                             isActive
                                                 ? "bg-[#1F3026] text-[#F6F2EB]"
                                                 : "text-[#4E564E] hover:text-[#1C241E] hover:bg-[#1C241E]/[0.06]"
@@ -92,10 +94,21 @@ export function Header() {
                         </nav>
 
                         <div className="flex items-center gap-2 shrink-0">
+                            <a
+                                href={DEMO_WEBSITE_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Demo Website (opens in a new tab)"
+                                className="hidden lg:inline-flex items-center gap-1.5 min-h-[40px] px-3.5 xl:px-4 rounded-full border border-[#1C241E]/20 bg-[#F6F2EB]/80 text-[#1C241E] text-[13px] xl:text-sm font-medium hover:bg-white hover:border-[#8A612B]/45 transition-colors whitespace-nowrap"
+                            >
+                                <span>Demo Website</span>
+                                <ArrowUpRight className="h-3.5 w-3.5 text-[#8A612B]" aria-hidden="true" />
+                            </a>
+
                             <Link
                                 href="/contact"
                                 aria-current={pathname === "/contact" ? "page" : undefined}
-                                className="hidden sm:inline-flex items-center gap-1.5 min-h-[42px] px-5 rounded-full bg-[#1F3026] text-[#F6F2EB] text-sm font-semibold hover:bg-[#2A3F32] transition-colors whitespace-nowrap"
+                                className="hidden sm:inline-flex items-center gap-1.5 min-h-[40px] px-4 xl:px-5 rounded-full bg-[#1F3026] text-[#F6F2EB] text-[13px] xl:text-sm font-semibold hover:bg-[#2A3F32] transition-colors whitespace-nowrap"
                             >
                                 <span>Contact us</span>
                                 <ArrowUpRight className="h-4 w-4 text-[#DFC295]" aria-hidden="true" />
@@ -158,6 +171,17 @@ export function Header() {
                     </nav>
 
                     <div className="pt-6 space-y-3 border-t border-[#1C241E]/12">
+                        <a
+                            href={DEMO_WEBSITE_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={closeMobile}
+                            aria-label="Demo Website (opens in a new tab)"
+                            className="w-full min-h-[48px] rounded-full border border-[#1C241E]/22 bg-white/85 text-[#1C241E] font-medium text-base flex items-center justify-center gap-2 hover:bg-white transition-colors"
+                        >
+                            <span>Demo Website</span>
+                            <ArrowUpRight className="h-4 w-4 text-[#8A612B]" aria-hidden="true" />
+                        </a>
                         <Link
                             href="/contact"
                             onClick={closeMobile}

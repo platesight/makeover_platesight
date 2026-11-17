@@ -7,6 +7,7 @@ import dynamic from "next/dynamic";
 import type { Group } from "three";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Box, Smartphone } from "lucide-react";
 import { EXTENDED_DEMO_DISHES, getDishBySlug, type DishSpec } from "@/lib/dishes";
+import { TABLE_SCENES, type TableSceneId } from "@/lib/table-scenes";
 import { isIOS, isInAppBrowser, isMobileDevice } from "@/lib/device";
 import { launchNativeAr, prepareUsdzForDish } from "@/lib/ar-launch";
 import type { ViewerStatus } from "@/components/3d/three-dish-stage";
@@ -41,6 +42,7 @@ const subscribeReducedMotion = (cb: () => void) => {
 
 export function ProductShowcase() {
     const [manualDish, setManualDish] = useState<DishSpec | null>(null);
+    const [tableScene, setTableScene] = useState<TableSceneId>("walnut");
     const [viewerStatus, setViewerStatus] = useState<ViewerStatus>("loading");
     const [inspectMode, setInspectMode] = useState(false);
     const [qrModalMode, setQrModalMode] = useState<"desktop-qr" | "in-app-browser" | null>(null);
@@ -162,7 +164,7 @@ export function ProductShowcase() {
                             Rotate every plated dish. Place it on the table.
                         </h1>
                         <p className="mt-4 text-base sm:text-lg text-[#4E564E] leading-relaxed">
-                            Six real restaurant dishes running directly in Three.js WebGL with calibrated metric dimensions for Apple AR Quick Look on iOS and Google Scene Viewer on Android.
+                            Five real restaurant dishes running directly in Three.js WebGL with calibrated metric dimensions for Apple AR Quick Look on iOS and Google Scene Viewer on Android.
                         </p>
                     </div>
 
@@ -304,70 +306,95 @@ export function ProductShowcase() {
                             </div>
                         </div>
 
-                        {/* Right column: Sunlit hospitality 3D stage */}
+                        {/* Right column: Empty-table restaurant photography + aligned Three.js stage */}
                         <div className="lg:col-span-8 order-1 lg:order-2">
-                            <div className="atelier-portal-frame relative rounded-[28px] overflow-hidden min-h-[380px] sm:min-h-[480px] lg:min-h-[540px] flex flex-col justify-between bg-[#E5DDD0]">
-                                {/* Full sunlit dining backdrop */}
-                                <Image
-                                    src="/images/env/garden-dining-room.webp"
-                                    alt="Sunlit dining room overlooking a planted courtyard garden"
-                                    fill
-                                    priority
-                                    sizes="(max-width: 1024px) 100vw, 66vw"
-                                    className="object-cover"
-                                />
-                                {/* Minimal edge legibility gradient only along bottom strip */}
-                                <div
-                                    className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/28 to-transparent"
-                                    aria-hidden="true"
-                                />
+                            <div className="atelier-portal-frame relative rounded-[28px] overflow-hidden flex flex-col bg-[#ECE5D8]">
+                                <div className="relative w-full min-h-[300px] sm:min-h-[390px] lg:aspect-[16/10] overflow-hidden bg-[#221912]">
+                                    <Image
+                                        src={TABLE_SCENES[tableScene].imageSrc}
+                                        alt={TABLE_SCENES[tableScene].imageAlt}
+                                        fill
+                                        priority
+                                        sizes="(max-width: 1024px) 100vw, 66vw"
+                                        className="object-cover pointer-events-none"
+                                        style={{
+                                            objectPosition: `${TABLE_SCENES[tableScene].objectPositionX * 100}% ${TABLE_SCENES[tableScene].objectPositionY * 100}%`,
+                                        }}
+                                    />
 
-                                {/* Stage status / quick switcher top bar */}
-                                <div className="relative z-10 flex items-center justify-between gap-3 p-4 sm:p-5 pointer-events-none">
-                                    <span className="pointer-events-auto px-3.5 py-1.5 rounded-full atelier-crystal-shelf text-xs font-medium text-[#1C241E]">
-                                        {viewerStatus === "ready"
-                                            ? "Drag to orbit · 1:1 metric AR"
-                                            : viewerStatus === "loading"
-                                            ? "Loading 3D geometry…"
-                                            : "Fallback preview"}
-                                    </span>
+                                    {/* Top overlay bar: alternative dining-room scene selector & carousel prev/next */}
+                                    <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-2 p-3.5 sm:p-4">
+                                        <div
+                                            role="group"
+                                            aria-label="Select restaurant table setting"
+                                            className="pointer-events-auto inline-flex items-center rounded-full p-1 atelier-crystal-shelf gap-1"
+                                        >
+                                            {(Object.keys(TABLE_SCENES) as TableSceneId[]).map((id) => {
+                                                const active = tableScene === id;
+                                                return (
+                                                    <button
+                                                        key={id}
+                                                        type="button"
+                                                        aria-pressed={active}
+                                                        onClick={() => setTableScene(id)}
+                                                        className={cn(
+                                                            "min-h-[34px] px-3 rounded-full text-xs font-medium transition-colors whitespace-nowrap",
+                                                            active
+                                                                ? "bg-[#1F3026] text-[#F6F2EB]"
+                                                                : "text-[#1C241E] hover:bg-white/70"
+                                                        )}
+                                                    >
+                                                        {TABLE_SCENES[id].shortLabel}
+                                                    </button>
+                                                );
+                                            })}
+                                        </div>
 
-                                    <div className="pointer-events-auto flex items-center gap-1.5">
-                                        <button
-                                            type="button"
-                                            onClick={() => stepDish(-1)}
-                                            aria-label="Previous sample dish"
-                                            className="h-10 w-10 rounded-full atelier-crystal-shelf text-[#1C241E] inline-flex items-center justify-center hover:bg-white transition-colors"
-                                        >
-                                            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                                        </button>
-                                        <button
-                                            type="button"
-                                            onClick={() => stepDish(1)}
-                                            aria-label="Next sample dish"
-                                            className="h-10 w-10 rounded-full atelier-crystal-shelf text-[#1C241E] inline-flex items-center justify-center hover:bg-white transition-colors"
-                                        >
-                                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                                        </button>
+                                        <div className="pointer-events-auto flex items-center gap-1.5">
+                                            <button
+                                                type="button"
+                                                onClick={() => stepDish(-1)}
+                                                aria-label="Previous sample dish"
+                                                className="h-10 w-10 rounded-full atelier-crystal-shelf text-[#1C241E] inline-flex items-center justify-center hover:bg-white transition-colors"
+                                            >
+                                                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => stepDish(1)}
+                                                aria-label="Next sample dish"
+                                                className="h-10 w-10 rounded-full atelier-crystal-shelf text-[#1C241E] inline-flex items-center justify-center hover:bg-white transition-colors"
+                                            >
+                                                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    {/* Live Three.js dish aligned pixel-exact to the placemat */}
+                                    <div className="absolute inset-0 z-10">
+                                        <ThreeDishStage
+                                            dish={selectedDish}
+                                            inspectMode={inspectMode}
+                                            prefersReducedMotion={prefersReducedMotion}
+                                            variant="product"
+                                            tableScene={tableScene}
+                                            hintTone="light"
+                                            onStatusChange={handleStatusChange}
+                                            onModelReady={handleModelReady}
+                                        />
                                     </div>
                                 </div>
 
-                                {/* Live Three.js dish */}
-                                <div className="relative z-10 flex-1 flex items-center justify-center px-2 sm:px-6 pb-4">
-                                    <ThreeDishStage
-                                        dish={selectedDish}
-                                        inspectMode={inspectMode}
-                                        prefersReducedMotion={prefersReducedMotion}
-                                        variant="product"
-                                        hintTone="light"
-                                        onStatusChange={handleStatusChange}
-                                        onModelReady={handleModelReady}
-                                    />
-                                </div>
-
-                                {/* Single daylight-crystal bottom shelf */}
-                                <div className="relative z-10 p-4 sm:p-5 pt-0 flex justify-center">
-                                    <div className="atelier-crystal-shelf rounded-full px-4 py-1.5 inline-flex items-center gap-3 text-xs text-[#1C241E]">
+                                {/* Docked bottom bar cleanly below the table surface */}
+                                <div className="atelier-crystal-shelf relative z-20 px-4 py-3 sm:px-5 border-t border-[#1C241E]/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#1C241E]">
+                                    <span className="font-medium text-[#4E564E]">
+                                        {viewerStatus === "ready"
+                                            ? "Drag to orbit · 1:1 metric AR"
+                                            : viewerStatus === "loading"
+                                            ? "Preparing 3D view…"
+                                            : "3D viewer error"}
+                                    </span>
+                                    <div className="inline-flex items-center gap-2">
                                         <span className="font-medium">{selectedDish.shortName}</span>
                                         <span aria-hidden="true" className="text-[#4E564E]">·</span>
                                         <span className="text-[#4E564E]">{selectedDish.portionNote}</span>

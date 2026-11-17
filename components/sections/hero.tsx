@@ -8,6 +8,7 @@ import type { Group } from "three";
 import gsap from "gsap";
 import { ArrowUpRight, Box, Smartphone } from "lucide-react";
 import { DISH_CATALOG, getDishBySlug, type DishSpec } from "@/lib/dishes";
+import { TABLE_SCENES } from "@/lib/table-scenes";
 import { isIOS, isInAppBrowser, isMobileDevice } from "@/lib/device";
 import { launchNativeAr, prepareUsdzForDish } from "@/lib/ar-launch";
 import type { ViewerStatus } from "@/components/3d/three-dish-stage";
@@ -288,92 +289,86 @@ export function Hero() {
                             </div>
                         </div>
 
-                        {/* Right Column: Reference A Natural Daylight Garden Portal + Open 3D Dish + Single Frosted Tasting Shelf */}
+                        {/* Right Column: Candlelit Walnut Restaurant Table Portal + Real Tabletop 3D Dish + Docked Tasting Shelf */}
                         <div className="lg:col-span-7 flex flex-col gap-3">
                             <div
                                 ref={portalRef}
-                                className="relative rounded-[28px] sm:rounded-[34px] atelier-portal-frame overflow-hidden bg-[#ECE5D8] min-h-[460px] sm:min-h-0 sm:aspect-[4/3] lg:aspect-[1.38/1] flex flex-col justify-end"
+                                className="relative rounded-[28px] sm:rounded-[34px] atelier-portal-frame overflow-hidden bg-[#ECE5D8] flex flex-col"
                             >
-                                {/* Reference A in crisp sunlit fidelity — responsive vertical crop lifts oak tabletop into open window above crystal shelf on mobile */}
-                                <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-                                    <div className="relative w-full h-[134%] -top-[24%] sm:h-full sm:top-0">
-                                        <Image
-                                            src="/images/hero-restaurant-garden.webp"
-                                            alt="Sunlit Japanese-style garden restaurant pavilion with glass walls, water feature, greenery, and long wooden dining table"
-                                            fill
-                                            priority
-                                            sizes="(max-width: 1024px) 100vw, 58vw"
-                                            onLoad={() => setHeroBgReady(true)}
-                                            className="object-cover object-[62%_68%] sm:object-[58%_58%] lg:object-[55%_56%]"
+                                {/* Empty-table photograph & co-planar Three.js stage sharing identical bounds */}
+                                <div className="relative w-full min-h-[295px] sm:min-h-[380px] lg:aspect-[16/10] overflow-hidden bg-[#221912]">
+                                    <Image
+                                        src={TABLE_SCENES.walnut.imageSrc}
+                                        alt={TABLE_SCENES.walnut.imageAlt}
+                                        fill
+                                        priority
+                                        sizes="(max-width: 1024px) 100vw, 58vw"
+                                        onLoad={() => setHeroBgReady(true)}
+                                        className="object-cover pointer-events-none"
+                                        style={{
+                                            objectPosition: `${TABLE_SCENES.walnut.objectPositionX * 100}% ${TABLE_SCENES.walnut.objectPositionY * 100}%`,
+                                        }}
+                                    />
+
+                                    <div className="absolute inset-0 z-10">
+                                        <ThreeDishStage
+                                            dish={selectedDish}
+                                            inspectMode={inspectMode}
+                                            prefersReducedMotion={prefersReducedMotion}
+                                            variant="hero"
+                                            tableScene="walnut"
+                                            hintTone="light"
+                                            onStatusChange={handleStatusChange}
+                                            onModelReady={handleModelReady}
                                         />
                                     </div>
-                                    {/* Gentle bottom edge feather behind the control shelf */}
-                                    <div
-                                        aria-hidden="true"
-                                        className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#18201B]/28 via-transparent to-transparent"
-                                    />
                                 </div>
 
-                                {/* Interactive Three.js canvas stops right above crystal shelf so frosted glass blur never re-reads live WebGL frames */}
-                                <div className="absolute inset-x-0 top-0 bottom-[124px] sm:bottom-[86px] z-10">
-                                    <ThreeDishStage
-                                        dish={selectedDish}
-                                        inspectMode={inspectMode}
-                                        prefersReducedMotion={prefersReducedMotion}
-                                        variant="hero"
-                                        hintTone="light"
-                                        onStatusChange={handleStatusChange}
-                                        onModelReady={handleModelReady}
-                                    />
-                                </div>
-
-                                {/* Single Slim Daylight Crystal Tasting Shelf */}
-                                <div className="relative z-20 p-3 sm:p-5 pointer-events-none">
-                                    <div
-                                        className="atelier-crystal-shelf pointer-events-auto rounded-[20px] sm:rounded-[24px] p-3.5 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4"
-                                        aria-live="polite"
-                                        aria-atomic="true"
-                                    >
-                                        <div className="min-w-0 space-y-0.5 sm:space-y-1">
-                                            <div className="flex items-center gap-2 text-xs font-medium text-[#8A612B]">
-                                                <span>{selectedDish.category}</span>
-                                                <span aria-hidden="true">·</span>
-                                                <span className="truncate">{selectedDish.portionNote}</span>
-                                            </div>
-                                            <h2 className="font-serif text-lg sm:text-2xl font-medium text-[#1C241E] leading-tight truncate">
-                                                {selectedDish.name}
-                                            </h2>
+                                {/* Docked Tasting Bar cleanly below the tabletop stage (never overlaps placemat or bowl foot) */}
+                                <div
+                                    className="atelier-crystal-shelf relative z-20 p-3.5 sm:px-5 sm:py-4 border-t border-[#1C241E]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4"
+                                    aria-live="polite"
+                                    aria-atomic="true"
+                                >
+                                    <div className="min-w-0 space-y-0.5 sm:space-y-1">
+                                        <div className="flex items-center gap-2 text-xs font-medium text-[#8A612B]">
+                                            <span>{selectedDish.category}</span>
+                                            <span aria-hidden="true">·</span>
+                                            <span className="truncate">{selectedDish.portionNote}</span>
                                         </div>
+                                        <h2 className="font-serif text-lg sm:text-2xl font-medium text-[#1C241E] leading-tight truncate">
+                                            {selectedDish.name}
+                                        </h2>
+                                    </div>
 
-                                        <div className="flex items-center gap-2 shrink-0">
-                                            <button
-                                                type="button"
-                                                onClick={() => setInspectMode((v) => !v)}
-                                                aria-pressed={inspectMode}
-                                                className={cn(
-                                                    "min-h-[44px] px-4 rounded-full border text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-colors",
-                                                    inspectMode
-                                                        ? "bg-[#1C241E] border-[#1C241E] text-[#F6F2EB]"
-                                                        : "bg-white/75 border-[#1C241E]/18 text-[#1C241E] hover:bg-white"
-                                                )}
-                                            >
-                                                <Box className="h-4 w-4 text-[#8A612B]" aria-hidden="true" />
-                                                <span>{inspectMode ? "Zoom On" : "3D Zoom"}</span>
-                                            </button>
+                                    <div className="flex items-center gap-2 shrink-0">
+                                        <button
+                                            type="button"
+                                            onClick={() => setInspectMode((v) => !v)}
+                                            aria-pressed={inspectMode}
+                                            className={cn(
+                                                "min-h-[44px] px-4 rounded-full border text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-colors",
+                                                inspectMode
+                                                    ? "bg-[#1C241E] border-[#1C241E] text-[#F6F2EB]"
+                                                    : "bg-white/75 border-[#1C241E]/18 text-[#1C241E] hover:bg-white"
+                                            )}
+                                        >
+                                            <Box className="h-4 w-4 text-[#8A612B]" aria-hidden="true" />
+                                            <span>{inspectMode ? "Zoom On" : "3D Zoom"}</span>
+                                        </button>
 
-                                            <button
-                                                type="button"
-                                                onClick={handleViewAR}
-                                                className="min-h-[44px] px-5 rounded-full bg-[#1F3026] hover:bg-[#2A3F32] text-[#F6F2EB] text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
-                                            >
-                                                <Smartphone className="h-4 w-4 text-[#DFC295]" aria-hidden="true" />
-                                                <span>
-                                                    {mobile && !inAppBrowser && viewerStatus === "loading"
-                                                        ? "Preparing…"
-                                                        : "View in AR"}
-                                                </span>
-                                            </button>
-                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={handleViewAR}
+                                            className="min-h-[44px] px-5 rounded-full bg-[#1F3026] hover:bg-[#2A3F32] text-[#F6F2EB] text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
+                                        >
+                                            <Smartphone className="h-4 w-4 text-[#DFC295]" aria-hidden="true" />
+                                            <span>
+                                                {mobile && !inAppBrowser && viewerStatus === "loading"
+                                                    ? "Preparing…"
+                                                    : "View in AR"}
+                                            </span>
+                                        </button>
                                     </div>
                                 </div>
                             </div>
