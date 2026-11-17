@@ -1,175 +1,92 @@
-"use client";
+import { CONTACT_EMAIL, CONTACT_WHATSAPP_URL } from "@/lib/seo/site";
 
-import { motion } from "framer-motion";
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
-
-const lastUpdated = "13 February 2025";
+const lastUpdated = "17 November 2026";
 
 const sections = [
     {
-        title: "1. Service Overview",
+        title: "1. Scope of Services",
         content: [
-            "This document outlines the service tiers, pricing structure, ownership terms, and legal conditions for providing AR Menu and Digital Presence Services on a Software-as-a-Service (SaaS) / Subscription basis.",
-            "All plans include AR Menu Integration and ongoing hosted service access.",
-            "Services are provided on a best-effort basis and subject to reasonable technical limitations.",
+            "PlateSight provides custom 3D dish capture and preparation, browser-based 3D and augmented reality menu experiences, optional QR/NFC table hardware, and AI-assisted kitchen food-waste tracking.",
+            "Project scope, deliverables, timelines, and commercial terms are agreed directly in writing between PlateSight and each client prior to engagement.",
         ],
     },
     {
-        title: "2. Payment Terms",
+        title: "2. Client Materials & Ownership",
         content: [
-            "Billing Cycle: Monthly / Quarterly / Annually.",
-            "Payment is due before service activation each cycle.",
-            "Accepted Methods: UPI / Bank Transfer / Online Payment Gateway.",
-            "Failure to pay within 14 days may result in service suspension. Services may be permanently terminated after 30 days of non-payment.",
+            "Clients retain ownership of their brand marks, logos, menu copy, and restaurant photography supplied to PlateSight.",
+            "PlateSight retains ownership of its underlying software, web tooling, and capture workflows unless otherwise agreed in a written statement of work.",
         ],
     },
     {
-        title: "3. SaaS Nature of Service",
+        title: "3. Client Responsibilities",
         content: [
-            "This service operates on a Software-as-a-Service (SaaS) model.",
-            "The client owns the content and branding rights they provide (logos, menu data, etc.).",
-            "The platform, infrastructure, and service delivery system remain the property of PlateSight.",
-            "Access to the service is conditional upon active subscription payments.",
-            "If subscription payments stop, service access, hosting, and AR functionality will be discontinued.",
+            "Clients agree to provide accurate menu descriptions, dish availability for capture where applicable, and timely review approvals.",
         ],
     },
     {
-        title: "4. Client Responsibilities",
+        title: "4. Device & Browser Compatibility",
         content: [
-            "Provide accurate menu data, images, and branding assets.",
-            "Ensure timely approvals and feedback.",
-            "Maintain lawful use of the service.",
+            "3D previews run in modern web browsers. Augmented reality table placement depends on visitor device hardware and operating system support (such as Apple AR Quick Look on iOS and Google Scene Viewer or WebXR on supported Android devices).",
         ],
     },
     {
         title: "5. Limitation of Liability",
         content: [
-            "The service provider shall not be liable for indirect damages, revenue loss, or third-party misuse.",
-            "Total liability, if any, shall not exceed the total fees paid by the client in the preceding 3 months.",
+            "Services are provided on a commercially reasonable best-effort basis. PlateSight is not liable for indirect or consequential losses or third-party browser/platform changes.",
         ],
     },
     {
-        title: "6. Jurisdiction & Compliance",
+        title: "6. Governing Jurisdiction",
         content: [
-            "This agreement is intended to comply with Indian commercial and digital service standards and aligns with general international SaaS contractual norms.",
-            "Any disputes shall be subject to jurisdiction in Pune, Maharashtra unless otherwise mutually agreed.",
-        ],
-    },
-    {
-        title: "7. Termination",
-        content: [
-            "Either party may terminate with written notice of 30 days.",
-            "Outstanding payments must be cleared before termination.",
-            "PlateSight reserves the right to terminate services immediately in cases of misuse, illegal activity, or breach of agreement.",
-        ],
-    },
-    {
-        title: "8. Force Majeure",
-        content: [
-            "PlateSight shall not be held liable for any delay, interruption, or failure in performance of services arising from events beyond reasonable control, including but not limited to natural disasters, acts of government, war, civil unrest, strikes, power failures, internet or telecommunications outages, server or infrastructure failures, pandemics, or other unforeseen circumstances.",
-            "During such events, service obligations may be suspended for the duration of the disruption without penalty or liability. PlateSight shall make reasonable efforts to restore services as soon as practicable once normal conditions resume.",
+            "Any disputes arising under these terms are subject to the jurisdiction of courts in Pune, Maharashtra, India, unless mutually agreed otherwise in writing.",
         ],
     },
 ];
 
 export function TermsContent() {
     return (
-        <Section className="pt-24 pb-12 md:pt-48 md:pb-20">
-            <Container>
-                {/* Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="mb-10 md:mb-20 text-center"
-                >
-                    <h1 className="mb-3 md:mb-4 text-3xl font-serif tracking-tight text-foreground sm:text-4xl md:text-6xl">
+        <section className="pt-28 pb-20 sm:pt-32 sm:pb-24 px-4 sm:px-6 lg:px-10 bg-[#F6F2EB] text-[#1C241E]">
+            <div className="max-w-3xl mx-auto space-y-12">
+                <div className="space-y-3">
+                    <h1 className="font-serif font-medium text-4xl sm:text-5xl text-[#1C241E]">
                         Terms &amp; Conditions
                     </h1>
-                    <p className="max-w-xl mx-auto text-base md:text-lg text-muted-foreground">
-                        Digital AR Menu &amp; Website Services Agreement
-                    </p>
-                    <p className="text-sm text-muted-foreground/60 mt-2">
-                        Last updated: {lastUpdated}
-                    </p>
-                </motion.div>
+                    <p className="text-sm text-[#4E564E]">Last updated: {lastUpdated}</p>
+                </div>
 
-                {/* Content */}
-                <motion.div
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.1 }}
-                    className="max-w-3xl mx-auto"
-                >
-                    <div className="space-y-10 md:space-y-14">
-                        {sections.map((section, index) => (
-                            <div
-                                key={section.title}
-                                className={
-                                    index < sections.length - 1
-                                        ? "border-b border-border/40 pb-8 md:pb-10"
-                                        : ""
-                                }
-                            >
-                                <h2 className="text-lg md:text-xl font-medium text-foreground mb-4">
-                                    {section.title}
-                                </h2>
-                                <div className="space-y-3">
-                                    {section.content.map((paragraph, pIdx) => (
-                                        <p
-                                            key={pIdx}
-                                            className="text-sm md:text-base text-muted-foreground leading-relaxed"
-                                            dangerouslySetInnerHTML={{
-                                                __html: paragraph
-                                                    .replace(
-                                                        /\*\*(.*?)\*\*/g,
-                                                        '<strong class="text-foreground">$1</strong>'
-                                                    ),
-                                            }}
-                                        />
-                                    ))}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+                <div className="divide-y divide-[#1C241E]/12 border-y border-[#1C241E]/12">
+                    {sections.map((section) => (
+                        <div key={section.title} className="py-7 space-y-3">
+                            <h2 className="text-lg font-semibold text-[#1C241E]">{section.title}</h2>
+                            {section.content.map((p, idx) => (
+                                <p key={idx} className="text-sm sm:text-base text-[#4E564E] leading-relaxed">
+                                    {p}
+                                </p>
+                            ))}
+                        </div>
+                    ))}
+                </div>
 
-                    {/* Contact */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5 }}
-                        viewport={{ once: true }}
-                        className="mt-12 md:mt-16 rounded-2xl border border-border/40 bg-card/40 backdrop-blur-sm p-6 md:p-8 text-center"
-                    >
-                        <h3 className="text-base font-medium text-foreground mb-2">
-                            Questions about these terms?
-                        </h3>
-                        <p className="text-sm text-muted-foreground mb-4">
-                            Contact us at{" "}
-                            <a
-                                href="mailto:platesight@gmail.com"
-                                className="text-gold hover:underline"
-                            >
-                                platesight@gmail.com
-                            </a>{" "}
-                            or reach out via{" "}
-                            <a
-                                href="https://wa.me/918669483266"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-gold hover:underline"
-                            >
-                                WhatsApp
-                            </a>
-                            .
-                        </p>
-                        <p className="text-xs text-muted-foreground/50">
-                            Location: Pune, Maharashtra, India
-                        </p>
-                    </motion.div>
-                </motion.div>
-            </Container>
-        </Section>
+                <div className="rounded-[24px] bg-[#ECE5D8] border border-[#1C241E]/10 p-6 space-y-2 text-sm text-[#4E564E]">
+                    <p className="font-medium text-[#1C241E]">Questions about these terms?</p>
+                    <p>
+                        Reach us at{" "}
+                        <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#8A612B] font-medium hover:underline">
+                            {CONTACT_EMAIL}
+                        </a>{" "}
+                        or via{" "}
+                        <a
+                            href={CONTACT_WHATSAPP_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[#8A612B] font-medium hover:underline"
+                        >
+                            WhatsApp
+                        </a>
+                        .
+                    </p>
+                </div>
+            </div>
+        </section>
     );
 }

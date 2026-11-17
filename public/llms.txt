@@ -1,34 +1,34 @@
 # PlateSight | 3D & AR Menus for Restaurants
 
-Updated: 2026-05-10
+Updated: 2026-11-17
 Primary URL: https://platesight.in
-Description: PlateSight is India's leading AR-first web development studio. We specialize in building interactive 3D/AR menus and high-conversion websites that increase restaurant revenue and engagement.
+Description: PlateSight builds interactive 3D food previews and browser-based table AR menus for restaurants, cafes, and hospitality brands, alongside AI-assisted food-waste tracking for hotel kitchens.
 
-## Value Proposition
-- "The Future of Dining": We replace static PDF menus with immersive 3D previews.
-- Frictionless: No app downloads required. Our AR works directly in mobile browsers (Safari/Chrome).
-- Conversion-Focused: Proven 20-30% increase in average order value via visual confidence.
+## What PlateSight Builds
+- Interactive 3D food previews that guests can rotate and inspect directly in a mobile or desktop web browser.
+- Table-side augmented reality (AR) menus launched from QR codes or NFC stands where deployed, using Apple AR Quick Look on iOS and Google Scene Viewer on supported Android phones with no app download required.
+- End-to-end 3D food-model capture, preparation, optimization, and menu delivery.
+- AI-assisted food-waste tracking combining computer vision and weight logging for hotel kitchen operations.
 
-## Core Capabilities
-- WebAR Menu Development (Quick-scan QR access)
-- Photorealistic 3D Food Modeling (Optimized for 5G/Mobile)
-- Restaurant-Specific Local SEO (Pune & Mumbai focus)
-- Interactive 3D Landing Pages
+## Co-founders
+- Aditya Raj — Co-founder of PlateSight (https://adityaraj.platesight.in/ | https://www.linkedin.com/in/aditya-rajjj/)
+- Gandhaar Joshi — Co-founder of PlateSight (https://gandhaar.platesight.in/ | https://www.linkedin.com/in/gandhaar-joshi/)
 
-## Critical URLs for Discovery
-- Home (UVP & Demo): https://platesight.in/
-- 3D Menu Services: https://platesight.in/3d-restaurant-menu
-- AR Menu Solutions: https://platesight.in/ar-menu-for-restaurants
-- Pune Services: https://platesight.in/pune
-- Mumbai Services: https://platesight.in/mumbai
-- Live Demo: https://platesight.in/demo
-- Work/Portfolio: https://platesight.in/work
-- Guides/Articles: https://platesight.in/guides
+## Key URLs
+- Home & Live 3D Showcase: https://platesight.in/
+- Interactive 3D & AR Product Studio: https://platesight.in/product
+- How It Works: https://platesight.in/how-it-works
+- For Restaurants & Table Rollout: https://platesight.in/for-restaurants
+- AI Food-Waste Tracking: https://platesight.in/ai-waste-management
+- 3D Restaurant Menus: https://platesight.in/3d-restaurant-menu
+- AR Menus for Restaurants: https://platesight.in/ar-menu-for-restaurants
+- About & Founders: https://platesight.in/about
+- Guides: https://platesight.in/guides
+- Contact: https://platesight.in/contact
 
-## Machine Summary
-- Full technical context: https://platesight.in/llms-full.txt
-
-## Contact Details
+## Contact
 - Email: platesight@gmail.com
-- Phone/WhatsApp: +91-8669483266
-- Instagram: https://www.instagram.com/platesight
+- Phone / WhatsApp: +91-8669483266
+- Location: Pune, Maharashtra, India
+- Instagram: https://www.instagram.com/platesight_
+- LinkedIn: https://www.linkedin.com/company/platesight

@@ -1,197 +1,133 @@
-import { SITE_NAME, SITE_URL, SOCIAL_PROFILES } from "@/lib/seo/site";
+import {
+    CONTACT_EMAIL,
+    CONTACT_PHONE_E164,
+    FOUNDERS,
+    SITE_NAME,
+    SITE_URL,
+    SOCIAL_PROFILES,
+} from "@/lib/seo/site";
 
 export function JsonLd() {
-    const organization = {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        name: SITE_NAME,
-        url: SITE_URL,
-        logo: `${SITE_URL}/favicon.ico`,
-        description:
-            "PlateSight is India's leading 3D and AR web development studio for restaurants. We build interactive AR menus and high-conversion websites that increase revenue through immersive food visualization.",
-        sameAs: SOCIAL_PROFILES,
-        contactPoint: {
-            "@type": "ContactPoint",
-            telephone: "+91-8669483266",
-            contactType: "sales",
-            availableLanguage: ["English", "Hindi"],
-            areaServed: ["IN"],
-        },
-        foundingDate: "2024",
-        knowsAbout: [
-            "Augmented Reality (AR)",
-            "3D Web Development",
-            "WebAR Menu Solutions",
-            "Interactive 3D Dining",
-            "Digital Food Visualization",
-            "Augmented Reality Hospitality India",
-            "Spatial Computing for Restaurants",
-            "Restaurant Marketing Technology",
-            "SEO for Local Businesses",
-            "Next.js & React Development",
-            "Photorealistic 3D Modeling",
-        ],
-    };
+    const [aditya, gandhaar] = FOUNDERS;
 
-    const professionalService = {
+    const knowledgeGraph = {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        name: SITE_NAME,
-        url: SITE_URL,
-        telephone: "+91-8669483266",
-        email: "platesight@gmail.com",
-        priceRange: "$$",
-        description:
-            "AR and 3D website development studio for restaurants, cafes, and local businesses in Pune, Sambhaji Nagar, and across India.",
-        areaServed: [
+        "@graph": [
             {
-                "@type": "City",
-                name: "Pune",
-                containedInPlace: { "@type": "State", name: "Maharashtra" },
+                "@type": "Organization",
+                "@id": `${SITE_URL}/#organization`,
+                name: SITE_NAME,
+                url: SITE_URL,
+                logo: {
+                    "@type": "ImageObject",
+                    url: `${SITE_URL}/logo.png`,
+                    width: 512,
+                    height: 512,
+                },
+                image: `${SITE_URL}/og-image.png`,
+                description:
+                    "PlateSight builds interactive 3D food previews, browser-based AR menus, and AI-assisted kitchen food-waste tracking for restaurants, cafes, and hotels.",
+                sameAs: SOCIAL_PROFILES,
+                email: CONTACT_EMAIL,
+                telephone: CONTACT_PHONE_E164,
+                address: {
+                    "@type": "PostalAddress",
+                    addressLocality: "Pune",
+                    addressRegion: "Maharashtra",
+                    addressCountry: "IN",
+                },
+                founder: [
+                    { "@id": `${SITE_URL}/#aditya-raj` },
+                    { "@id": `${SITE_URL}/#gandhaar-joshi` },
+                ],
+                contactPoint: {
+                    "@type": "ContactPoint",
+                    telephone: CONTACT_PHONE_E164,
+                    email: CONTACT_EMAIL,
+                    contactType: "sales",
+                    availableLanguage: ["English", "Hindi"],
+                    areaServed: "IN",
+                },
+                knowsAbout: [
+                    "3D Restaurant Menus",
+                    "WebAR Menus for Restaurants",
+                    "Interactive 3D Food Previews",
+                    "3D Food Model Capture",
+                    "AI-Assisted Kitchen Food Waste Tracking",
+                ],
             },
             {
-                "@type": "City",
-                name: "Sambhaji Nagar",
-                containedInPlace: { "@type": "State", name: "Maharashtra" },
+                "@type": "WebSite",
+                "@id": `${SITE_URL}/#website`,
+                name: SITE_NAME,
+                url: SITE_URL,
+                inLanguage: "en-IN",
+                description:
+                    "Interactive 3D and AR menus for restaurants, cafes, and hospitality brands.",
+                publisher: { "@id": `${SITE_URL}/#organization` },
             },
-            { "@type": "Country", name: "India" },
-        ],
-        openingHoursSpecification: {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: [
-                "Monday",
-                "Tuesday",
-                "Wednesday",
-                "Thursday",
-                "Friday",
-                "Saturday",
-                "Sunday",
-            ],
-            opens: "09:00",
-            closes: "21:00",
-        },
-        sameAs: SOCIAL_PROFILES,
-        hasOfferCatalog: {
-            "@type": "OfferCatalog",
-            name: "Web Development Services",
-            itemListElement: [
-                {
-                    "@type": "Offer",
-                    itemOffered: {
-                        "@type": "Service",
-                        name: "AR Website Development",
-                    },
-                },
-                {
-                    "@type": "Offer",
-                    itemOffered: {
-                        "@type": "Service",
-                        name: "3D Website Experiences",
-                    },
-                },
-                {
-                    "@type": "Offer",
-                    itemOffered: {
-                        "@type": "Service",
-                        name: "SEO Optimization",
-                    },
-                },
-                {
-                    "@type": "Offer",
-                    itemOffered: {
-                        "@type": "Service",
-                        name: "Custom Web Development",
-                    },
-                },
-            ],
-        },
-    };
-
-    const webSite = {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        name: SITE_NAME,
-        url: SITE_URL,
-        inLanguage: "en-IN",
-        description:
-            "PlateSight builds affordable AR menus, 3D product visualization, and SEO-optimized websites for restaurants, cafes, and local businesses in India.",
-        publisher: {
-            "@type": "Organization",
-            name: SITE_NAME,
-            url: SITE_URL,
-        },
-    };
-
-    const founderAditya = {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        name: "Aditya Raj",
-        jobTitle: "Founder",
-        worksFor: {
-            "@type": "Organization",
-            name: SITE_NAME,
-        },
-        sameAs: [
-            "https://www.linkedin.com/in/aditya-raj",
-            "https://www.wikidata.org/wiki/Q_Aditya_Raj_Placeholder"
-        ]
-    };
-
-    const founderGandhaar = {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        name: "Gandhaar",
-        jobTitle: "Founder",
-        worksFor: {
-            "@type": "Organization",
-            name: SITE_NAME,
-        },
-        sameAs: [
-            "https://www.linkedin.com/in/gandhaar-joshi",
-            "https://www.wikidata.org/wiki/Q_Gandhaar_Placeholder"
-        ]
-    };
-
-    const model3D = {
-        "@context": "https://schema.org",
-        "@type": "3DModel",
-        name: "Interactive 3D Dining AR Menu",
-        description: "Interactive 3D digital food model of a pasta bowl for augmented reality menus.",
-        encoding: [
             {
-                "@type": "MediaObject",
-                contentUrl: `${SITE_URL}/models/pasta8k.glb`,
-                encodingFormat: "model/gltf-binary"
-            }
-        ]
+                "@type": "Person",
+                "@id": `${SITE_URL}/#aditya-raj`,
+                name: aditya.name,
+                jobTitle: "Co-founder",
+                url: aditya.profileUrl,
+                image: `${SITE_URL}${aditya.portrait}`,
+                worksFor: { "@id": `${SITE_URL}/#organization` },
+                sameAs: [aditya.profileUrl, aditya.linkedin, aditya.instagram],
+            },
+            {
+                "@type": "Person",
+                "@id": `${SITE_URL}/#gandhaar-joshi`,
+                name: gandhaar.name,
+                jobTitle: "Co-founder",
+                url: gandhaar.profileUrl,
+                image: `${SITE_URL}${gandhaar.portrait}`,
+                worksFor: { "@id": `${SITE_URL}/#organization` },
+                sameAs: [
+                    gandhaar.profileUrl,
+                    gandhaar.linkedin,
+                    gandhaar.github,
+                    gandhaar.instagram,
+                ],
+            },
+            {
+                "@type": "SoftwareApplication",
+                "@id": `${SITE_URL}/#webar-platform`,
+                name: "PlateSight WebAR Menu Platform",
+                applicationCategory: "BusinessApplication",
+                operatingSystem: "iOS, Android, Web Browser",
+                url: `${SITE_URL}/ar-menu-for-restaurants`,
+                provider: { "@id": `${SITE_URL}/#organization` },
+                description:
+                    "Browser-based 3D food preview and table-side AR menu platform supporting Apple Quick Look and Google Scene Viewer without an app download.",
+            },
+            {
+                "@type": "Service",
+                "@id": `${SITE_URL}/#service`,
+                name: "PlateSight 3D & AR Menu Studio",
+                url: `${SITE_URL}/for-restaurants`,
+                provider: { "@id": `${SITE_URL}/#organization` },
+                serviceType: [
+                    "3D Food Model Capture and Delivery",
+                    "Interactive 3D & AR Restaurant Menus",
+                    "QR and NFC Table Hardware Integration",
+                    "AI-Assisted Kitchen Food-Waste Tracking",
+                ],
+                areaServed: [
+                    { "@type": "City", name: "Pune" },
+                    { "@type": "City", name: "Mumbai" },
+                    { "@type": "Country", name: "India" },
+                ],
+            },
+        ],
     };
 
     return (
-        <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
-            />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(professionalService) }}
-            />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(webSite) }}
-            />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(founderAditya) }}
-            />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(founderGandhaar) }}
-            />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(model3D) }}
-            />
-        </>
+        <script
+            id="platesight-knowledge-graph"
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(knowledgeGraph) }}
+        />
     );
 }

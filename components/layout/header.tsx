@@ -1,258 +1,177 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/utils";
-import { Sparkles, ArrowUpRight } from "lucide-react";
-import { motion, MotionConfig } from "framer-motion";
 
-/* ─────────────────────────────────────────────
-   Route definitions
-   ───────────────────────────────────────────── */
-const mainNav = [
-    { name: "Home", href: "/" },
-    { name: "3D Menus", href: "/3d-restaurant-menu" },
-    { name: "AR Menus", href: "/ar-menu-for-restaurants" },
-    { name: "Services", href: "/services" },
-    { name: "Work", href: "/work" },
+export const NAV_ITEMS = [
+    {
+        name: "Product",
+        href: "/product",
+        matchPaths: ["/product", "/demo", "/3d-restaurant-menu", "/ar-menu-for-restaurants"],
+    },
+    {
+        name: "How it works",
+        href: "/how-it-works",
+        matchPaths: ["/how-it-works"],
+    },
+    {
+        name: "For restaurants",
+        href: "/for-restaurants",
+        matchPaths: ["/for-restaurants", "/services", "/work", "/pune", "/mumbai"],
+    },
+    {
+        name: "Waste AI",
+        href: "/ai-waste-management",
+        matchPaths: ["/ai-waste-management"],
+    },
+    {
+        name: "About",
+        href: "/about",
+        matchPaths: ["/about", "/guides"],
+    },
 ];
 
-const ctaItem = { name: "Live Demo", href: "/demo" };
-
-/* ─────────────────────────────────────────────
-   Spring config for shared layout animations
-   ───────────────────────────────────────────── */
-const pillSpring = { type: "spring", stiffness: 400, damping: 32, mass: 0.8 } as const;
-
-/* ─────────────────────────────────────────────
-   Desktop Nav Link
-   ───────────────────────────────────────────── */
-function DesktopLink({ name, href, pathname }: { name: string; href: string; pathname: string }) {
-    const isActive = pathname === href;
-    return (
-        <Link
-            href={href}
-            className={cn(
-                "relative px-3 py-1.5 text-[13px] tracking-wide transition-colors duration-250",
-                isActive ? "text-foreground font-medium" : "text-muted-foreground hover:text-foreground"
-            )}
-        >
-            {/* Sliding active pill */}
-            {isActive && (
-                <motion.span
-                    layoutId="desktop-pill"
-                    className="absolute inset-0 rounded-lg"
-                    style={{
-                        background: "rgba(255, 255, 255, 0.06)",
-                        boxShadow: "inset 0 0.5px 0 rgba(255,255,255,0.1), 0 1px 3px rgba(0,0,0,0.15)",
-                    }}
-                    transition={pillSpring}
-                />
-            )}
-            <span className="relative z-10">{name}</span>
-        </Link>
-    );
-}
-
-/* ─────────────────────────────────────────────
-   Mobile Nav Tab (segmented control style)
-   ───────────────────────────────────────────── */
-function MobileTab({ name, href, pathname }: { name: string; href: string; pathname: string }) {
-    const isActive = pathname === href;
-    return (
-        <Link
-            href={href}
-            className={cn(
-                "relative flex-1 flex items-center justify-center py-[7px] text-[11.5px] font-medium tracking-wide transition-colors duration-250 rounded-[9px] select-none",
-                isActive ? "text-foreground" : "text-[#8a8a8e] active:text-foreground/70"
-            )}
-        >
-            {/* Sliding glass pill — behind active tab */}
-            {isActive && (
-                <motion.span
-                    layoutId="mobile-pill"
-                    className="absolute inset-[2px] rounded-[7px]"
-                    style={{
-                        background: "rgba(255, 255, 255, 0.08)",
-                        boxShadow:
-                            "inset 0 0.5px 0 rgba(255,255,255,0.12), inset 0 -0.5px 0 rgba(0,0,0,0.1), 0 1px 4px rgba(0,0,0,0.2)",
-                    }}
-                    transition={pillSpring}
-                />
-            )}
-
-            {/* Active glow under pill */}
-            {isActive && (
-                <motion.span
-                    layoutId="mobile-glow"
-                    className="absolute inset-0 rounded-[9px] pointer-events-none"
-                    style={{
-                        boxShadow: "0 0 12px 1px rgba(168, 130, 255, 0.08)",
-                    }}
-                    transition={pillSpring}
-                />
-            )}
-
-            <span className="relative z-10">{name}</span>
-        </Link>
-    );
-}
-
-/* ─────────────────────────────────────────────
-   Header Component
-   ───────────────────────────────────────────── */
 export function Header() {
     const pathname = usePathname();
+    const [openForPath, setOpenForPath] = useState<string | null>(null);
+    const mobileOpen = openForPath === pathname;
+
+    useEffect(() => {
+        if (!mobileOpen) return;
+        document.body.style.overflow = "hidden";
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setOpenForPath(null);
+        };
+        window.addEventListener("keydown", onKey);
+        return () => {
+            document.body.style.overflow = "";
+            window.removeEventListener("keydown", onKey);
+        };
+    }, [mobileOpen]);
+
+    const toggleMobile = () => {
+        setOpenForPath((prev) => (prev === pathname ? null : pathname));
+    };
+    const closeMobile = () => setOpenForPath(null);
 
     return (
-        <MotionConfig transition={{ duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }}>
-            <motion.header
-                className="sticky top-0 z-50 w-full"
-                initial={{ y: -60, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            >
-                {/* ══════════ Glass Surface ══════════ */}
-                <div className="glass-surface relative overflow-hidden">
+        <>
+            <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 pointer-events-none">
+                <div className="max-w-[1400px] mx-auto pointer-events-auto">
+                    <div className="atelier-glass-nav rounded-full px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4">
+                        <Logo href="/" tone="dark" />
 
-                    {/* Layer: frosted glass background */}
-                    <div
-                        className="absolute inset-0"
-                        style={{
-                            background: "rgba(8, 6, 11, 0.65)",
-                            backdropFilter: "blur(32px) saturate(180%)",
-                            WebkitBackdropFilter: "blur(32px) saturate(180%)",
-                        }}
-                    />
-
-                    {/* Layer: top highlight reflection */}
-                    <div
-                        className="absolute inset-0 pointer-events-none"
-                        style={{
-                            background: "linear-gradient(180deg, rgba(255,255,255,0.04) 0%, transparent 35%)",
-                        }}
-                    />
-
-                    {/* Layer: shimmer sweep */}
-                    <div
-                        className="absolute inset-0 pointer-events-none glass-shimmer"
-                        style={{
-                            background:
-                                "linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.025) 45%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.025) 55%, transparent 60%)",
-                            backgroundSize: "200% 100%",
-                        }}
-                    />
-
-                    {/* Layer: rim glow (animated) */}
-                    <div
-                        className="absolute top-0 left-0 right-0 h-px pointer-events-none glass-rim-glow"
-                        style={{
-                            background:
-                                "linear-gradient(90deg, transparent 5%, rgba(168,130,255,0.25) 30%, rgba(218,165,32,0.12) 50%, rgba(168,130,255,0.25) 70%, transparent 95%)",
-                            backgroundSize: "200% 100%",
-                        }}
-                    />
-
-                    {/* Layer: bottom edge */}
-                    <div
-                        className="absolute bottom-0 left-0 right-0 h-px pointer-events-none"
-                        style={{
-                            background: "linear-gradient(90deg, transparent 5%, rgba(255,255,255,0.06) 50%, transparent 95%)",
-                        }}
-                    />
-
-                    {/* ═══════════════════════════════════════
-                       DESKTOP — Single row
-                       ═══════════════════════════════════════ */}
-                    <div className="hidden md:flex container h-[56px] items-center justify-between relative z-10">
-                        {/* Logo */}
-                        <Link href="/" className="flex items-center gap-2 shrink-0 group">
-                            <motion.span
-                                className="text-[15px] font-semibold tracking-tight text-foreground"
-                                whileHover={{ opacity: 0.8 }}
-                            >
-                                Platesight
-                            </motion.span>
-                        </Link>
-
-                        {/* Center nav — segmented glass bar */}
                         <nav
-                            className="flex items-center gap-0.5 p-1 rounded-xl"
-                            style={{
-                                background: "rgba(255, 255, 255, 0.03)",
-                                border: "1px solid rgba(255, 255, 255, 0.05)",
-                            }}
+                            aria-label="Primary navigation"
+                            className="hidden lg:flex items-center gap-1"
                         >
-                            {mainNav.map((item) => (
-                                <DesktopLink key={item.name} {...item} pathname={pathname} />
-                            ))}
+                            {NAV_ITEMS.map((item) => {
+                                const isActive =
+                                    pathname === item.href ||
+                                    item.matchPaths.some((p) => pathname.startsWith(p));
+                                return (
+                                    <Link
+                                        key={item.name}
+                                        href={item.href}
+                                        aria-current={isActive ? "page" : undefined}
+                                        className={cn(
+                                            "px-3.5 min-h-[42px] inline-flex items-center rounded-full text-sm font-medium transition-colors whitespace-nowrap",
+                                            isActive
+                                                ? "bg-[#1F3026] text-[#F6F2EB]"
+                                                : "text-[#4E564E] hover:text-[#1C241E] hover:bg-[#1C241E]/[0.06]"
+                                        )}
+                                    >
+                                        {item.name}
+                                    </Link>
+                                );
+                            })}
                         </nav>
 
-                        {/* CTA button */}
-                        <Link
-                            href={ctaItem.href}
-                            className={cn(
-                                "group relative flex items-center gap-1.5 px-4 py-1.5 text-[13px] font-medium rounded-full transition-all duration-300",
-                                "border text-gold",
-                                pathname === ctaItem.href
-                                    ? "border-gold/50 bg-gold/15 shadow-[0_0_16px_rgba(218,165,32,0.12)]"
-                                    : "border-gold/25 bg-gold/8 hover:border-gold/40 hover:bg-gold/12 hover:shadow-[0_0_16px_rgba(218,165,32,0.08)]"
-                            )}
-                        >
-                            <Sparkles className="h-3 w-3 transition-transform duration-300 group-hover:rotate-12" />
-                            <span>{ctaItem.name}</span>
-                        </Link>
-                    </div>
-
-                    {/* ═══════════════════════════════════════
-                       MOBILE — Two-tier layout
-                       ═══════════════════════════════════════ */}
-                    <div className="md:hidden relative z-10">
-
-                        {/* Tier 1: Brand bar — logo + CTA */}
-                        <div className="flex items-center justify-between h-12 px-4">
-                            {/* Logo */}
-                            <Link href="/" className="flex items-center">
-                                <span className="text-[14px] font-semibold tracking-tight text-foreground">
-                                    Platesight
-                                </span>
-                            </Link>
-
-                            {/* Demo CTA — compact gold pill */}
+                        <div className="flex items-center gap-2 shrink-0">
                             <Link
-                                href={ctaItem.href}
-                                className={cn(
-                                    "group flex items-center gap-1 px-2.5 py-[5px] text-[10.5px] font-semibold rounded-full transition-all duration-300 uppercase tracking-wider",
-                                    "border text-gold",
-                                    pathname === ctaItem.href
-                                        ? "border-gold/50 bg-gold/15"
-                                        : "border-gold/25 bg-gold/8 active:bg-gold/15"
-                                )}
+                                href="/contact"
+                                aria-current={pathname === "/contact" ? "page" : undefined}
+                                className="hidden sm:inline-flex items-center gap-1.5 min-h-[42px] px-5 rounded-full bg-[#1F3026] text-[#F6F2EB] text-sm font-semibold hover:bg-[#2A3F32] transition-colors whitespace-nowrap"
                             >
-                                <Sparkles className="h-2.5 w-2.5" />
-                                <span>Demo</span>
-                                <ArrowUpRight className="h-2.5 w-2.5 opacity-50 -ml-0.5" />
+                                <span>Contact us</span>
+                                <ArrowUpRight className="h-4 w-4 text-[#DFC295]" aria-hidden="true" />
                             </Link>
-                        </div>
 
-                        {/* Tier 2: Segmented navigation bar */}
-                        <div className="px-3 pb-2.5">
-                            <nav
-                                className="flex items-center gap-0 p-[3px] rounded-[11px]"
-                                style={{
-                                    background: "rgba(255, 255, 255, 0.035)",
-                                    border: "1px solid rgba(255, 255, 255, 0.05)",
-                                    boxShadow: "inset 0 1px 0 rgba(255,255,255,0.03), 0 2px 8px rgba(0,0,0,0.2)",
-                                }}
+                            <button
+                                type="button"
+                                onClick={toggleMobile}
+                                aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+                                aria-expanded={mobileOpen}
+                                className="lg:hidden h-11 w-11 rounded-full bg-[#ECE5D8]/80 border border-[#1C241E]/12 flex items-center justify-center text-[#1C241E] hover:bg-[#ECE5D8] transition-colors"
                             >
-                                {mainNav.map((item) => (
-                                    <MobileTab key={item.name} {...item} pathname={pathname} />
-                                ))}
-                            </nav>
+                                {mobileOpen ? (
+                                    <X className="h-5 w-5" aria-hidden="true" />
+                                ) : (
+                                    <Menu className="h-5 w-5" aria-hidden="true" />
+                                )}
+                            </button>
                         </div>
                     </div>
                 </div>
-            </motion.header>
-        </MotionConfig>
+            </header>
+
+            {/* Clean Light Mobile Drawer */}
+            {mobileOpen && (
+                <div
+                    className="fixed inset-0 z-40 lg:hidden bg-[#F6F2EB]/98 backdrop-blur-xl pt-24 pb-8 px-6 flex flex-col justify-between overflow-y-auto overscroll-contain"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Mobile navigation"
+                >
+                    <nav aria-label="Mobile primary navigation" className="flex flex-col gap-2">
+                        {NAV_ITEMS.map((item) => {
+                            const isActive =
+                                pathname === item.href ||
+                                item.matchPaths.some((p) => pathname.startsWith(p));
+                            return (
+                                <Link
+                                    key={item.name}
+                                    href={item.href}
+                                    onClick={closeMobile}
+                                    className={cn(
+                                        "min-h-[52px] px-4 rounded-2xl border flex items-center justify-between text-base font-medium transition-colors",
+                                        isActive
+                                            ? "bg-[#1F3026] border-[#1F3026] text-[#F6F2EB]"
+                                            : "border-[#1C241E]/12 bg-white/70 text-[#1C241E] hover:bg-white"
+                                    )}
+                                >
+                                    <span>{item.name}</span>
+                                    <ArrowUpRight
+                                        className={cn(
+                                            "h-4 w-4",
+                                            isActive ? "text-[#DFC295]" : "text-[#8A612B]"
+                                        )}
+                                        aria-hidden="true"
+                                    />
+                                </Link>
+                            );
+                        })}
+                    </nav>
+
+                    <div className="pt-6 space-y-3 border-t border-[#1C241E]/12">
+                        <Link
+                            href="/contact"
+                            onClick={closeMobile}
+                            className="w-full min-h-[48px] rounded-full bg-[#1F3026] text-[#F6F2EB] font-semibold text-base flex items-center justify-center gap-2"
+                        >
+                            <span>Contact us</span>
+                            <ArrowUpRight className="h-4 w-4 text-[#DFC295]" aria-hidden="true" />
+                        </Link>
+                        <p className="text-center text-xs text-[#4E564E]">
+                            Pune, India · platesight@gmail.com
+                        </p>
+                    </div>
+                </div>
+            )}
+        </>
     );
 }

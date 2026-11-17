@@ -1,35 +1,27 @@
 import { ContactForm } from "@/components/sections/contact-form";
 import { WebPageJsonLd } from "@/components/seo/webpage-json-ld";
-import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-    title: "Contact PlateSight — Get a Free AR Website Consultation",
+export const metadata = buildPageMetadata({
+    title: "Contact Us",
     description:
-        "Get in touch with PlateSight for affordable AR menus, 3D websites, and SEO services for your restaurant or business. Free consultation, no commitment.",
-    openGraph: {
-        title: "Contact PlateSight — Get a Free AR Website Consultation",
-        description:
-            "Get in touch for affordable AR menus, 3D websites, and SEO services for your restaurant or business. Free consultation.",
-        url: "/contact",
-    },
-    alternates: {
-        canonical: "/contact",
-    },
-};
+        "Talk with PlateSight about 3D food previews, browser-based AR menus, table stands, or AI kitchen waste tracking.",
+    path: "/contact",
+});
 
 export default function ContactPage() {
     return (
         <>
             <WebPageJsonLd
                 name="Contact PlateSight"
-                description="Contact PlateSight for AR menus, 3D websites, and SEO consultation."
+                description="Contact PlateSight for 3D and AR menu demos and inquiries."
                 path="/contact"
                 breadcrumbs={[
                     { name: "Home", path: "/" },
                     { name: "Contact", path: "/contact" },
                 ]}
             />
-            <ContactForm />
+            <ContactForm standalone />
         </>
     );
 }

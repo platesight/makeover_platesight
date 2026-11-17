@@ -1,69 +1,101 @@
-import type { Metadata } from "next";
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { WebPageJsonLd } from "@/components/seo/webpage-json-ld";
+import { buildPageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-    title: "Restaurant Website Design Pune | AR & 3D Menus | PlateSight",
+export const metadata = buildPageMetadata({
+    title: "3D & AR Menus for Restaurants in Pune",
     description:
-        "The leading restaurant website design agency in Pune. We build AR menus and 3D food visualizations for cafes and restaurants in Baner, Koregaon Park, and Viman Nagar.",
+        "PlateSight is based in Pune and builds interactive 3D food previews, WebAR menus, and digital hospitality websites for restaurants and cafes.",
+    path: "/pune",
     keywords: [
-        "restaurant website design Pune",
-        "restaurant marketing agency Pune",
-        "restaurant digital solutions Pune",
-        "restaurant branding agency Pune",
         "AR menu Pune",
         "3D restaurant menu Pune",
+        "restaurant website design Pune",
+        "PlateSight Pune",
     ],
-};
+});
+
+const solutions = [
+    {
+        title: "On-site dish capture in Pune",
+        description:
+            "Our team works directly with kitchens across Pune—from Koregaon Park and Kothrud to Baner and Viman Nagar—to capture signature dishes cleanly.",
+    },
+    {
+        title: "Browser-based 3D & AR menus",
+        description:
+            "Guests scan a QR code or tap an NFC stand to inspect portions in 3D and place dishes on their table using supported iOS or Android AR.",
+    },
+    {
+        title: "Search-friendly restaurant websites",
+        description:
+            "Structured menus, fast mobile pages, and clear local metadata so diners searching nearby can explore your food before visiting.",
+    },
+    {
+        title: "Kitchen waste tracking for hotel teams",
+        description:
+            "Optional post-service waste capture and weight logging built for commercial hotel kitchens in and around Pune.",
+    },
+];
 
 export default function PunePage() {
     return (
         <>
             <WebPageJsonLd
-                name="Restaurant Website Design Pune"
-                description="The leading restaurant website design agency in Pune. We build AR menus and 3D food visualizations for cafes and restaurants in Baner, Koregaon Park, and Viman Nagar."
+                name="3D & AR Menus for Restaurants in Pune"
+                description="PlateSight builds interactive 3D and AR restaurant menus in Pune, Maharashtra."
                 path="/pune"
                 breadcrumbs={[
                     { name: "Home", path: "/" },
-                    { name: "Pune Services", path: "/pune" },
+                    { name: "Pune", path: "/pune" },
                 ]}
             />
-            <Section className="pt-24 pb-12 md:pt-44 md:pb-20">
-                <Container>
-                    <h1 className="text-4xl md:text-6xl font-serif mb-8 text-foreground">
-                        Restaurant Website Design in <span className="text-gold">Pune</span>
-                    </h1>
-                    <div className="prose prose-invert max-w-none">
-                        <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                            Pune is a hub of culinary innovation. From the trendy cafes of <strong>Koregaon Park</strong> to the bustling restaurant rows of <strong>Baner and Viman Nagar</strong>, PlateSight is helping local brands redefine the dining experience.
+            <section className="pt-28 pb-20 sm:pt-32 sm:pb-24 px-4 sm:px-6 lg:px-10 bg-[#F6F2EB] text-[#1C241E]">
+                <div className="max-w-5xl mx-auto space-y-12">
+                    <div className="space-y-4">
+                        <p className="text-sm font-medium text-[#8A612B]">Pune, Maharashtra</p>
+                        <h1 className="font-serif font-medium text-[clamp(2.25rem,4vw,3.75rem)] leading-[1.04] tracking-[-0.02em] text-[#1C241E] text-balance">
+                            3D and AR menus built in Pune.
+                        </h1>
+                        <p className="text-base sm:text-lg text-[#4E564E] leading-relaxed max-w-[58ch]">
+                            PlateSight is headquartered in Pune, working alongside cafes, specialty restaurants, and hotel kitchens to turn signature plates into browser-based 3D and AR experiences.
                         </p>
-                        <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                            We don't just build websites; we create <strong>immersive digital showrooms</strong> for your food. Our 3D and AR solutions are designed to increase order value and customer engagement.
-                        </p>
-                        
-                        <h2 className="text-2xl font-serif mt-12 mb-4">Our Pune-Specific Digital Solutions</h2>
-                        <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 list-none p-0">
-                            <li className="bg-white/5 p-6 rounded-2xl border border-white/10">
-                                <h3 className="text-gold font-medium mb-2">3D Menu Visualization</h3>
-                                <p className="text-sm text-muted-foreground">Let your customers in Pune see every detail of your signature dishes before ordering.</p>
-                            </li>
-                            <li className="bg-white/5 p-6 rounded-2xl border border-white/10">
-                                <h3 className="text-gold font-medium mb-2">Local SEO Mastery</h3>
-                                <p className="text-sm text-muted-foreground">Rank #1 for "best cafe in Baner" or "top restaurant in Koregaon Park".</p>
-                            </li>
-                            <li className="bg-white/5 p-6 rounded-2xl border border-white/10">
-                                <h3 className="text-gold font-medium mb-2">Contactless QR Menus</h3>
-                                <p className="text-sm text-muted-foreground">The most advanced digital menu solution available in Pune today.</p>
-                            </li>
-                            <li className="bg-white/5 p-6 rounded-2xl border border-white/10">
-                                <h3 className="text-gold font-medium mb-2">Restaurant Branding</h3>
-                                <p className="text-sm text-muted-foreground">Consistent digital identity that matches your restaurant's physical vibe.</p>
-                            </li>
-                        </ul>
                     </div>
-                </Container>
-            </Section>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {solutions.map((item) => (
+                            <div
+                                key={item.title}
+                                className="rounded-[24px] bg-[#ECE5D8] border border-[#1C241E]/10 p-6 space-y-2"
+                            >
+                                <h2 className="font-serif text-2xl font-medium text-[#1C241E]">
+                                    {item.title}
+                                </h2>
+                                <p className="text-sm text-[#4E564E] leading-relaxed">
+                                    {item.description}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="flex flex-wrap gap-3">
+                        <Link
+                            href="/product"
+                            className="min-h-[46px] px-6 rounded-full bg-[#1F3026] text-[#F6F2EB] text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#2A3F32] transition-colors"
+                        >
+                            <span>Explore the 3D menu studio</span>
+                            <ArrowUpRight className="h-4 w-4 text-[#DFC295]" aria-hidden="true" />
+                        </Link>
+                        <Link
+                            href="/contact"
+                            className="min-h-[46px] px-5 rounded-full border border-[#1C241E]/20 bg-white/60 text-[#1C241E] text-sm font-medium inline-flex items-center hover:bg-white transition-colors"
+                        >
+                            Book a Pune walkthrough
+                        </Link>
+                    </div>
+                </div>
+            </section>
         </>
     );
 }

@@ -4,93 +4,113 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 300 10% 8%;
+    color-scheme: light;
 
-    --card: 300 5% 97%;
-    --card-foreground: 300 10% 8%;
+    /* Warm Mineral Atelier Palette */
+    --background: 38 38% 95%;         /* #F6F2EB Warm Mineral Linen */
+    --foreground: 135 13% 13%;        /* #1C241E Deep Botanical Ink (12.8:1 contrast) */
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 300 10% 8%;
+    --card: 37 32% 91%;               /* #ECE5D8 Soft Travertine Stone */
+    --card-foreground: 135 13% 13%;
 
-    --primary: 315 40% 22%;
-    --primary-foreground: 0 0% 98%;
+    --popover: 38 38% 96%;
+    --popover-foreground: 135 13% 13%;
 
-    --secondary: 300 5% 95%;
-    --secondary-foreground: 300 10% 8%;
+    --primary: 145 22% 15%;           /* #1F3026 Deep Botanical Forest CTA */
+    --primary-foreground: 38 38% 95%; /* #F6F2EB Light Ink on Forest */
 
-    --muted: 300 5% 95%;
-    --muted-foreground: 300 5% 42%;
+    --secondary: 37 29% 88%;          /* #E5DDD0 Warm Limestone */
+    --secondary-foreground: 135 13% 13%;
 
-    --accent: 300 5% 95%;
-    --accent-foreground: 300 10% 8%;
+    --muted: 37 24% 89%;
+    --muted-foreground: 120 5% 32%;   /* #4E564E Olive Taupe (7.2:1 on Linen) */
 
-    --destructive: 0 84% 60%;
+    --accent: 34 52% 35%;             /* #8A612B Burnished Brass on Light (5.1:1 AA) */
+    --accent-foreground: 38 38% 97%;
+
+    --destructive: 0 70% 45%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 300 5% 88%;
-    --input: 300 5% 88%;
-    --ring: 315 40% 22%;
+    --border: 135 13% 13% / 0.12;
+    --input: 135 13% 13% / 0.18;
+    --ring: 34 52% 35%;
+    --gold: 36 53% 73%;
+    --radius: 1rem;
 
-    --radius: 0.625rem;
-
-    /* Brand palette — from logo */
-    --plum: 315 40% 22%;
-    --gold: 43 72% 52%;
-    --purple-glow: 270 50% 40%;
-    --purple-accent: 270 80% 60%;
+    /* Semantic Surfaces */
+    --bg-linen: #F6F2EB;
+    --bg-travertine: #ECE5D8;
+    --bg-cinema: #18201B;
+    --bg-cinema-elevated: #222C25;
+    --ink-dark: #1C241E;
+    --ink-dark-muted: #4E564E;
+    --ink-light: #F6F2EB;
+    --ink-light-muted: #C9C4BA;
+    --accent-brass-light: #8A612B;
+    --accent-champagne-dark: #DFC295;
   }
 
-  .dark {
-    --background: 270 10% 2%; /* Deep, cinematic black */
-    --foreground: 0 0% 98%;   /* Soft white */
-
-    --card: 270 15% 4%;       /* Slightly lighter for depth */
-    --card-foreground: 0 0% 98%;
-
-    --popover: 270 10% 2%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 43 90% 60%;    /* Vibrant Gold */
-    --primary-foreground: 270 10% 2%;
-
-    --secondary: 270 20% 8%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 270 20% 8%;
-    --muted-foreground: 270 5% 65%;
-
-    --accent: 270 20% 8%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 270 15% 12%;
-    --input: 270 15% 12%;
-    --ring: 270 80% 60%;
-
-    /* Enhanced Brand Palette */
-    --plum: 270 40% 30%;
-    --gold: 43 90% 60%;
-    --purple-glow: 270 70% 35%; /* Brighter glow */
-    --purple-accent: 270 90% 70%;
+  html {
+    scroll-behavior: smooth;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    background-color: var(--bg-linen);
+    color: var(--ink-dark);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-tap-highlight-color: rgba(138, 97, 43, 0.16);
   }
 
   ::selection {
-    background: hsl(var(--purple-accent) / 0.3);
-    color: inherit;
+    background: rgba(138, 97, 43, 0.22);
+    color: #1C241E;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #8A612B;
+    outline-offset: 3px;
+  }
+
+  .surface-cinema a:focus-visible,
+  .surface-cinema button:focus-visible,
+  .surface-cinema input:focus-visible,
+  .surface-cinema textarea:focus-visible {
+    outline-color: #DFC295;
+  }
+
+  section[id],
+  div[id],
+  h1[id],
+  h2[id] {
+    scroll-margin-top: 88px;
+  }
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -103,74 +123,94 @@
     text-wrap: pretty;
   }
 
-  ::-webkit-scrollbar {
-    width: 5px;
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 
-  ::-webkit-scrollbar-track {
-    background: transparent;
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
-
-  ::-webkit-scrollbar-thumb {
-    @apply bg-muted-foreground/15 rounded-full;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    @apply bg-muted-foreground/30;
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
 
-/* ═══════════════════════════════════════════════
-   Apple Liquid Glass — Animations
-   ═══════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════════════
+   Warm Mineral Atelier — Single-Layer Optical Daylight Glass System
+   Zero nested blurs; clean solid fallbacks on touch / reduced alpha
+   ══════════════════════════════════════════════════════════════════ */
 
-/* Shimmer: a subtle light sweep across the glass surface */
-@keyframes glass-shimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
+.atelier-glass-nav {
+  background: rgba(246, 242, 235, 0.94);
+  border: 1px solid rgba(28, 36, 30, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 12px 32px -12px rgba(24, 32, 27, 0.14);
+}
+
+@media (min-width: 768px) {
+  .atelier-glass-nav {
+    background: rgba(246, 242, 235, 0.82);
+    backdrop-filter: blur(18px) saturate(135%);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
   }
 }
 
-.glass-shimmer {
-  animation: glass-shimmer 8s ease-in-out infinite;
+.atelier-crystal-shelf {
+  background: rgba(248, 245, 239, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 18px 42px -10px rgba(18, 26, 20, 0.22);
 }
 
-/* Rim glow: specular highlight that drifts along the top edge */
-@keyframes glass-rim-glow {
-  0% {
-    background-position: 200% 0;
-    opacity: 0.6;
+@media (min-width: 768px) {
+  .atelier-crystal-shelf {
+    background: rgba(248, 245, 239, 0.78);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
   }
-  50% {
+}
+
+.atelier-portal-frame {
+  border: 1px solid rgba(28, 36, 30, 0.10);
+  box-shadow:
+    0 32px 72px -24px rgba(24, 32, 27, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .atelier-glass-nav,
+  .atelier-crystal-shelf {
+    background: rgba(246, 242, 235, 0.96);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .atelier-glass-nav,
+  .atelier-crystal-shelf {
+    background: #F6F2EB;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@keyframes ps-page-enter {
+  from {
+    opacity: 0.94;
+  }
+  to {
     opacity: 1;
   }
-  100% {
-    background-position: -200% 0;
-    opacity: 0.6;
-  }
 }
 
-.glass-rim-glow {
-  animation: glass-rim-glow 6s ease-in-out infinite;
+.ps-page-enter {
+  animation: ps-page-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Hover specular pulse for interactive elements */
-@keyframes glass-specular-pulse {
-  0%, 100% {
-    opacity: 0.04;
-  }
-  50% {
-    opacity: 0.08;
-  }
-}
-
-/* Prefers-reduced-motion: disable animations for accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .glass-shimmer,
-  .glass-rim-glow {
+  .ps-page-enter {
     animation: none;
   }
 }

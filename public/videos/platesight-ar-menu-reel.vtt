@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00.000 --> 00:09.000
+A restaurant guest scans a table QR code to open the PlateSight AR Menu directly in a mobile web browser without installing an app.
+
+00:09.000 --> 00:22.000
+The dish renders as an interactive 3D model in the browser so guests can rotate and inspect portion size and plating.
+
+00:22.000 --> 00:39.000
+Tapping View in AR places the true-to-scale 3D dish on the dining table using native device WebAR.
