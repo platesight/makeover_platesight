@@ -7,6 +7,7 @@ export interface DishSpec {
     description: string;
     portionNote: string;
     modelUrl: string;
+    arModelUrl?: string;
     fallbackModelUrl?: string;
     usdzUrl?: string;
     posterUrl: string;
@@ -67,7 +68,9 @@ export const DISH_CATALOG: DishSpec[] = [
         description:
             "Flaky golden pastry served together in a speckled ceramic dish so guests can judge portion size.",
         portionNote: "17 × 17 cm speckled plate",
-        modelUrl: "https://bucket.demo.platesight.in/samosa.glb",
+        modelUrl: "/models/samosa-web.glb",
+        arModelUrl: "https://bucket.demo.platesight.in/samosa.glb",
+        fallbackModelUrl: "https://bucket.demo.platesight.in/samosa.glb",
         posterUrl: "/images/dishes/samosa-platter.webp",
         dimensionsCm: [17, 10, 17],
         viewer: {
@@ -86,7 +89,9 @@ export const DISH_CATALOG: DishSpec[] = [
         description:
             "Chilled non-alcoholic peach malt brew in glass, presented with full label detail before ordering.",
         portionNote: "330 ml chilled bottle",
-        modelUrl: "https://bucket.demo.platesight.in/Coolburgbeer.glb",
+        modelUrl: "/models/coolberg-web.glb",
+        arModelUrl: "https://bucket.demo.platesight.in/Coolburgbeer.glb",
+        fallbackModelUrl: "https://bucket.demo.platesight.in/Coolburgbeer.glb",
         posterUrl: "/images/dishes/coolberg-brew.webp",
         dimensionsCm: [12, 45, 13],
         viewer: {

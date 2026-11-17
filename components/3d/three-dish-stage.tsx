@@ -384,6 +384,8 @@ export function ThreeDishStage({
                 alpha: true,
                 antialias: initialTier.antialias,
                 powerPreference: "high-performance",
+                stencil: false,
+                preserveDrawingBuffer: false,
             });
         } catch {
             clear3DInitSentinel();
@@ -403,6 +405,7 @@ export function ThreeDishStage({
         renderer.domElement.style.width = "100%";
         renderer.domElement.style.height = "100%";
         renderer.domElement.style.display = "block";
+        renderer.domElement.style.willChange = "transform";
         renderer.domElement.setAttribute("aria-hidden", "true");
 
         container.appendChild(renderer.domElement);
@@ -492,7 +495,8 @@ export function ThreeDishStage({
         const controls = new OrbitControls(camera, renderer.domElement);
         controls.target.set(0, 0.04, 0);
         controls.enableDamping = true;
-        controls.dampingFactor = 0.06;
+        controls.dampingFactor = 0.16;
+        controls.rotateSpeed = 0.92;
         controls.enablePan = false;
         controls.enableZoom = inspectModeRef.current;
         controls.minPolarAngle = Math.PI * 0.16;
@@ -865,7 +869,7 @@ export function ThreeDishStage({
                     const mesh = obj as THREE.Mesh;
                     if (!mesh.isMesh) return;
                     mesh.castShadow = tierRef.current.shadows;
-                    mesh.receiveShadow = tierRef.current.shadows;
+                    mesh.receiveShadow = false;
                     const mats = Array.isArray(mesh.material)
                         ? mesh.material
                         : mesh.material

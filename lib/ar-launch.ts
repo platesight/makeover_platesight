@@ -134,7 +134,7 @@ export async function launchNativeAr({
 
     if (isAndroid()) {
         const resolvedUrl = new URL(
-            activeModelUrl || dish.modelUrl,
+            dish.arModelUrl || activeModelUrl || dish.modelUrl,
             window.location.origin
         ).toString();
 
