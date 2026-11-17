@@ -1,129 +1,205 @@
 import Link from "next/link";
+import { Logo } from "@/components/ui/logo";
+import { CONTACT_EMAIL, CONTACT_WHATSAPP_URL, FOUNDERS, SOCIAL_PROFILES } from "@/lib/seo/site";
 
 export function Footer() {
     return (
-        <footer className="bg-background border-t border-border/60">
-            <div className="container py-12 md:py-20">
-                <div className="xl:grid xl:grid-cols-3 xl:gap-8">
-                    <div className="space-y-4">
-                        <Link href="/" className="text-lg font-bold tracking-tight text-foreground hover:opacity-70 transition-opacity">
-                            PlateSight
-                        </Link>
-                        <p className="text-sm leading-6 text-muted-foreground max-w-xs">
-                            AR &amp; 3D website development for restaurants, cafes, and local businesses.
+        <footer className="surface-cinema bg-[#18201B] border-t border-white/10 text-[#F6F2EB]">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 md:py-20">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+                    {/* Brand & Direct Contact */}
+                    <div className="lg:col-span-5 space-y-4">
+                        <Logo href="/" tone="light" />
+                        <p className="text-sm text-[#C9C4BA] leading-relaxed max-w-sm">
+                            Browser-based 3D dish previews, mobile AR menus, 3D food capture, and AI-assisted kitchen food-waste tracking. Built in Pune, India.
                         </p>
-                        <div className="text-sm text-muted-foreground space-y-1">
-                            <p>Pune &amp; Sambhaji Nagar, India</p>
+                        <div className="pt-1 flex flex-col gap-1 text-sm text-[#C9C4BA]">
                             <a
-                                href="https://wa.me/918669483266"
+                                href={`mailto:${CONTACT_EMAIL}`}
+                                className="min-h-[44px] inline-flex items-center hover:text-[#DFC295] transition-colors w-fit"
+                            >
+                                {CONTACT_EMAIL}
+                            </a>
+                            <a
+                                href={CONTACT_WHATSAPP_URL}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="hover:text-foreground transition-colors inline-block min-h-[44px] flex items-center"
+                                className="min-h-[44px] inline-flex items-center hover:text-[#DFC295] transition-colors w-fit"
                             >
                                 +91 8669483266 (WhatsApp)
                             </a>
-                            <p>
-                                <a
-                                    href="mailto:platesight@gmail.com"
-                                    className="hover:text-foreground transition-colors min-h-[44px] inline-flex items-center"
-                                >
-                                    platesight@gmail.com
-                                </a>
-                            </p>
                         </div>
                     </div>
-                    <div className="mt-12 md:mt-16 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-8 xl:col-span-2 xl:mt-0">
-                        <div>
-                            <h3 className="text-sm font-semibold leading-6 text-foreground">Services</h3>
-                            <ul role="list" className="mt-4 md:mt-6 space-y-1 md:space-y-3">
+
+                    {/* Balanced Multi-Page Footer Columns */}
+                    <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
+                        <nav aria-label="Product links">
+                            <h3 className="text-sm font-semibold text-[#F6F2EB] mb-3">Platform</h3>
+                            <ul className="space-y-1">
                                 <li>
-                                    <Link href="/ar-menu-for-restaurants" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
+                                    <Link
+                                        href="/product"
+                                        className="min-h-[44px] inline-flex items-center text-sm text-[#C9C4BA] hover:text-[#DFC295] transition-colors"
+                                    >
+                                        Interactive 3D &amp; AR Menu
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href="/how-it-works"
+                                        className="min-h-[44px] inline-flex items-center text-sm text-[#C9C4BA] hover:text-[#DFC295] transition-colors"
+                                    >
+                                        How it works
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href="/for-restaurants"
+                                        className="min-h-[44px] inline-flex items-center text-sm text-[#C9C4BA] hover:text-[#DFC295] transition-colors"
+                                    >
+                                        For restaurants
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href="/ai-waste-management"
+                                        className="min-h-[44px] inline-flex items-center text-sm text-[#C9C4BA] hover:text-[#DFC295] transition-colors"
+                                    >
+                                        AI Waste Management
+                                    </Link>
+                                </li>
+                            </ul>
+                        </nav>
+
+                        <nav aria-label="Explore links">
+                            <h3 className="text-sm font-semibold text-[#F6F2EB] mb-3">Resources</h3>
+                            <ul className="space-y-1">
+                                <li>
+                                    <Link
+                                        href="/3d-restaurant-menu"
+                                        className="min-h-[44px] inline-flex items-center text-sm text-[#C9C4BA] hover:text-[#DFC295] transition-colors"
+                                    >
+                                        3D Menus
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href="/ar-menu-for-restaurants"
+                                        className="min-h-[44px] inline-flex items-center text-sm text-[#C9C4BA] hover:text-[#DFC295] transition-colors"
+                                    >
                                         AR Menus
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="/3d-restaurant-menu" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        3D Visualization
+                                    <Link
+                                        href="/guides"
+                                        className="min-h-[44px] inline-flex items-center text-sm text-[#C9C4BA] hover:text-[#DFC295] transition-colors"
+                                    >
+                                        Hospitality Guides
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="/services" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        Web Dev
+                                    <Link
+                                        href="/pune"
+                                        className="min-h-[44px] inline-flex items-center text-sm text-[#C9C4BA] hover:text-[#DFC295] transition-colors"
+                                    >
+                                        Restaurants in Pune
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href="/mumbai"
+                                        className="min-h-[44px] inline-flex items-center text-sm text-[#C9C4BA] hover:text-[#DFC295] transition-colors"
+                                    >
+                                        Restaurants in Mumbai
                                     </Link>
                                 </li>
                             </ul>
-                        </div>
-                        <div>
-                            <h3 className="text-sm font-semibold leading-6 text-foreground">Locations</h3>
-                            <ul role="list" className="mt-4 md:mt-6 space-y-1 md:space-y-3">
+                        </nav>
+
+                        <nav aria-label="Company and legal links">
+                            <h3 className="text-sm font-semibold text-[#F6F2EB] mb-3">Company</h3>
+                            <ul className="space-y-1">
                                 <li>
-                                    <Link href="/pune" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        Pune
+                                    <Link
+                                        href="/about"
+                                        className="min-h-[44px] inline-flex items-center text-sm text-[#C9C4BA] hover:text-[#DFC295] transition-colors"
+                                    >
+                                        About &amp; Founders
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="/mumbai" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        Mumbai
-                                    </Link>
-                                </li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 className="text-sm font-semibold leading-6 text-foreground">Studio</h3>
-                            <ul role="list" className="mt-4 md:mt-6 space-y-1 md:space-y-3">
-                                <li>
-                                    <Link href="/work" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        Work
+                                    <Link
+                                        href="/contact"
+                                        className="min-h-[44px] inline-flex items-center text-sm text-[#C9C4BA] hover:text-[#DFC295] transition-colors"
+                                    >
+                                        Contact us
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="/demo" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        Live Demo
+                                    <a
+                                        href={SOCIAL_PROFILES[0]}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="min-h-[44px] inline-flex items-center text-sm text-[#C9C4BA] hover:text-[#DFC295] transition-colors"
+                                    >
+                                        Instagram
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href={SOCIAL_PROFILES[1]}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="min-h-[44px] inline-flex items-center text-sm text-[#C9C4BA] hover:text-[#DFC295] transition-colors"
+                                    >
+                                        LinkedIn
+                                    </a>
+                                </li>
+                                <li>
+                                    <Link
+                                        href="/privacy"
+                                        className="min-h-[44px] inline-flex items-center text-sm text-[#C9C4BA] hover:text-[#DFC295] transition-colors"
+                                    >
+                                        Privacy Policy
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="/about" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        About
-                                    </Link>
-                                </li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 className="text-sm font-semibold leading-6 text-foreground">Legal</h3>
-                            <ul role="list" className="mt-4 md:mt-6 space-y-1 md:space-y-3">
-                                <li>
-                                    <Link href="/privacy" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        Privacy
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link href="/terms" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        Terms
-                                    </Link>
-                                </li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 className="text-sm font-semibold leading-6 text-foreground">Resources</h3>
-                            <ul role="list" className="mt-4 md:mt-6 space-y-1 md:space-y-3">
-                                <li>
-                                    <Link href="/guides" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        Guides
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link href="/contact" className="text-sm leading-6 text-muted-foreground hover:text-foreground active:text-foreground transition-colors min-h-[44px] inline-flex items-center">
-                                        Contact
+                                    <Link
+                                        href="/terms"
+                                        className="min-h-[44px] inline-flex items-center text-sm text-[#C9C4BA] hover:text-[#DFC295] transition-colors"
+                                    >
+                                        Terms &amp; Conditions
                                     </Link>
                                 </li>
                             </ul>
-                        </div>
+                        </nav>
                     </div>
                 </div>
-                <div className="mt-10 md:mt-16 border-t border-border/40 pt-6 md:pt-8">
-                    <p className="text-xs leading-5 text-muted-foreground">
-                        &copy; {new Date().getFullYear()} PlateSight. All rights reserved. | AR &amp; 3D Website Development Studio — Pune, India.
+
+                <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#C9C4BA]">
+                    <p>
+                        &copy; {new Date().getFullYear()} PlateSight. Co-founded by{" "}
+                        <a
+                            href={FOUNDERS[0].profileUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[#F6F2EB] hover:text-[#DFC295] underline underline-offset-4"
+                        >
+                            Aditya Raj
+                        </a>{" "}
+                        and{" "}
+                        <a
+                            href={FOUNDERS[1].profileUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[#F6F2EB] hover:text-[#DFC295] underline underline-offset-4"
+                        >
+                            Gandhaar Joshi
+                        </a>
+                        .
                     </p>
+                    <p>Pune, Maharashtra, India</p>
                 </div>
             </div>
         </footer>

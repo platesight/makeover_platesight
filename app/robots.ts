@@ -6,9 +6,9 @@ export default function robots(): MetadataRoute.Robots {
         rules: CRAWLER_USER_AGENTS.map((userAgent) => ({
             userAgent,
             allow: "/",
+            disallow: "/api/",
         })),
         sitemap: `${SITE_URL}/sitemap.xml`,
-        host: SITE_URL,
+        host: new URL(SITE_URL).host,
     };
 }
-

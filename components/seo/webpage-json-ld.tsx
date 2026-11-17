@@ -1,4 +1,4 @@
-import { SITE_NAME, SITE_URL, toAbsoluteUrl } from "@/lib/seo/site";
+import { SITE_URL, toAbsoluteUrl } from "@/lib/seo/site";
 
 export interface BreadcrumbItem {
     name: string;
@@ -22,42 +22,37 @@ export function WebPageJsonLd({
 }: WebPageJsonLdProps) {
     const url = toAbsoluteUrl(path);
 
-    const webPage = {
+    const graph = {
         "@context": "https://schema.org",
-        "@type": "WebPage",
-        name,
-        description,
-        url,
-        inLanguage,
-        isPartOf: {
-            "@type": "WebSite",
-            name: SITE_NAME,
-            url: SITE_URL,
-        },
-    };
-
-    const breadcrumbList = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: breadcrumbs.map((item, index) => ({
-            "@type": "ListItem",
-            position: index + 1,
-            name: item.name,
-            item: toAbsoluteUrl(item.path),
-        })),
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": `${url}#webpage`,
+                name,
+                description,
+                url,
+                inLanguage,
+                isPartOf: { "@id": `${SITE_URL}/#website` },
+                about: { "@id": `${SITE_URL}/#organization` },
+                breadcrumb: { "@id": `${url}#breadcrumb` },
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": `${url}#breadcrumb`,
+                itemListElement: breadcrumbs.map((item, index) => ({
+                    "@type": "ListItem",
+                    position: index + 1,
+                    name: item.name,
+                    item: toAbsoluteUrl(item.path),
+                })),
+            },
+        ],
     };
 
     return (
-        <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(webPage) }}
-            />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbList) }}
-            />
-        </>
+        <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
+        />
     );
 }
-

@@ -1,16 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Outfit, Playfair_Display } from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { ThemeProvider } from "@/components/theme-provider";
 import { JsonLd } from "@/components/seo/json-ld";
 import { DEFAULT_OG_IMAGE_PATH, SITE_NAME, SITE_URL } from "@/lib/seo/site";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
-const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
+const plusJakarta = Plus_Jakarta_Sans({
+    subsets: ["latin"],
+    weight: ["400", "500", "600"],
+    variable: "--font-sans",
+    display: "swap",
+});
+
+const cormorant = Cormorant_Garamond({
+    subsets: ["latin"],
+    weight: ["400", "500", "600"],
+    style: ["normal"],
+    variable: "--font-serif",
+    display: "swap",
+});
 
 const verification: Metadata["verification"] = {};
 
@@ -25,54 +35,24 @@ if (process.env.BING_SITE_VERIFICATION) {
 }
 
 export const viewport: Viewport = {
-    themeColor: [
-        { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-        { media: "(prefers-color-scheme: dark)", color: "#0d0a0f" },
-    ],
+    themeColor: "#F6F2EB",
     width: "device-width",
     initialScale: 1,
+    viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
     title: {
-        default: "AR & 3D Website Development for Restaurants | PlateSight",
+        default: "PlateSight | 3D & AR Menus for Restaurants",
         template: "%s | PlateSight",
     },
     description:
-        "Affordable AR, 3D and SEO-powered websites for restaurants and local businesses in Pune & India. Immersive, fast, and conversion-focused web experiences by PlateSight.",
-    keywords: [
-        "3D restaurant menu",
-        "AR menu for restaurants",
-        "interactive restaurant menu",
-        "restaurant menu visualization",
-        "restaurant AR experience",
-        "restaurant website with 3D menu",
-        "digital restaurant menu solution",
-        "restaurant conversion optimization",
-        "restaurant menu design agency",
-        "restaurant tech agency",
-        "restaurant website design Pune",
-        "restaurant marketing agency Pune",
-        "restaurant web development Mumbai",
-        "menu design for restaurants India",
-        "restaurant digital solutions Pune",
-        "restaurant branding agency Pune",
-        "AI restaurant menu",
-        "AR food preview",
-        "3D food showcase",
-        "immersive restaurant website",
-        "virtual food preview",
-        "interactive dining experience",
-        "next generation restaurant menus",
-        "spatial restaurant experience",
-        "AR Website",
-        "3D Website",
-        "Restaurant Website Maker",
-        "Pune Website Developer",
-        "PlateSight",
+        "Interactive 3D food previews and browser-based table AR menus for restaurants, cafes, and hospitality brands. Built in Pune, India.",
+    authors: [
+        { name: "Aditya Raj", url: "https://adityaraj.platesight.in/" },
+        { name: "Gandhaar Joshi", url: "https://gandhaar.platesight.in/" },
     ],
-    authors: [{ name: SITE_NAME, url: SITE_URL }],
     creator: SITE_NAME,
     publisher: SITE_NAME,
     robots: {
@@ -91,32 +71,24 @@ export const metadata: Metadata = {
         locale: "en_IN",
         url: SITE_URL,
         siteName: SITE_NAME,
-        title: "AR & 3D Website Development for Restaurants | PlateSight",
+        title: "PlateSight | 3D & AR Menus for Restaurants",
         description:
-            "PlateSight builds affordable AR menus, 3D product visualization, and SEO-optimized websites for restaurants and local businesses in Pune, Sambhaji Nagar & across India.",
+            "Interactive 3D food previews and browser-based table AR menus for restaurants, cafes, and hospitality brands.",
         images: [
             {
                 url: DEFAULT_OG_IMAGE_PATH,
                 width: 1200,
                 height: 630,
-                alt: "PlateSight - AR and 3D Website Development for Restaurants",
+                alt: "PlateSight — Interactive 3D & AR Menus for Restaurants",
             },
         ],
     },
     twitter: {
         card: "summary_large_image",
-        title: "AR & 3D Website Development for Restaurants | PlateSight",
+        title: "PlateSight | 3D & AR Menus for Restaurants",
         description:
-            "Affordable AR menus, 3D websites, and SEO-powered web development for restaurants and local businesses. By PlateSight.",
+            "Interactive 3D food previews and browser-based table AR menus for restaurants and hospitality brands.",
         images: [DEFAULT_OG_IMAGE_PATH],
-    },
-    icons: {
-        icon: "/favicon.ico",
-        shortcut: "/favicon.ico",
-        apple: "/favicon.ico",
-    },
-    alternates: {
-        canonical: SITE_URL,
     },
     verification,
 };
@@ -127,33 +99,28 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang="en">
             <body
                 className={cn(
-                    inter.variable,
-                    outfit.variable,
-                    playfair.variable,
-                    "min-h-screen bg-background font-sans antialiased flex flex-col overflow-x-hidden relative"
+                    plusJakarta.variable,
+                    cormorant.variable,
+                    "min-h-screen bg-[#F6F2EB] text-[#1C241E] font-sans antialiased flex flex-col overflow-x-clip relative"
                 )}
             >
-                {/* Global background glow */}
-                <div className="fixed inset-0 -z-10 h-full w-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-glow/20 via-background to-background pointer-events-none" />
-
-                <ThemeProvider
-                    attribute="class"
-                    defaultTheme="dark"
-                    forcedTheme="dark"
-                    disableTransitionOnChange={true}
+                <a
+                    href="#main-content"
+                    className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-[#1F3026] focus:text-[#F6F2EB] focus:font-semibold focus:text-sm"
                 >
-                    <JsonLd />
-                    <Header />
-                    <main className="flex-1 relative" id="main-content">
-                        {children}
-                    </main>
-                    <Footer />
-                </ThemeProvider>
+                    Skip to main content
+                </a>
+
+                <JsonLd />
+                <Header />
+                <main className="flex-1 relative" id="main-content">
+                    {children}
+                </main>
+                <Footer />
             </body>
         </html>
     );
 }
-

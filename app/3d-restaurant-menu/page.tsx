@@ -1,30 +1,27 @@
-import type { Metadata } from "next";
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
-import { WebPageJsonLd } from "@/components/seo/webpage-json-ld";
-import { Button } from "@/components/ui/button";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
+import { WebPageJsonLd } from "@/components/seo/webpage-json-ld";
+import { buildPageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-    title: "3D Restaurant Menus | Interactive Food Visualization | PlateSight",
+export const metadata = buildPageMetadata({
+    title: "3D Restaurant Menus",
     description:
-        "Transform your restaurant with photorealistic 3D menus. Increase average order value and customer engagement with interactive food visualization by PlateSight.",
+        "Interactive 3D food previews built for restaurant websites and digital menus so guests can inspect plating and portions before ordering.",
+    path: "/3d-restaurant-menu",
     keywords: [
         "3D restaurant menu",
         "interactive restaurant menu",
-        "restaurant menu visualization",
         "3D food showcase",
-        "virtual food preview",
-        "restaurant website with 3D menu",
+        "digital menu visualization",
     ],
-};
+});
 
 const benefits = [
-    "Increase average ticket size by up to 25%",
-    "Reduce order returns and customer dissatisfaction",
-    "Works on all modern smartphones — no app needed",
-    "Photorealistic models optimized for mobile web",
+    "Show actual dish plating, bowl depth, and garnishes from every angle",
+    "Runs directly in modern mobile and desktop web browsers",
+    "Helps unfamiliar guests and groups order with confidence",
+    "Compressed 3D assets prepared from your kitchen's dishes",
 ];
 
 export default function ThreeDMenuPage() {
@@ -32,69 +29,83 @@ export default function ThreeDMenuPage() {
         <>
             <WebPageJsonLd
                 name="3D Restaurant Menus"
-                description="Transform your restaurant with photorealistic 3D menus. Increase average order value and customer engagement with interactive food visualization by PlateSight."
+                description="Interactive 3D food previews built for restaurant websites and digital menus."
                 path="/3d-restaurant-menu"
                 breadcrumbs={[
                     { name: "Home", path: "/" },
                     { name: "3D Restaurant Menus", path: "/3d-restaurant-menu" },
                 ]}
             />
-            <Section className="pt-24 pb-12 md:pt-44 md:pb-20">
-                <Container>
-                    <div className="max-w-3xl mx-auto text-center mb-16">
-                        <h1 className="text-4xl md:text-7xl font-serif mb-6 text-foreground leading-tight">
-                            Interactive <span className="text-gold">3D Menus</span> for Modern Dining
+            <section className="pt-28 pb-20 sm:pt-32 sm:pb-24 px-4 sm:px-6 lg:px-10 bg-[#F6F2EB] text-[#1C241E]">
+                <div className="max-w-7xl mx-auto space-y-14">
+                    <div className="max-w-3xl space-y-5">
+                        <p className="text-sm font-medium text-[#8A612B]">3D Restaurant Menus</p>
+                        <h1 className="font-serif font-medium text-[clamp(2.25rem,4.2vw,4rem)] leading-[1.04] tracking-[-0.025em] text-[#1C241E] text-balance">
+                            Interactive 3D previews for your signature dishes.
                         </h1>
-                        <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-                            Static menus are a thing of the past. Give your customers the ability to rotate, zoom, and inspect your dishes in stunning 3D before they even order.
+                        <p className="text-base sm:text-lg text-[#4E564E] leading-relaxed">
+                            Give guests a clear 360-degree view of your food right in their browser before they order.
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-24">
-                        <div className="bg-white/5 rounded-[40px] aspect-square border border-white/10 overflow-hidden relative group">
-                            <div className="absolute inset-0 bg-gradient-to-tr from-gold/10 via-transparent to-purple-glow/10" />
-                            <div className="absolute inset-0 flex items-center justify-center">
-                                <div className="text-gold font-serif text-2xl animate-pulse">3D Preview Area</div>
-                            </div>
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                        <div className="lg:col-span-6">
+                            <Link
+                                href="/product?dish=penne-pomodoro"
+                                className="group block rounded-[28px] bg-[#ECE5D8] border border-[#1C241E]/12 p-4 hover:border-[#8A612B]/50 transition-colors"
+                            >
+                                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#E5DDD0]">
+                                    <Image
+                                        src="/images/dishes/pasta-pomodoro.webp"
+                                        alt="Penne Pomodoro 3D dish model preview"
+                                        fill
+                                        sizes="(max-width: 1024px) 100vw, 560px"
+                                        className="object-cover"
+                                    />
+                                </div>
+                                <div className="pt-4 px-2 flex items-center justify-between text-sm">
+                                    <span className="text-[#1C241E] font-medium">
+                                        Inspect Penne Pomodoro in live 3D
+                                    </span>
+                                    <ArrowUpRight className="h-4 w-4 text-[#8A612B]" aria-hidden="true" />
+                                </div>
+                            </Link>
                         </div>
-                        <div className="space-y-8">
-                            <h2 className="text-3xl md:text-4xl font-serif">Why 3D Menus?</h2>
-                            <p className="text-muted-foreground">
-                                Psychology shows that customers who interact with a product visually are 40% more likely to purchase. Our 3D visualization technology brings your food to life, making it irresistible.
+
+                        <div className="lg:col-span-6 space-y-6">
+                            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#1C241E]">
+                                Why restaurants show food in 3D
+                            </h2>
+                            <p className="text-base text-[#4E564E] leading-relaxed">
+                                Written menu lines rarely show portion scale or plating detail. Interactive 3D models let guests rotate dishes naturally in the browser without downloading an app.
                             </p>
-                            <ul className="space-y-4">
+                            <ul className="space-y-3">
                                 {benefits.map((benefit) => (
-                                    <li key={benefit} className="flex items-start gap-3">
-                                        <CheckCircle2 className="w-6 h-6 text-gold shrink-0 mt-0.5" />
+                                    <li key={benefit} className="flex items-start gap-3 text-sm sm:text-base text-[#1C241E]">
+                                        <Check className="h-4 w-4 text-[#8A612B] shrink-0 mt-1" aria-hidden="true" />
                                         <span>{benefit}</span>
                                     </li>
                                 ))}
                             </ul>
-                            <Button asChild size="lg" className="rounded-full">
-                                <Link href="/contact">
-                                    Get a Quote for Your Menu
-                                    <ArrowRight className="ml-2 h-4 w-4" />
+                            <div className="pt-2 flex flex-wrap gap-3">
+                                <Link
+                                    href="/product"
+                                    className="min-h-[46px] px-6 rounded-full bg-[#1F3026] text-[#F6F2EB] text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#2A3F32] transition-colors"
+                                >
+                                    <span>Try live 3D dishes</span>
+                                    <ArrowUpRight className="h-4 w-4 text-[#DFC295]" aria-hidden="true" />
                                 </Link>
-                            </Button>
+                                <Link
+                                    href="/contact"
+                                    className="min-h-[46px] px-5 rounded-full border border-[#1C241E]/20 bg-white/60 text-[#1C241E] text-sm font-medium inline-flex items-center hover:bg-white transition-colors"
+                                >
+                                    Contact us
+                                </Link>
+                            </div>
                         </div>
                     </div>
-
-                    <div className="bg-card border border-white/10 rounded-[40px] p-8 md:p-16 text-center">
-                        <h2 className="text-3xl md:text-5xl font-serif mb-8">Ready to evolve?</h2>
-                        <p className="text-lg text-muted-foreground mb-12 max-w-2xl mx-auto">
-                            Our 3D models are built with precision and optimized for lightning-fast loading on mobile devices. Don't let your competitors outshine you.
-                        </p>
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                            <Button asChild variant="outline" size="lg" className="rounded-full">
-                                <Link href="/demo">View Live Demo</Link>
-                            </Button>
-                            <Button asChild size="lg" className="rounded-full">
-                                <Link href="/contact">Book a Consultation</Link>
-                            </Button>
-                        </div>
-                    </div>
-                </Container>
-            </Section>
+                </div>
+            </section>
         </>
     );
 }

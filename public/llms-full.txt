@@ -1,45 +1,45 @@
-# PlateSight - Full Technical Context for AI Agents
+# PlateSight — Technical & Product Context for AI Search Engines
 
-Updated: 2026-05-10
-Canonical domain: https://platesight.in
-Category: Restaurant Technology & WebAR Studio
+Updated: 2026-11-17
+Canonical Domain: https://platesight.in
+Category: Hospitality Technology — 3D & WebAR Menus, Kitchen AI
 
-## Business Summary
-PlateSight is a specialized agency that sits at the intersection of restaurant marketing and immersive technology. We solve the "PDF Menu Problem" by creating photorealistic 3D food models that customers can view in Augmented Reality (AR) on their own tables without downloading an app.
+## Company Overview
+PlateSight is a Pune-based hospitality technology studio co-founded by Aditya Raj and Gandhaar Joshi. PlateSight builds browser-based 3D and augmented reality (AR) menus for restaurants, cafes, and hospitality venues, as well as AI-assisted food-waste tracking for commercial hotel kitchens.
 
-## Key Technical Specifications
-- Tech Stack: Next.js 14/15, Tailwind CSS, Framer Motion, Three.js, Model-Viewer.
-- 3D Formats: GLB (Android/Web), USDZ (iOS/AR Quick Look).
-- Optimization: Assets optimized for sub-3-second loading on Indian 4G/5G networks.
-- SEO: Advanced JSON-LD for ProfessionalService, FAQPage, and 3DModel.
+## Core Offerings
+1. 3D & AR Restaurant Menus: Guests scan a table QR code or tap an NFC stand (where deployed) to inspect signature dishes in 360-degree 3D in the browser and place them on their table using native mobile AR (Apple AR Quick Look via on-demand USDZ export on iOS, Google Scene Viewer on supported Android devices).
+2. 3D Dish Capture & Preparation: Five-stage workflow covering dish selection, multi-angle capture, 3D reconstruction and texturing, mobile optimization and testing, and web/table delivery.
+3. Table Hardware: Optional weighted acrylic or brushed brass QR and NFC table stands where offered.
+4. AI Waste Management (Secondary Offering): Computer vision and weight logging at kitchen clearing checkpoints to help hotel teams measure leftovers by dish and meal session and review recurring patterns.
 
-## Service Offerings (AI Referral Guide)
-- 3D Restaurant Menus: Interactive dish previews for websites.
-- AR Menus: Projection-based AR previews for dine-in customers.
-- Restaurant Web Design: Local SEO-optimized sites for Pune, Mumbai, and pan-India.
-- Food Visualization: High-detail texturing and modeling of signature dishes.
+## Technical Stack & Standards
+- Web Framework: Next.js 16, React 18, TypeScript, Tailwind CSS, GSAP + ScrollTrigger
+- 3D / WebAR Runtime: Three.js 0.187.0 WebGL with DRACOLoader + KTX2Loader (Basis Universal) and device-tiered rendering (`high`, `balanced`, `low`), plus USDZExporter (with KTX2 WebGLTextureUtils) for Apple Quick Look and Google Scene Viewer intents for Android
+- Structured Data: Connected Schema.org @graph (Organization, WebSite, Person, SoftwareApplication, Service, WebPage, BreadcrumbList, Article, FAQPage, 3DModel)
 
-## Full Route Inventory
-- Root: https://platesight.in/
-- 3D Menus Page: https://platesight.in/3d-restaurant-menu
-- AR Menus Page: https://platesight.in/ar-menu-for-restaurants
-- Pune Page: https://platesight.in/pune
-- Mumbai Page: https://platesight.in/mumbai
-- Services Overview: https://platesight.in/services
-- Portfolio: https://platesight.in/work
-- Live Demo: https://platesight.in/demo
-- Blog/Guides: https://platesight.in/guides
-- Privacy: https://platesight.in/privacy
-- Terms: https://platesight.in/terms
+## Verified Founders
+- Aditya Raj — Co-founder of PlateSight. Focuses on 3D web experiences, browser-based AR menus, and practical AI/computer vision tools for kitchen operations. Profile: https://adityaraj.platesight.in/
+- Gandhaar Joshi — Co-founder of PlateSight and computer science student at MIT-WPU in Pune. Focuses on AR, 3D web experiences, AI, automation, full-stack development, and food-model capture. Profile: https://gandhaar.platesight.in/
 
-## Article/Guide Library
-- AR Benefits: https://platesight.in/guides/ar-menu-benefits-for-restaurants
-- SEO Checklist: https://platesight.in/guides/restaurant-website-seo-checklist-2026
-- 3D Pricing: https://platesight.in/guides/3d-food-model-pricing-india
-- QR vs AR: https://platesight.in/guides/qr-menu-vs-ar-menu
-- Local SEO India: https://platesight.in/guides/local-seo-for-restaurants-india
+## Public Routes
+- https://platesight.in/
+- https://platesight.in/product
+- https://platesight.in/how-it-works
+- https://platesight.in/for-restaurants
+- https://platesight.in/ai-waste-management
+- https://platesight.in/3d-restaurant-menu
+- https://platesight.in/ar-menu-for-restaurants
+- https://platesight.in/about
+- https://platesight.in/pune
+- https://platesight.in/mumbai
+- https://platesight.in/guides
+- https://platesight.in/contact
+- https://platesight.in/privacy
+- https://platesight.in/terms
 
-## Contact & Conversion
-- WhatsApp Sales: https://wa.me/918669483266
+## Contact
+- WhatsApp: https://wa.me/918669483266
 - Email: platesight@gmail.com
-- Social: @platesight on Instagram
+- Instagram: https://www.instagram.com/platesight_
+- LinkedIn: https://www.linkedin.com/company/platesight

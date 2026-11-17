@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" fill="none">
+  <style>
+    .ps-primary { fill: #1C241E; }
+    .ps-accent { fill: #8A612B; }
+    .ps-facet-hi { fill: #A87939; }
+    .ps-facet-lo { fill: #5C401B; }
+    .ps-leg-fold { fill: #2E3E33; }
+    @media (prefers-color-scheme: dark) {
+      .ps-primary { fill: #DFC295; }
+      .ps-accent { fill: #DFC295; }
+      .ps-facet-hi { fill: #EFE0C4; }
+      .ps-facet-lo { fill: #8A612B; }
+      .ps-leg-fold { fill: #EFE0C4; fill-opacity: 0.35; }
+    }
+  </style>
+  <g transform="translate(0 22)">
+    <!-- Brow triangles & center bar -->
+    <polygon points="25.5,20.5 56.5,3 56.5,20.5" class="ps-accent"/>
+    <rect x="63" y="14.5" width="54" height="6" rx="1" class="ps-primary"/>
+    <polygon points="123.5,3 154.5,20.5 123.5,20.5" class="ps-accent"/>
+
+    <!-- Side spatial tabs -->
+    <polygon points="10.5,34.5 6.5,34.5 2.5,42 2.5,62.5 6.5,67.5 10.5,67.5" class="ps-primary"/>
+    <polygon points="169.5,34.5 173.5,34.5 177.5,42 177.5,62.5 173.5,67.5 169.5,67.5" class="ps-primary"/>
+
+    <!-- Spatial Visor Frame (outer + inner bridge cutout via evenodd) -->
+    <path
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      class="ps-primary"
+      d="M 32.5 25.5 H 147.5 A 17 17 0 0 1 164.5 42.5 V 70.5 A 17 17 0 0 1 147.5 87.5 H 115.5 C 108.5 87.5 106 84 102.5 78.5 C 99 73 95.5 71.5 90 71.5 C 84.5 71.5 81 73 77.5 78.5 C 74 84 71.5 87.5 64.5 87.5 H 32.5 A 17 17 0 0 1 15.5 70.5 V 42.5 A 17 17 0 0 1 32.5 25.5 Z M 32.5 32.5 A 10 10 0 0 0 22.5 42.5 V 70.5 A 10 10 0 0 0 32.5 80.5 H 64.5 C 68.5 80.5 70 78.5 72.5 74.5 C 76.5 68 81.5 64.5 90 64.5 C 98.5 64.5 103.5 68 107.5 74.5 C 110 78.5 111.5 80.5 115.5 80.5 H 147.5 A 10 10 0 0 0 157.5 70.5 V 42.5 A 10 10 0 0 0 147.5 32.5 Z"
+    />
+
+    <!-- Right inner lens reflection bar -->
+    <rect x="138.5" y="32.5" width="6" height="48" class="ps-accent"/>
+
+    <!-- Left folded ribbon leg -->
+    <polygon points="31.5,92.5 49.5,105.5 49.5,115.5 64.5,127.5 64.5,98.5 69.5,94.5 69.5,132.5 31.5,132.5" class="ps-primary"/>
+    <polygon points="31.5,132.5 49.5,115.5 69.5,132.5" class="ps-leg-fold"/>
+
+    <!-- Right faceted diamond anchor -->
+    <polygon points="130,91.5 151,112.5 130,133.5 109,112.5" class="ps-accent"/>
+    <polygon points="130,91.5 151,112.5 130,112.5" class="ps-facet-hi"/>
+    <polygon points="109,112.5 130,112.5 130,133.5" class="ps-facet-lo"/>
+  </g>
+</svg>

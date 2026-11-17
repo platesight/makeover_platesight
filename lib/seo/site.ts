@@ -1,4 +1,4 @@
-import type { MetadataRoute } from "next";
+import type { Metadata, MetadataRoute } from "next";
 
 const FALLBACK_SITE_URL = "https://platesight.in";
 
@@ -14,8 +14,40 @@ export const SITE_NAME = "PlateSight";
 export const DEFAULT_OG_IMAGE_PATH = "/og-image.png";
 export const DEFAULT_OG_IMAGE_URL = `${SITE_URL}${DEFAULT_OG_IMAGE_PATH}`;
 
+export const CONTACT_EMAIL = "platesight@gmail.com";
+export const CONTACT_PHONE_E164 = "+91-8669483266";
+export const CONTACT_WHATSAPP_NUMBER = "918669483266";
+export const CONTACT_WHATSAPP_URL = `https://wa.me/${CONTACT_WHATSAPP_NUMBER}`;
+
+export const FOUNDERS = [
+    {
+        id: "aditya-raj",
+        name: "Aditya Raj",
+        role: "Co-founder of PlateSight",
+        profileUrl: "https://adityaraj.platesight.in/",
+        profileLabel: "adityaraj.platesight.in",
+        linkedin: "https://www.linkedin.com/in/aditya-rajjj/",
+        instagram: "https://instagram.com/_a6r3_",
+        portrait: "/images/founders/aditya-raj.webp",
+        bio: "Aditya works on PlateSight's 3D web experiences and browser-based AR menus, alongside practical AI tools for kitchen operations. He enjoys turning technical ideas into things people can actually use.",
+    },
+    {
+        id: "gandhaar-joshi",
+        name: "Gandhaar Joshi",
+        role: "Co-founder of PlateSight",
+        profileUrl: "https://gandhaar.platesight.in/",
+        profileLabel: "gandhaar.platesight.in",
+        linkedin: "https://www.linkedin.com/in/gandhaar-joshi/",
+        github: "https://github.com/gandhaarjoshi412",
+        instagram: "https://www.instagram.com/gandhaar.j/",
+        portrait: "/images/founders/gandhaar-joshi.webp",
+        bio: "Gandhaar works across AR, 3D, AI and automation while studying computer science at MIT-WPU in Pune. At PlateSight, he contributes to the interactive food experiences and 3D model capture behind the product.",
+    },
+] as const;
+
 export const SOCIAL_PROFILES = [
-    "https://www.instagram.com/platesight",
+    "https://www.instagram.com/platesight_",
+    "https://www.linkedin.com/company/platesight",
 ];
 
 export const CRAWLER_USER_AGENTS = [
@@ -41,101 +73,77 @@ export interface StaticRouteEntry {
     lastModified: string;
     changeFrequency: ChangeFrequency;
     priority: number;
-    includeOgImage?: boolean;
 }
 
 export const STATIC_ROUTES: StaticRouteEntry[] = [
-    {
-        path: "/",
-        lastModified: "2026-02-18",
-        changeFrequency: "weekly",
-        priority: 1,
-        includeOgImage: true,
-    },
-    {
-        path: "/services",
-        lastModified: "2026-02-18",
-        changeFrequency: "weekly",
-        priority: 0.9,
-        includeOgImage: true,
-    },
-    {
-        path: "/guides",
-        lastModified: "2026-02-18",
-        changeFrequency: "weekly",
-        priority: 0.85,
-        includeOgImage: true,
-    },
-    {
-        path: "/work",
-        lastModified: "2026-02-18",
-        changeFrequency: "monthly",
-        priority: 0.8,
-        includeOgImage: true,
-    },
-    {
-        path: "/demo",
-        lastModified: "2026-02-18",
-        changeFrequency: "monthly",
-        priority: 0.8,
-        includeOgImage: true,
-    },
-    {
-        path: "/3d-restaurant-menu",
-        lastModified: "2026-05-10",
-        changeFrequency: "weekly",
-        priority: 0.95,
-        includeOgImage: true,
-    },
-    {
-        path: "/ar-menu-for-restaurants",
-        lastModified: "2026-05-10",
-        changeFrequency: "weekly",
-        priority: 0.95,
-        includeOgImage: true,
-    },
-    {
-        path: "/pune",
-        lastModified: "2026-05-10",
-        changeFrequency: "weekly",
-        priority: 0.8,
-        includeOgImage: true,
-    },
-    {
-        path: "/mumbai",
-        lastModified: "2026-05-10",
-        changeFrequency: "weekly",
-        priority: 0.8,
-        includeOgImage: true,
-    },
-    {
-        path: "/about",
-        lastModified: "2026-02-18",
-        changeFrequency: "monthly",
-        priority: 0.7,
-    },
-    {
-        path: "/contact",
-        lastModified: "2026-02-18",
-        changeFrequency: "monthly",
-        priority: 0.7,
-    },
-    {
-        path: "/terms",
-        lastModified: "2025-02-13",
-        changeFrequency: "yearly",
-        priority: 0.3,
-    },
-    {
-        path: "/privacy",
-        lastModified: "2025-02-13",
-        changeFrequency: "yearly",
-        priority: 0.3,
-    },
+    { path: "/", lastModified: "2026-11-17", changeFrequency: "weekly", priority: 1.0 },
+    { path: "/product", lastModified: "2026-11-17", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/how-it-works", lastModified: "2026-11-17", changeFrequency: "weekly", priority: 0.85 },
+    { path: "/for-restaurants", lastModified: "2026-11-17", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/ai-waste-management", lastModified: "2026-11-17", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/3d-restaurant-menu", lastModified: "2026-11-17", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/ar-menu-for-restaurants", lastModified: "2026-11-17", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/guides", lastModified: "2026-11-17", changeFrequency: "weekly", priority: 0.85 },
+    { path: "/pune", lastModified: "2026-11-17", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/mumbai", lastModified: "2026-11-17", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/about", lastModified: "2026-11-17", changeFrequency: "monthly", priority: 0.75 },
+    { path: "/contact", lastModified: "2026-11-17", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/privacy", lastModified: "2026-11-17", changeFrequency: "yearly", priority: 0.3 },
+    { path: "/terms", lastModified: "2026-11-17", changeFrequency: "yearly", priority: 0.3 },
 ];
 
 export function toAbsoluteUrl(path: string): string {
     if (!path) return SITE_URL;
     if (path.startsWith("http://") || path.startsWith("https://")) return path;
     return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+interface PageMetaOptions {
+    title: string;
+    absoluteTitle?: string;
+    description: string;
+    path: string;
+    keywords?: string[];
+    type?: "website" | "article";
+}
+
+export function buildPageMetadata({
+    title,
+    absoluteTitle,
+    description,
+    path,
+    keywords,
+    type = "website",
+}: PageMetaOptions): Metadata {
+    const ogTitle = absoluteTitle ?? `${title} | ${SITE_NAME}`;
+    return {
+        title: absoluteTitle ? { absolute: absoluteTitle } : title,
+        description,
+        keywords,
+        openGraph: {
+            type,
+            locale: "en_IN",
+            url: path,
+            siteName: SITE_NAME,
+            title: ogTitle,
+            description,
+            images: [
+                {
+                    url: DEFAULT_OG_IMAGE_PATH,
+                    width: 1200,
+                    height: 630,
+                    alt: `${SITE_NAME} — Interactive 3D & AR Menus for Restaurants`,
+                },
+            ],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: ogTitle,
+            description,
+            images: [DEFAULT_OG_IMAGE_PATH],
+        },
+        alternates: {
+            canonical: path,
+        },
+    };
 }

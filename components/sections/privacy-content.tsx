@@ -1,159 +1,76 @@
-"use client";
+import { CONTACT_EMAIL } from "@/lib/seo/site";
 
-import { motion } from "framer-motion";
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
-
-const lastUpdated = "13 February 2025";
+const lastUpdated = "17 November 2026";
 
 const sections = [
     {
-        title: "Introduction",
+        title: "1. Overview",
         content: [
-            "Welcome to PlateSight.",
-            "Your privacy is important to us. This Privacy Policy explains what information we collect and how it is used when you visit our website.",
+            "Welcome to PlateSight. This Privacy Policy explains how information is handled when you browse platesight.in or contact us about our 3D, AR, or kitchen software offerings.",
         ],
     },
     {
-        title: "Information We Collect",
+        title: "2. Inquiry Details",
         content: [
-            "We do not collect personal information such as names, phone numbers, email addresses, or payment details through our website.",
-            "We do not offer user accounts, login systems, or direct data submission forms that store personal data.",
+            "We do not operate public user accounts, login dashboards, or online payment checkouts on this website.",
+            "When you use our contact form, the details you enter (such as your name, business name, email address, optional phone number, and message) are composed into a direct WhatsApp message or email draft sent by your own device so our team can respond to your inquiry.",
         ],
     },
     {
-        title: "Automatic Data Collection",
+        title: "3. Technical & Search Analytics",
         content: [
-            "We use Google Search Console and basic website analytics tools to monitor website performance and visibility in search results. These tools may automatically collect anonymous, non-personal data, including:",
-            "• Search queries that lead users to our website\n• Device and browser type\n• General location (country or region level only)\n• Website performance metrics such as clicks and impressions",
-            "This data is aggregated and anonymous and cannot be used to identify individual users.",
+            "We may use privacy-conscious web hosting logs and Google Search Console to monitor site reliability and search visibility. These tools report aggregated technical metrics such as page requests, browser types, and search impressions.",
         ],
     },
     {
-        title: "Cookies",
+        title: "4. External Links & Media",
         content: [
-            "Our website may use essential cookies required for proper functionality and basic analytics. These cookies do not store personal information and are only used to improve user experience and website performance.",
-            "Users can disable cookies through their browser settings if they prefer.",
+            "Our website links to external resources such as founder websites (adityaraj.platesight.in, gandhaar.platesight.in), WhatsApp, Instagram, and LinkedIn. External sites are governed by their own privacy policies.",
         ],
     },
     {
-        title: "Third-Party Services",
+        title: "5. Updates",
         content: [
-            "We may use third-party services such as website hosting providers, analytics tools, and search performance tools.",
-            "These providers may collect limited technical information according to their own privacy policies. We do not control or access personal user data through these services.",
-        ],
-    },
-    {
-        title: "Data Security",
-        content: [
-            "Since we do not directly collect or store personal data, risks related to personal information storage are minimal.",
-            "However, we take reasonable measures to maintain website security and reliability.",
-        ],
-    },
-    {
-        title: "External Links",
-        content: [
-            "Our website may contain links to external websites. We are not responsible for the privacy practices or content of those third-party websites.",
-            "Users are encouraged to review their privacy policies separately.",
-        ],
-    },
-    {
-        title: "Changes to This Policy",
-        content: [
-            "We may update this Privacy Policy from time to time. Any updates will be reflected by revising the \"Last Updated\" date at the top of this page.",
-            "Continued use of the website implies acceptance of the updated policy.",
+            "We may revise this policy occasionally. Updates will be reflected by the Last Updated date above.",
         ],
     },
 ];
 
 export function PrivacyContent() {
     return (
-        <Section className="pt-24 pb-12 md:pt-48 md:pb-20">
-            <Container>
-                {/* Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="mb-10 md:mb-20 text-center"
-                >
-                    <h1 className="mb-3 md:mb-4 text-3xl font-serif tracking-tight text-foreground sm:text-4xl md:text-6xl">
+        <section className="pt-28 pb-20 sm:pt-32 sm:pb-24 px-4 sm:px-6 lg:px-10 bg-[#F6F2EB] text-[#1C241E]">
+            <div className="max-w-3xl mx-auto space-y-12">
+                <div className="space-y-3">
+                    <h1 className="font-serif font-medium text-4xl sm:text-5xl text-[#1C241E]">
                         Privacy Policy
                     </h1>
-                    <p className="text-sm text-muted-foreground/60 mt-2">
-                        Last updated: {lastUpdated}
+                    <p className="text-sm text-[#4E564E]">Last updated: {lastUpdated}</p>
+                </div>
+
+                <div className="divide-y divide-[#1C241E]/12 border-y border-[#1C241E]/12">
+                    {sections.map((section) => (
+                        <div key={section.title} className="py-7 space-y-3">
+                            <h2 className="text-lg font-semibold text-[#1C241E]">{section.title}</h2>
+                            {section.content.map((p, idx) => (
+                                <p key={idx} className="text-sm sm:text-base text-[#4E564E] leading-relaxed">
+                                    {p}
+                                </p>
+                            ))}
+                        </div>
+                    ))}
+                </div>
+
+                <div className="rounded-[24px] bg-[#ECE5D8] border border-[#1C241E]/10 p-6 space-y-1.5 text-sm text-[#4E564E]">
+                    <p className="font-medium text-[#1C241E]">Contact Information</p>
+                    <p>
+                        Email:{" "}
+                        <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#8A612B] font-medium hover:underline">
+                            {CONTACT_EMAIL}
+                        </a>
                     </p>
-                </motion.div>
-
-                {/* Content */}
-                <motion.div
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.1 }}
-                    className="max-w-3xl mx-auto"
-                >
-                    <div className="space-y-10 md:space-y-14">
-                        {sections.map((section, index) => (
-                            <div
-                                key={section.title}
-                                className={
-                                    index < sections.length - 1
-                                        ? "border-b border-border/40 pb-8 md:pb-10"
-                                        : ""
-                                }
-                            >
-                                <h2 className="text-lg md:text-xl font-medium text-foreground mb-4">
-                                    {section.title}
-                                </h2>
-                                <div className="space-y-3">
-                                    {section.content.map((paragraph, pIdx) => (
-                                        <p
-                                            key={pIdx}
-                                            className="text-sm md:text-base text-muted-foreground leading-relaxed whitespace-pre-line"
-                                        >
-                                            {paragraph}
-                                        </p>
-                                    ))}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-
-                    {/* Contact */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5 }}
-                        viewport={{ once: true }}
-                        className="mt-12 md:mt-16 rounded-2xl border border-border/40 bg-card/40 backdrop-blur-sm p-6 md:p-8 text-center"
-                    >
-                        <h3 className="text-base font-medium text-foreground mb-2">
-                            Contact Information
-                        </h3>
-                        <p className="text-sm text-muted-foreground mb-1">
-                            If you have any questions regarding this Privacy
-                            Policy, you may contact:
-                        </p>
-                        <p className="text-sm text-muted-foreground mt-3">
-                            <span className="text-foreground font-medium">
-                                PlateSight
-                            </span>
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                            Email:{" "}
-                            <a
-                                href="mailto:platesight@gmail.com"
-                                className="text-gold hover:underline"
-                            >
-                                platesight@gmail.com
-                            </a>
-                        </p>
-                        <p className="text-xs text-muted-foreground/50 mt-3">
-                            Ch. Sambhaji Nagar, Maharashtra, India
-                        </p>
-                    </motion.div>
-                </motion.div>
-            </Container>
-        </Section>
+                    <p>Pune, Maharashtra, India</p>
+                </div>
+            </div>
+        </section>
     );
 }

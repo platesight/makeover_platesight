@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
-import { Button } from "@/components/ui/button";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { WebPageJsonLd } from "@/components/seo/webpage-json-ld";
 import { GuideJsonLd } from "@/components/seo/guide-json-ld";
 import {
@@ -13,10 +10,13 @@ import {
     getGuidesByLocale,
     getRelatedGuides,
 } from "@/lib/seo/guides";
+import { buildPageMetadata } from "@/lib/seo/site";
 
 type PageProps = {
     params: Promise<{ slug: string }>;
 };
+
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
     return getGuidesByLocale("en").map((guide) => ({ slug: guide.slug }));
@@ -29,37 +29,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     if (!guide) {
         return {
             title: "Guide Not Found",
-            robots: {
-                index: false,
-                follow: false,
-            },
+            robots: { index: false, follow: false },
         };
     }
 
     const canonicalPath = getGuidePath("en", slug);
-
-    return {
+    return buildPageMetadata({
         title: guide.title,
         description: guide.description,
+        path: canonicalPath,
         keywords: guide.keywords,
-        openGraph: {
-            type: "article",
-            title: guide.title,
-            description: guide.description,
-            url: canonicalPath,
-        },
-        twitter: {
-            card: "summary_large_image",
-            title: guide.title,
-            description: guide.description,
-        },
-        alternates: {
-            canonical: canonicalPath,
-            languages: {
-                "en-IN": canonicalPath,
-            },
-        },
-    };
+        type: "article",
+    });
 }
 
 export default async function GuidePage({ params }: PageProps) {
@@ -87,121 +68,99 @@ export default async function GuidePage({ params }: PageProps) {
             />
             <GuideJsonLd guide={guide} path={guidePath} inLanguage="en-IN" />
 
-            <Section className="pt-24 pb-12 md:pt-44 md:pb-20">
-                <Container className="max-w-4xl">
-                    {/* Header */}
-                    <div className="mb-10 md:mb-14">
+            <section className="pt-28 pb-20 sm:pt-32 sm:pb-24 px-4 sm:px-6 lg:px-10 bg-[#F6F2EB] text-[#1C241E]">
+                <div className="max-w-3xl mx-auto space-y-12">
+                    <div className="space-y-4">
                         <Link
                             href="/guides"
-                            className="inline-flex items-center text-sm text-muted-foreground hover:text-gold transition-colors"
+                            className="min-h-[44px] inline-flex items-center gap-2 text-sm text-[#4E564E] hover:text-[#8A612B] transition-colors"
                         >
-                            {"<- Back to all guides"}
+                            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                            <span>Back to all guides</span>
                         </Link>
-                        <h1 className="mt-4 text-3xl md:text-5xl font-serif tracking-tight leading-tight">
+                        <h1 className="font-serif font-medium text-3xl sm:text-5xl leading-[1.08] text-[#1C241E]">
                             {guide.title}
                         </h1>
-                        <p className="mt-4 text-base md:text-lg text-muted-foreground leading-relaxed">
+                        <p className="text-base sm:text-lg text-[#4E564E] leading-relaxed">
                             {guide.description}
                         </p>
-                        <p className="mt-3 text-sm text-muted-foreground/70">
-                            Updated: {guide.updatedAt}
-                        </p>
+                        <p className="text-xs text-[#4E564E]">Updated: {guide.updatedAt}</p>
                     </div>
 
-                    {/* Body Sections */}
-                    <div className="space-y-10 md:space-y-14">
-                        {guide.bodySections.map((section, index) => (
-                            <article
-                                key={section.heading}
-                                className="border-b border-border/40 pb-8 md:pb-10 last:border-0"
-                            >
-                                <div className="flex items-start gap-4 md:gap-6 mb-4">
-                                    {/* Section number */}
-                                    <span className="text-xs font-mono text-gold/60 mt-1.5 shrink-0 hidden md:block">
-                                        {String(index + 1).padStart(2, "0")}
-                                    </span>
-                                    <h2 className="text-xl md:text-2xl font-medium">{section.heading}</h2>
-                                </div>
-                                <div className="space-y-3 md:pl-10">
-                                    {section.paragraphs.map((paragraph) => (
-                                        <p
-                                            key={paragraph}
-                                            className="text-sm md:text-base text-muted-foreground leading-relaxed"
-                                        >
-                                            {paragraph}
-                                        </p>
-                                    ))}
-                                </div>
-                                {section.bullets && section.bullets.length > 0 ? (
-                                    <ul className="mt-4 space-y-2 md:pl-10">
+                    <div className="divide-y divide-[#1C241E]/12 border-y border-[#1C241E]/12">
+                        {guide.bodySections.map((section) => (
+                            <article key={section.heading} className="py-8 space-y-4">
+                                <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#1C241E]">
+                                    {section.heading}
+                                </h2>
+                                {section.paragraphs.map((p) => (
+                                    <p key={p} className="text-sm sm:text-base text-[#4E564E] leading-relaxed">
+                                        {p}
+                                    </p>
+                                ))}
+                                {section.bullets && section.bullets.length > 0 && (
+                                    <ul className="space-y-2 pt-1">
                                         {section.bullets.map((bullet) => (
-                                            <li
-                                                key={bullet}
-                                                className="text-sm md:text-base text-muted-foreground flex items-start gap-2"
-                                            >
-                                                <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gold/40 shrink-0" />
+                                            <li key={bullet} className="text-sm sm:text-base text-[#1C241E] flex items-start gap-2.5">
+                                                <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#8A612B] shrink-0" />
                                                 <span>{bullet}</span>
                                             </li>
                                         ))}
                                     </ul>
-                                ) : null}
+                                )}
                             </article>
                         ))}
                     </div>
 
-                    {/* FAQ Section */}
-                    <div className="mt-10 md:mt-14 rounded-2xl p-[1px] bg-gradient-to-b from-border/60 via-border/20 to-transparent">
-                        <div className="rounded-2xl bg-card/60 backdrop-blur-sm p-6 md:p-8">
-                            <h2 className="text-xl md:text-2xl font-medium mb-6">Frequently Asked Questions</h2>
-                            <div className="space-y-6">
-                                {guide.faq.map((item) => (
-                                    <div key={item.question} className="border-b border-border/30 pb-5 last:border-0 last:pb-0">
-                                        <h3 className="text-base font-medium text-foreground mb-2">{item.question}</h3>
-                                        <p className="text-sm text-muted-foreground leading-relaxed">
-                                            {item.answer}
-                                        </p>
-                                    </div>
-                                ))}
-                            </div>
+                    <div className="rounded-[24px] bg-[#ECE5D8] border border-[#1C241E]/10 p-6 sm:p-8 space-y-6">
+                        <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#1C241E]">
+                            Frequently asked questions
+                        </h2>
+                        <div className="divide-y divide-[#1C241E]/10">
+                            {guide.faq.map((item) => (
+                                <div key={item.question} className="py-4 first:pt-0 last:pb-0 space-y-1.5">
+                                    <h3 className="text-base font-semibold text-[#1C241E]">{item.question}</h3>
+                                    <p className="text-sm text-[#4E564E] leading-relaxed">{item.answer}</p>
+                                </div>
+                            ))}
                         </div>
                     </div>
 
-                    {/* Related Guides */}
-                    {relatedGuides.length > 0 ? (
-                        <div className="mt-10 md:mt-14">
-                            <h2 className="text-lg font-medium mb-4">Related guides</h2>
-                            <div className="grid gap-3 md:grid-cols-2">
+                    {relatedGuides.length > 0 && (
+                        <div className="space-y-4">
+                            <h2 className="text-lg font-semibold text-[#1C241E]">Related guides</h2>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 {relatedGuides.map((item) => (
                                     <Link
                                         key={item.slug}
                                         href={getGuidePath("en", item.slug)}
-                                        className="group rounded-2xl p-[1px] bg-gradient-to-b from-border/50 via-border/15 to-transparent hover:from-gold/30 hover:via-gold/10 transition-all duration-300"
+                                        className="rounded-2xl bg-[#ECE5D8] border border-[#1C241E]/10 p-4 flex items-center justify-between gap-3 hover:border-[#8A612B]/50 transition-colors"
                                     >
-                                        <div className="rounded-2xl bg-card/50 backdrop-blur-sm p-4">
-                                            <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground group-hover:text-foreground transition-colors">
-                                                {item.title}
-                                                <ArrowRight className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                                            </span>
-                                        </div>
+                                        <span className="text-sm font-medium text-[#1C241E]">{item.title}</span>
+                                        <ArrowUpRight className="h-4 w-4 text-[#8A612B] shrink-0" aria-hidden="true" />
                                     </Link>
                                 ))}
                             </div>
                         </div>
-                    ) : null}
+                    )}
 
-                    {/* CTA */}
-                    <div className="mt-10 md:mt-14 flex flex-col sm:flex-row gap-3">
-                        <Button asChild className="rounded-full" size="lg">
-                            <Link href="/contact">
-                                Get a free consultation
-                                <ArrowRight className="ml-2 h-4 w-4" />
-                            </Link>
-                        </Button>
-
-
+                    <div className="flex flex-wrap gap-3">
+                        <Link
+                            href="/product"
+                            className="min-h-[46px] px-6 rounded-full bg-[#1F3026] text-[#F6F2EB] text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#2A3F32] transition-colors"
+                        >
+                            <span>Try the 3D menu studio</span>
+                            <ArrowUpRight className="h-4 w-4 text-[#DFC295]" aria-hidden="true" />
+                        </Link>
+                        <Link
+                            href="/contact"
+                            className="min-h-[46px] px-5 rounded-full border border-[#1C241E]/20 bg-white/60 text-[#1C241E] text-sm font-medium inline-flex items-center hover:bg-white transition-colors"
+                        >
+                            Contact us
+                        </Link>
                     </div>
-                </Container>
-            </Section>
+                </div>
+            </section>
         </>
     );
 }

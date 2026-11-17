@@ -5,13 +5,16 @@ const config: Config = {
     content: [
         "./app/**/*.{js,ts,jsx,tsx,mdx}",
         "./components/**/*.{js,ts,jsx,tsx,mdx}",
-        "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-        "./src/**/*.{js,ts,jsx,tsx,mdx}",
+        "./lib/**/*.{js,ts,jsx,tsx,mdx}",
     ],
     theme: {
         container: {
             center: true,
-            padding: "2rem",
+            padding: {
+                DEFAULT: "1rem",
+                sm: "1.5rem",
+                lg: "2.5rem",
+            },
             screens: {
                 "2xl": "1400px",
             },
@@ -51,15 +54,20 @@ const config: Config = {
                     DEFAULT: "hsl(var(--card))",
                     foreground: "hsl(var(--card-foreground))",
                 },
-                plum: {
-                    DEFAULT: "hsl(var(--plum))",
+                obsidian: "#121714",
+                olive: {
+                    DEFAULT: "#1B241E",
+                    elevated: "#243028",
+                },
+                parchment: "#F4EFE6",
+                stone: "#EAE2D3",
+                champagne: "#E2C59B",
+                brass: {
+                    DEFAULT: "#C9A46C",
+                    dark: "#785A2C",
                 },
                 gold: {
                     DEFAULT: "hsl(var(--gold))",
-                },
-                purple: {
-                    glow: "hsl(var(--purple-glow))",
-                    accent: "hsl(var(--purple-accent))",
                 },
             },
             borderRadius: {
@@ -68,26 +76,13 @@ const config: Config = {
                 sm: "calc(var(--radius) - 4px)",
             },
             fontFamily: {
-                sans: ["var(--font-inter)", "sans-serif"],
-                display: ["var(--font-outfit)", "sans-serif"],
-                serif: ["var(--font-playfair)", "serif"],
-            },
-            keyframes: {
-                "fade-in-up": {
-                    "0%": { opacity: "0", transform: "translateY(20px)" },
-                    "100%": { opacity: "1", transform: "translateY(0)" },
-                },
-                "marquee": {
-                    "0%": { transform: "translateX(0%)" },
-                    "100%": { transform: "translateX(-33.33%)" },
-                },
-            },
-            animation: {
-                "fade-in-up": "fade-in-up 0.5s ease-out forwards",
-                "marquee": "marquee 20s linear infinite",
+                sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+                display: ["var(--font-serif)", "Georgia", "serif"],
+                serif: ["var(--font-serif)", "Georgia", "serif"],
             },
         },
     },
     plugins: [],
 };
+
 export default config;
