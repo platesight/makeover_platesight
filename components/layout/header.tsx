@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/utils";
 
@@ -108,7 +108,10 @@ export function Header() {
                             <Link
                                 href="/contact"
                                 aria-current={pathname === "/contact" ? "page" : undefined}
-                                className="hidden sm:inline-flex items-center gap-1.5 min-h-[40px] px-4 xl:px-5 rounded-full bg-[#1F3026] text-[#F6F2EB] text-[13px] xl:text-sm font-semibold hover:bg-[#2A3F32] transition-colors whitespace-nowrap"
+                                className={cn(
+                                    "items-center gap-1.5 min-h-[40px] px-4 xl:px-5 rounded-full bg-[#1F3026] text-[#F6F2EB] text-[13px] xl:text-sm font-semibold hover:bg-[#2A3F32] transition-colors whitespace-nowrap",
+                                    mobileOpen ? "hidden lg:inline-flex" : "hidden sm:inline-flex"
+                                )}
                             >
                                 <span>Contact us</span>
                                 <ArrowUpRight className="h-4 w-4 text-[#DFC295]" aria-hidden="true" />
@@ -119,7 +122,7 @@ export function Header() {
                                 onClick={toggleMobile}
                                 aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
                                 aria-expanded={mobileOpen}
-                                className="lg:hidden h-11 w-11 rounded-full bg-[#ECE5D8]/80 border border-[#1C241E]/12 flex items-center justify-center text-[#1C241E] hover:bg-[#ECE5D8] transition-colors"
+                                className="lg:hidden h-11 w-11 rounded-full bg-[#ECE5D8]/80 border border-[#1C241E]/15 flex items-center justify-center text-[#1C241E] hover:bg-[#ECE5D8] transition-colors"
                             >
                                 {mobileOpen ? (
                                     <X className="h-5 w-5" aria-hidden="true" />
@@ -132,69 +135,80 @@ export function Header() {
                 </div>
             </header>
 
-            {/* Clean Light Mobile Drawer */}
+            {/* Clean Solid Floating Mobile & Tablet Navigation Sheet */}
             {mobileOpen && (
-                <div
-                    className="fixed inset-0 z-40 lg:hidden bg-[#F6F2EB]/98 backdrop-blur-xl pt-24 pb-8 px-6 flex flex-col justify-between overflow-y-auto overscroll-contain"
-                    role="dialog"
-                    aria-modal="true"
-                    aria-label="Mobile navigation"
-                >
-                    <nav aria-label="Mobile primary navigation" className="flex flex-col gap-2">
-                        {NAV_ITEMS.map((item) => {
-                            const isActive =
-                                pathname === item.href ||
-                                item.matchPaths.some((p) => pathname.startsWith(p));
-                            return (
-                                <Link
-                                    key={item.name}
-                                    href={item.href}
-                                    onClick={closeMobile}
-                                    className={cn(
-                                        "min-h-[52px] px-4 rounded-2xl border flex items-center justify-between text-base font-medium transition-colors",
-                                        isActive
-                                            ? "bg-[#1F3026] border-[#1F3026] text-[#F6F2EB]"
-                                            : "border-[#1C241E]/12 bg-white/70 text-[#1C241E] hover:bg-white"
-                                    )}
-                                >
-                                    <span>{item.name}</span>
-                                    <ArrowUpRight
+                <>
+                    <div
+                        className="fixed inset-0 z-40 lg:hidden bg-[#18201B]/35 backdrop-blur-[2px]"
+                        aria-hidden="true"
+                        onClick={closeMobile}
+                    />
+                    <div
+                        className="fixed top-[4.75rem] sm:top-[5.25rem] inset-x-3 sm:left-auto sm:right-6 sm:w-[380px] max-h-[calc(100dvh-5.75rem)] z-50 lg:hidden rounded-[28px] bg-[#F6F2EB] border border-[#1C241E]/15 shadow-[0_28px_64px_-16px_rgba(24,32,27,0.28)] p-4 sm:p-5 flex flex-col gap-5 overflow-y-auto overscroll-contain"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Mobile navigation"
+                    >
+                        <nav
+                            aria-label="Mobile primary navigation"
+                            className="rounded-2xl bg-[#ECE5D8]/70 border border-[#1C241E]/10 divide-y divide-[#1C241E]/10 overflow-hidden"
+                        >
+                            {NAV_ITEMS.map((item) => {
+                                const isActive =
+                                    pathname === item.href ||
+                                    item.matchPaths.some((p) => pathname.startsWith(p));
+                                return (
+                                    <Link
+                                        key={item.name}
+                                        href={item.href}
+                                        onClick={closeMobile}
                                         className={cn(
-                                            "h-4 w-4",
-                                            isActive ? "text-[#DFC295]" : "text-[#8A612B]"
+                                            "min-h-[48px] px-4 flex items-center justify-between text-[15px] font-medium transition-colors",
+                                            isActive
+                                                ? "bg-[#1F3026] text-[#F6F2EB]"
+                                                : "text-[#1C241E] hover:bg-white/65"
                                         )}
-                                        aria-hidden="true"
-                                    />
-                                </Link>
-                            );
-                        })}
-                    </nav>
+                                    >
+                                        <span>{item.name}</span>
+                                        <ArrowRight
+                                            className={cn(
+                                                "h-4 w-4",
+                                                isActive ? "text-[#DFC295]" : "text-[#8A612B]"
+                                            )}
+                                            aria-hidden="true"
+                                        />
+                                    </Link>
+                                );
+                            })}
+                        </nav>
 
-                    <div className="pt-6 space-y-3 border-t border-[#1C241E]/12">
-                        <a
-                            href={DEMO_WEBSITE_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={closeMobile}
-                            aria-label="Demo Website (opens in a new tab)"
-                            className="w-full min-h-[48px] rounded-full border border-[#1C241E]/22 bg-white/85 text-[#1C241E] font-medium text-base flex items-center justify-center gap-2 hover:bg-white transition-colors"
-                        >
-                            <span>Demo Website</span>
-                            <ArrowUpRight className="h-4 w-4 text-[#8A612B]" aria-hidden="true" />
-                        </a>
-                        <Link
-                            href="/contact"
-                            onClick={closeMobile}
-                            className="w-full min-h-[48px] rounded-full bg-[#1F3026] text-[#F6F2EB] font-semibold text-base flex items-center justify-center gap-2"
-                        >
-                            <span>Contact us</span>
-                            <ArrowUpRight className="h-4 w-4 text-[#DFC295]" aria-hidden="true" />
-                        </Link>
-                        <p className="text-center text-xs text-[#4E564E]">
+                        <div className="space-y-2.5 pt-1">
+                            <a
+                                href={DEMO_WEBSITE_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={closeMobile}
+                                aria-label="Demo Website (opens in a new tab)"
+                                className="w-full min-h-[46px] rounded-full border border-[#1C241E]/20 bg-white text-[#1C241E] font-medium text-sm flex items-center justify-center gap-2 hover:bg-[#ECE5D8]/50 transition-colors"
+                            >
+                                <span>Demo Website</span>
+                                <ArrowUpRight className="h-4 w-4 text-[#8A612B]" aria-hidden="true" />
+                            </a>
+                            <Link
+                                href="/contact"
+                                onClick={closeMobile}
+                                className="w-full min-h-[46px] rounded-full bg-[#1F3026] text-[#F6F2EB] font-semibold text-sm flex items-center justify-center gap-2 hover:bg-[#2A3F32] transition-colors"
+                            >
+                                <span>Contact us</span>
+                                <ArrowUpRight className="h-4 w-4 text-[#DFC295]" aria-hidden="true" />
+                            </Link>
+                        </div>
+
+                        <p className="text-center text-xs text-[#4E564E] pt-1">
                             Pune, India · platesight@gmail.com
                         </p>
                     </div>
-                </div>
+                </>
             )}
         </>
     );

@@ -8,9 +8,8 @@ import type { Group } from "three";
 import gsap from "gsap";
 import { ArrowUpRight, Box, Smartphone } from "lucide-react";
 import { DISH_CATALOG, getDishBySlug, type DishSpec } from "@/lib/dishes";
-import { TABLE_SCENES } from "@/lib/table-scenes";
-import { isIOS, isInAppBrowser, isMobileDevice } from "@/lib/device";
-import { launchNativeAr, prepareUsdzForDish } from "@/lib/ar-launch";
+import { isIOSSafari, isInAppBrowser, isMobileDevice } from "@/lib/device";
+import { launchNativeAr, prepareUsdzForDish, type ArModalRequest } from "@/lib/ar-launch";
 import type { ViewerStatus } from "@/components/3d/three-dish-stage";
 import { IntroOverlay } from "@/components/sections/intro-overlay";
 import { cn } from "@/lib/utils";
@@ -20,7 +19,7 @@ const ThreeDishStage = dynamic(
     {
         ssr: false,
         loading: () => (
-            <div className="w-full h-full min-h-[340px] flex items-center justify-center">
+            <div className="w-full h-full min-h-[280px] flex items-center justify-center">
                 <span className="px-3.5 py-1.5 rounded-full atelier-crystal-shelf text-xs font-medium text-[#1C241E]">
                     Preparing 3D view…
                 </span>
@@ -44,10 +43,9 @@ const subscribeReducedMotion = (cb: () => void) => {
 export function Hero() {
     const [manualDish, setManualDish] = useState<DishSpec | null>(null);
     const [viewerStatus, setViewerStatus] = useState<ViewerStatus>("loading");
-    const [heroBgReady, setHeroBgReady] = useState(false);
     const [introComplete, setIntroComplete] = useState(false);
     const [inspectMode, setInspectMode] = useState(false);
-    const [qrModalMode, setQrModalMode] = useState<"desktop-qr" | "in-app-browser" | null>(null);
+    const [arModal, setArModal] = useState<ArModalRequest | null>(null);
     const [bannerDismissed, setBannerDismissed] = useState(false);
 
     const mobile = useSyncExternalStore(subscribeNoop, isMobileDevice, () => false);
@@ -75,24 +73,19 @@ export function Hero() {
     const dishButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
     const metricGroupRef = useRef<Group | null>(null);
     const activeModelUrlRef = useRef<string>(DISH_CATALOG[0].modelUrl);
-    const usdzWarmTimerRef = useRef<number | null>(null);
+    const activeDishIdRef = useRef<string>(selectedDish.id);
 
     useEffect(() => {
-        return () => {
-            if (usdzWarmTimerRef.current) {
-                window.clearTimeout(usdzWarmTimerRef.current);
-            }
-        };
-    }, []);
+        activeDishIdRef.current = selectedDish.id;
+    }, [selectedDish.id]);
 
-    // Gentle aperture entrance after intro without moving backdrop relative to fixed 3D dish
     useEffect(() => {
         if (!introComplete || prefersReducedMotion || !portalRef.current) return;
         const ctx = gsap.context(() => {
             gsap.fromTo(
                 portalRef.current,
                 { scale: 1.012 },
-                { scale: 1, duration: 0.55, ease: "power3.out", clearProps: "transform" }
+                { scale: 1, duration: 0.5, ease: "power3.out", clearProps: "transform" }
             );
         });
         return () => ctx.revert();
@@ -107,16 +100,13 @@ export function Hero() {
 
     const handleModelReady = useCallback(
         (metricGroup: Group, activeUrl: string) => {
+            if (selectedDish.id !== activeDishIdRef.current) return;
             metricGroupRef.current = metricGroup;
             activeModelUrlRef.current = activeUrl;
 
-            if (usdzWarmTimerRef.current) {
-                window.clearTimeout(usdzWarmTimerRef.current);
-            }
-            if (isIOS()) {
-                usdzWarmTimerRef.current = window.setTimeout(() => {
-                    prepareUsdzForDish(selectedDish, metricGroup).catch(() => undefined);
-                }, 120);
+            // Eagerly prepare USDZ on iOS Safari so tapping "View in AR" triggers Quick Look synchronously
+            if (isIOSSafari()) {
+                void prepareUsdzForDish(selectedDish, metricGroup);
             }
         },
         [selectedDish]
@@ -126,6 +116,7 @@ export function Hero() {
 
     const selectDish = useCallback((dish: DishSpec) => {
         setManualDish(dish);
+        setViewerStatus("loading");
         setInspectMode(false);
         setBannerDismissed(true);
         metricGroupRef.current = null;
@@ -139,7 +130,7 @@ export function Hero() {
             activeModelUrl: activeModelUrlRef.current,
             metricSceneGroup: metricGroupRef.current,
             targetPath: "/product",
-            onOpenQrModal: (mode) => setQrModalMode(mode),
+            onOpenModal: (req) => setArModal(req),
         });
     };
 
@@ -160,20 +151,19 @@ export function Hero() {
     return (
         <>
             <IntroOverlay
-                isAssetReady={heroBgReady && (viewerStatus === "ready" || viewerStatus === "error")}
+                isAssetReady={viewerStatus === "ready" || viewerStatus === "error"}
                 onComplete={() => setIntroComplete(true)}
             />
 
             <section
                 id="showcase"
-                className="relative w-full bg-[#F6F2EB] text-[#1C241E] pt-24 pb-14 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20 px-4 sm:px-6 lg:px-10 border-b border-[#1C241E]/10"
+                className="relative w-full bg-[#F6F2EB] text-[#1C241E] pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-20 px-4 sm:px-6 lg:px-10 border-b border-[#1C241E]/10"
             >
                 <div className="max-w-[1400px] mx-auto">
-                    {/* Mobile QR arrival prompt (?ar=1) */}
                     {arPromptBanner && (
                         <div className="mb-6 rounded-2xl bg-[#ECE5D8] border border-[#8A612B]/35 px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                             <p className="text-sm text-[#1C241E]">
-                                Ready for tabletop AR: tap <strong>View in AR</strong> to place {selectedDish.shortName}.
+                                Ready for AR: tap <strong>View in AR</strong> to place {selectedDish.shortName} in your space.
                             </p>
                             <button
                                 type="button"
@@ -186,29 +176,27 @@ export function Hero() {
                         </div>
                     )}
 
-                    {/* Asymmetric Warm Mineral Atelier Split */}
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                        {/* Left Column: Breathable Typography, Primary Action & Curated Tasting Menu Index */}
-                        <div className="lg:col-span-5 flex flex-col gap-6">
-                            <div className="space-y-4">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
+                        {/* Left Column: Editorial Headline, Primary Action & 5-Dish Tasting Menu */}
+                        <div className="lg:col-span-5 flex flex-col gap-5 sm:gap-6">
+                            <div className="space-y-3 sm:space-y-4">
                                 <p className="text-xs sm:text-sm font-medium text-[#8A612B]">
                                     3D &amp; AR Menus · Pune
                                 </p>
 
-                                <h1 className="font-serif font-medium text-[clamp(2.35rem,4.5vw,4.15rem)] leading-[1.02] tracking-[-0.025em] text-[#1C241E] text-balance">
+                                <h1 className="font-serif font-medium text-[clamp(2.2rem,4.4vw,4.05rem)] leading-[1.02] tracking-[-0.025em] text-[#1C241E] text-balance">
                                     See the dish before it arrives.
                                 </h1>
 
-                                <p className="text-base sm:text-lg text-[#4E564E] leading-relaxed max-w-[38ch]">
-                                    Interactive 3D food previews and table-scale mobile AR that run directly in your guest&apos;s browser.
+                                <p className="text-sm sm:text-lg text-[#4E564E] leading-relaxed max-w-[38ch]">
+                                    Interactive 3D food previews and real-scale mobile AR that run directly in your guest&apos;s browser.
                                 </p>
                             </div>
 
-                            {/* Single Focal Primary CTA + Quiet Text Secondary */}
                             <div className="flex flex-wrap items-center gap-4">
                                 <Link
                                     href="/product"
-                                    className="min-h-[48px] px-7 rounded-full bg-[#1F3026] text-[#F6F2EB] text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#2A3F32] transition-colors shadow-sm"
+                                    className="min-h-[46px] px-6 sm:px-7 rounded-full bg-[#1F3026] text-[#F6F2EB] text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#2A3F32] transition-colors shadow-sm"
                                 >
                                     <span>Explore the menu</span>
                                     <ArrowUpRight className="h-4 w-4 text-[#DFC295]" aria-hidden="true" />
@@ -222,8 +210,8 @@ export function Hero() {
                                 </Link>
                             </div>
 
-                            {/* Desktop Tasting Menu Switcher (replaces redundant summary pill + carousel chrome) */}
-                            <div className="hidden lg:block pt-3 border-t border-[#1C241E]/12">
+                            {/* Desktop Tasting Menu Switcher */}
+                            <div className="hidden lg:block pt-3 border-t border-[#1C241E]/[0.12]">
                                 <div className="flex items-center justify-between text-xs text-[#4E564E] mb-2">
                                     <span>Tasting table preview</span>
                                     <span className="tabular-nums font-medium text-[#1C241E]">
@@ -252,11 +240,11 @@ export function Hero() {
                                                     "w-full py-2.5 px-2.5 -mx-2.5 rounded-xl flex items-center justify-between gap-3 text-left transition-colors",
                                                     active
                                                         ? "bg-[#ECE5D8]/90 text-[#1C241E]"
-                                                        : "hover:bg-[#ECE5D8]/45 text-[#4E564E]"
+                                                        : "hover:bg-[#ECE5D8]/50 text-[#4E564E]"
                                                 )}
                                             >
                                                 <div className="flex items-center gap-3 min-w-0">
-                                                    <div className="relative h-10 w-10 rounded-full overflow-hidden border border-[#1C241E]/12 shrink-0 bg-white">
+                                                    <div className="relative h-10 w-10 rounded-full overflow-hidden border border-[#1C241E]/[0.12] shrink-0 bg-white">
                                                         <Image
                                                             src={dish.posterUrl}
                                                             alt=""
@@ -289,34 +277,34 @@ export function Hero() {
                             </div>
                         </div>
 
-                        {/* Right Column: Candlelit Walnut Restaurant Table Portal + Real Tabletop 3D Dish + Docked Tasting Shelf */}
+                        {/* Right Column: Warm Hospitality Studio Stage + Centered Upper-Hemisphere 3D Dish + View in 3D / View in AR */}
                         <div className="lg:col-span-7 flex flex-col gap-3">
                             <div
                                 ref={portalRef}
                                 className="relative rounded-[28px] sm:rounded-[34px] atelier-portal-frame overflow-hidden bg-[#ECE5D8] flex flex-col"
                             >
-                                {/* Empty-table photograph & co-planar Three.js stage sharing identical bounds */}
-                                <div className="relative w-full min-h-[295px] sm:min-h-[380px] lg:aspect-[16/10] overflow-hidden bg-[#221912]">
+                                {/* Dish-matched atmospheric hospitality backdrop */}
+                                <div className="relative w-full aspect-[4/3] sm:aspect-[16/11] lg:aspect-[16/10] min-h-[260px] overflow-hidden bg-[#1D1712]">
                                     <Image
-                                        src={TABLE_SCENES.walnut.imageSrc}
-                                        alt={TABLE_SCENES.walnut.imageAlt}
+                                        key={selectedDish.backgroundUrl}
+                                        src={selectedDish.backgroundUrl}
+                                        alt={selectedDish.backgroundAlt}
                                         fill
                                         priority
                                         sizes="(max-width: 1024px) 100vw, 58vw"
-                                        onLoad={() => setHeroBgReady(true)}
-                                        className="object-cover pointer-events-none"
-                                        style={{
-                                            objectPosition: `${TABLE_SCENES.walnut.objectPositionX * 100}% ${TABLE_SCENES.walnut.objectPositionY * 100}%`,
-                                        }}
+                                        className="object-cover blur-[2.5px] scale-[1.03] transition-opacity duration-300 pointer-events-none"
+                                    />
+                                    <div
+                                        aria-hidden="true"
+                                        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_78%_74%_at_50%_48%,rgba(20,16,12,0.10)_0%,rgba(20,16,12,0.44)_100%)]"
                                     />
 
-                                    <div className="absolute inset-0 z-10">
+                                    <div className="relative z-10 w-full h-full">
                                         <ThreeDishStage
                                             dish={selectedDish}
                                             inspectMode={inspectMode}
                                             prefersReducedMotion={prefersReducedMotion}
                                             variant="hero"
-                                            tableScene="walnut"
                                             hintTone="light"
                                             onStatusChange={handleStatusChange}
                                             onModelReady={handleModelReady}
@@ -324,7 +312,7 @@ export function Hero() {
                                     </div>
                                 </div>
 
-                                {/* Docked Tasting Bar cleanly below the tabletop stage (never overlaps placemat or bowl foot) */}
+                                {/* Docked Action Shelf: Only View in 3D & View in AR */}
                                 <div
                                     className="atelier-crystal-shelf relative z-20 p-3.5 sm:px-5 sm:py-4 border-t border-[#1C241E]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4"
                                     aria-live="polite"
@@ -341,26 +329,33 @@ export function Hero() {
                                         </h2>
                                     </div>
 
-                                    <div className="flex items-center gap-2 shrink-0">
+                                    <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5 w-full sm:w-auto shrink-0">
                                         <button
                                             type="button"
                                             onClick={() => setInspectMode((v) => !v)}
                                             aria-pressed={inspectMode}
                                             className={cn(
-                                                "min-h-[44px] px-4 rounded-full border text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-colors",
+                                                "min-h-[46px] px-4 sm:px-5 rounded-full border text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap",
                                                 inspectMode
                                                     ? "bg-[#1C241E] border-[#1C241E] text-[#F6F2EB]"
-                                                    : "bg-white/75 border-[#1C241E]/18 text-[#1C241E] hover:bg-white"
+                                                    : "bg-white/85 border-[#1C241E]/[0.18] text-[#1C241E] hover:bg-white"
                                             )}
                                         >
-                                            <Box className="h-4 w-4 text-[#8A612B]" aria-hidden="true" />
-                                            <span>{inspectMode ? "Zoom On" : "3D Zoom"}</span>
+                                            <Box
+                                                className={cn(
+                                                    "h-4 w-4",
+                                                    inspectMode ? "text-[#DFC295]" : "text-[#8A612B]"
+                                                )}
+                                                aria-hidden="true"
+                                            />
+                                            <span>View in 3D</span>
                                         </button>
 
                                         <button
                                             type="button"
                                             onClick={handleViewAR}
-                                            className="min-h-[44px] px-5 rounded-full bg-[#1F3026] hover:bg-[#2A3F32] text-[#F6F2EB] text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
+                                            disabled={mobile && viewerStatus === "loading"}
+                                            className="min-h-[46px] px-4 sm:px-5 rounded-full bg-[#1F3026] hover:bg-[#2A3F32] disabled:opacity-60 text-[#F6F2EB] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
                                         >
                                             <Smartphone className="h-4 w-4 text-[#DFC295]" aria-hidden="true" />
                                             <span>
@@ -391,7 +386,7 @@ export function Hero() {
                                                 "shrink-0 min-h-[44px] pl-1.5 pr-3.5 py-1.5 rounded-full border flex items-center gap-2 text-xs font-medium transition-colors",
                                                 active
                                                     ? "bg-[#1F3026] border-[#1F3026] text-[#F6F2EB]"
-                                                    : "bg-white/75 border-[#1C241E]/12 text-[#1C241E]"
+                                                    : "bg-white/80 border-[#1C241E]/[0.12] text-[#1C241E]"
                                             )}
                                         >
                                             <span className="relative h-7 w-7 rounded-full overflow-hidden shrink-0">
@@ -413,13 +408,14 @@ export function Hero() {
                     </div>
                 </div>
 
-                {qrModalMode !== null && (
+                {arModal !== null && (
                     <ArQrModal
                         dish={selectedDish}
                         isOpen
-                        mode={qrModalMode}
+                        mode={arModal.mode}
+                        usdzUrl={arModal.usdzUrl}
                         targetPath="/product"
-                        onClose={() => setQrModalMode(null)}
+                        onClose={() => setArModal(null)}
                     />
                 )}
             </section>

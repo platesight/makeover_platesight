@@ -17,12 +17,6 @@ import {
     type TierConfig,
 } from "@/lib/performance-tier";
 import { getSharedLoaders, loadGlbCached } from "@/lib/three/stage-pool";
-import {
-    computeTableAnchorPx,
-    TABLE_SCENES,
-    type TableSceneId,
-    type TableSceneSpec,
-} from "@/lib/table-scenes";
 import { BrandMark } from "@/components/ui/logo";
 import { cn } from "@/lib/utils";
 
@@ -33,7 +27,6 @@ interface ThreeDishStageProps {
     inspectMode: boolean;
     prefersReducedMotion: boolean;
     variant?: "hero" | "product";
-    tableScene?: TableSceneId;
     hintTone?: "light" | "dark";
     onStatusChange?: (status: ViewerStatus, activeUrl?: string) => void;
     onModelReady?: (metricGroup: THREE.Group, activeUrl: string) => void;
@@ -74,127 +67,56 @@ function disposeObject3D(root: THREE.Object3D, protectedTexture?: THREE.Texture 
     });
 }
 
-/**
- * Aligns world ground point `(0, 0, 0)` (dish base + tabletop shadow plane) onto
- * the exact pixel coordinates of the placemat center in the active table photograph.
- */
-function applyTableAnchorViewOffset(
-    camera: THREE.PerspectiveCamera,
-    width: number,
-    height: number,
-    sceneSpec: TableSceneSpec
-): void {
-    if (width <= 0 || height <= 0) {
-        camera.clearViewOffset();
-        return;
-    }
-
-    const anchor = computeTableAnchorPx(width, height, sceneSpec);
-
-    camera.clearViewOffset();
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-    camera.updateMatrixWorld(true);
-
-    const groundNdc = new THREE.Vector3(0, 0, 0).project(camera);
-    const basePxX = (groundNdc.x * 0.5 + 0.5) * width;
-    const basePxY = (-groundNdc.y * 0.5 + 0.5) * height;
-
-    const offsetX = basePxX - anchor.x;
-    const offsetY = basePxY - anchor.y;
-
-    camera.setViewOffset(width, height, offsetX, offsetY, width, height);
-}
-
-function createTableEnvScene(sceneSpec: TableSceneSpec): THREE.Scene {
+function createStudioEnvScene(): THREE.Scene {
     const envScene = new THREE.Scene();
-    envScene.background = new THREE.Color(0x2a231c);
+    envScene.background = new THREE.Color(0x3b352d);
 
-    // Warm hospitality chandelier ceiling bounce
-    const ceiling = new THREE.Mesh(
+    const overhead = new THREE.Mesh(
         new THREE.PlaneGeometry(8, 8),
-        new THREE.MeshBasicMaterial({ color: sceneSpec.envTopColor, side: THREE.DoubleSide })
+        new THREE.MeshBasicMaterial({ color: 0xfff8ec, side: THREE.DoubleSide })
     );
-    ceiling.position.set(0, 4, 0);
-    ceiling.rotation.x = Math.PI / 2;
-    envScene.add(ceiling);
+    overhead.position.set(0, 4, 0);
+    overhead.rotation.x = Math.PI / 2;
+    envScene.add(overhead);
 
-    // Tabletop lower bounce matching dark marble or warm wood
-    const tableFloor = new THREE.Mesh(
+    const floor = new THREE.Mesh(
         new THREE.PlaneGeometry(10, 10),
-        new THREE.MeshBasicMaterial({ color: sceneSpec.envFloorColor, side: THREE.DoubleSide })
+        new THREE.MeshBasicMaterial({ color: 0xd8cfc2, side: THREE.DoubleSide })
     );
-    tableFloor.position.set(0, -2.2, 0);
-    tableFloor.rotation.x = -Math.PI / 2;
-    envScene.add(tableFloor);
+    floor.position.set(0, -2.5, 0);
+    floor.rotation.x = -Math.PI / 2;
+    envScene.add(floor);
 
-    // Cool exterior daylight fill from background greenery windows
-    const gardenWindow = new THREE.Mesh(
+    const coolSide = new THREE.Mesh(
         new THREE.PlaneGeometry(6, 5),
-        new THREE.MeshBasicMaterial({ color: sceneSpec.envWindowColor, side: THREE.DoubleSide })
+        new THREE.MeshBasicMaterial({ color: 0xf0f4f7, side: THREE.DoubleSide })
     );
-    gardenWindow.position.set(-4.2, 1.5, -2.0);
-    gardenWindow.lookAt(0, 0, 0);
-    envScene.add(gardenWindow);
+    coolSide.position.set(-4.5, 1.4, 1.5);
+    coolSide.lookAt(0, 0, 0);
+    envScene.add(coolSide);
 
-    // Soft warm dining-room lamp reflection
-    const rightFill = new THREE.Mesh(
+    const warmSide = new THREE.Mesh(
         new THREE.PlaneGeometry(5, 4),
-        new THREE.MeshBasicMaterial({ color: 0xf4d2a4, side: THREE.DoubleSide })
+        new THREE.MeshBasicMaterial({ color: 0xf7ebd9, side: THREE.DoubleSide })
     );
-    rightFill.position.set(4.5, 1.2, 1.0);
-    rightFill.lookAt(0, 0, 0);
-    envScene.add(rightFill);
+    warmSide.position.set(4.5, 1.2, -1.2);
+    warmSide.lookAt(0, 0, 0);
+    envScene.add(warmSide);
 
     return envScene;
-}
-
-function createContactShadowTexture(): THREE.CanvasTexture | null {
-    if (typeof document === "undefined") return null;
-    const size = 256;
-    const canvas = document.createElement("canvas");
-    canvas.width = size;
-    canvas.height = size;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return null;
-
-    // Soft tabletop contact AO directly under the vessel rim, feathering smoothly outward
-    const grad = ctx.createRadialGradient(
-        size / 2,
-        size / 2,
-        size * 0.04,
-        size / 2,
-        size / 2,
-        size * 0.48
-    );
-    grad.addColorStop(0, "rgba(16, 10, 4, 0.88)");
-    grad.addColorStop(0.24, "rgba(16, 10, 4, 0.44)");
-    grad.addColorStop(0.56, "rgba(16, 10, 4, 0.12)");
-    grad.addColorStop(1, "rgba(16, 10, 4, 0)");
-
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, size, size);
-
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.colorSpace = THREE.SRGBColorSpace;
-    texture.needsUpdate = true;
-    return texture;
 }
 
 interface PreparedDishGroup {
     displayRoot: THREE.Group;
     metricRoot: THREE.Group;
     boundingRadius: number;
-    targetY: number;
-    footprintX: number;
-    footprintZ: number;
 }
 
 /**
  * Preserves `gltf.scene` at exact 1:1 meters (`metricRoot`, centered X/Z, grounded minY = 0)
- * for true-scale iOS USDZ / AR export while wrapping a normalized `displayRoot` flush at y = 0.
+ * for true-scale iOS USDZ / AR export while centering `displayRoot` symmetrically at (0, 0, 0).
  */
-function prepareDishGroups(rawScene: THREE.Group, maxCircumradius = 0.145): PreparedDishGroup {
+function prepareDishGroups(rawScene: THREE.Group, maxCircumradius = 0.165): PreparedDishGroup {
     rawScene.updateMatrixWorld(true);
     const rawBox = new THREE.Box3().setFromObject(rawScene);
     const rawSize = new THREE.Vector3();
@@ -202,7 +124,7 @@ function prepareDishGroups(rawScene: THREE.Group, maxCircumradius = 0.145): Prep
     rawBox.getSize(rawSize);
     rawBox.getCenter(rawCenter);
 
-    // Center X/Z at 0 and ground bottom rim cleanly to y = 0
+    // Keep AR metricRoot centered horizontally and bottom-flush at y = 0 in meters
     rawScene.position.x -= rawCenter.x;
     rawScene.position.z -= rawCenter.z;
     rawScene.position.y -= rawBox.min.y;
@@ -214,54 +136,58 @@ function prepareDishGroups(rawScene: THREE.Group, maxCircumradius = 0.145): Prep
     const displayRoot = new THREE.Group();
     displayRoot.name = "PlateSightDisplayRoot";
     displayRoot.scale.setScalar(displayScale);
-    displayRoot.position.y = 0;
     displayRoot.add(rawScene);
     displayRoot.updateMatrixWorld(true);
 
     const scaledBox = new THREE.Box3().setFromObject(displayRoot);
-    const scaledSize = new THREE.Vector3();
     const scaledCenter = new THREE.Vector3();
     const sphere = new THREE.Sphere();
-    scaledBox.getSize(scaledSize);
     scaledBox.getCenter(scaledCenter);
     scaledBox.getBoundingSphere(sphere);
+
+    // Vertically center the display wrapper around world origin (0, 0, 0) cleanly
+    displayRoot.position.y = -scaledCenter.y;
+    displayRoot.updateMatrixWorld(true);
 
     return {
         displayRoot,
         metricRoot: rawScene,
-        boundingRadius: Math.max(sphere.radius, 0.14),
-        targetY: Math.max(0.025, scaledCenter.y * 0.68),
-        footprintX: Math.min(0.42, Math.max(0.18, scaledSize.x * 1.24)),
-        footprintZ: Math.min(0.42, Math.max(0.18, scaledSize.z * 1.24)),
+        boundingRadius: Math.max(sphere.radius, 0.145),
     };
 }
 
 function parseCameraGoal(
     orbit: string,
     boundingRadius: number,
-    targetY: number,
+    aspect = 1.5,
     fovDeg = STAGE_FOV_DEG
-): THREE.Vector3 {
+): { position: THREE.Vector3; fitDistance: number } {
     const parts = orbit.trim().split(/\s+/);
-    const thetaDeg = Number.parseFloat(parts[0] || "20") || 20;
-    const phiDeg = Number.parseFloat(parts[1] || "67") || 67;
-    const distRaw = parts[2] || "130%";
+    const thetaDeg = Number.parseFloat(parts[0] || "24") || 24;
+    const phiDeg = Number.parseFloat(parts[1] || "56") || 56;
+    const distRaw = parts[2] || "96%";
     const scaleBias = distRaw.endsWith("%")
-        ? (Number.parseFloat(distRaw) || 130) / 100
-        : 1.3;
+        ? (Number.parseFloat(distRaw) || 96) / 100
+        : 0.96;
 
-    const halfFov = THREE.MathUtils.degToRad(fovDeg * 0.5);
-    const fitDistance = (boundingRadius / Math.sin(halfFov)) * 1.24 * scaleBias;
+    const halfV = THREE.MathUtils.degToRad(fovDeg * 0.5);
+    // Keep horizontal framing balanced on narrower mobile/portrait containers too
+    const effectiveHalfFov = Math.atan(Math.tan(halfV) * Math.min(Math.max(aspect, 0.75), 1.0));
+    const fitDistance = (boundingRadius / Math.sin(effectiveHalfFov)) * 1.06 * scaleBias;
 
-    const phi = THREE.MathUtils.degToRad(Math.max(28, Math.min(78, phiDeg)));
+    // Strict upper-hemisphere elevation (never lets camera look up from underneath)
+    const phi = THREE.MathUtils.degToRad(Math.max(18, Math.min(72, phiDeg)));
     const theta = THREE.MathUtils.degToRad(thetaDeg);
 
     const sinPhiRadius = Math.sin(phi) * fitDistance;
-    return new THREE.Vector3(
-        sinPhiRadius * Math.sin(theta),
-        Math.cos(phi) * fitDistance + targetY,
-        sinPhiRadius * Math.cos(theta)
-    );
+    return {
+        position: new THREE.Vector3(
+            sinPhiRadius * Math.sin(theta),
+            Math.cos(phi) * fitDistance,
+            sinPhiRadius * Math.cos(theta)
+        ),
+        fitDistance,
+    };
 }
 
 export function ThreeDishStage({
@@ -269,20 +195,17 @@ export function ThreeDishStage({
     inspectMode,
     prefersReducedMotion,
     variant = "hero",
-    tableScene = "walnut",
     hintTone = "light",
     onStatusChange,
     onModelReady,
     onTierChange,
     onInteract,
 }: ThreeDishStageProps) {
-    const sceneSpec = TABLE_SCENES[tableScene];
     const containerRef = useRef<HTMLDivElement>(null);
     const [webglOk, setWebglOk] = useState(true);
     const [contextLost, setContextLost] = useState(false);
     const [status, setStatus] = useState<ViewerStatus>("loading");
     const [progress, setProgress] = useState<number | null>(null);
-    const [hasInteracted, setHasInteracted] = useState(false);
     const [tierConfig, setTierConfig] = useState<TierConfig>(() =>
         typeof window === "undefined"
             ? getTierConfig("balanced")
@@ -294,19 +217,10 @@ export function ThreeDishStage({
     const sceneRef = useRef<THREE.Scene | null>(null);
     const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
     const controlsRef = useRef<OrbitControls | null>(null);
-    const hemiLightRef = useRef<THREE.HemisphereLight | null>(null);
-    const keyLightRef = useRef<THREE.DirectionalLight | null>(null);
-    const rimLightRef = useRef<THREE.DirectionalLight | null>(null);
-    const shadowCatcherRef = useRef<THREE.Mesh | null>(null);
-    const shadowCatcherMatRef = useRef<THREE.ShadowMaterial | null>(null);
-    const contactBlobRef = useRef<THREE.Mesh | null>(null);
     const envRTTextureRef = useRef<THREE.Texture | null>(null);
     const envRTRef = useRef<THREE.WebGLRenderTarget | null>(null);
     const activeDisplayRootRef = useRef<THREE.Group | null>(null);
-    const activeOrbitMetaRef = useRef<{ radius: number; targetY: number }>({
-        radius: 0.18,
-        targetY: 0.04,
-    });
+    const activeOrbitMetaRef = useRef<{ radius: number }>({ radius: 0.17 });
 
     const scheduleRenderRef = useRef<() => void>(() => {});
     const isVisibleRef = useRef(true);
@@ -316,14 +230,12 @@ export function ThreeDishStage({
     const tweeningRef = useRef(false);
     const settledFramesRef = useRef(0);
     const loadTokenRef = useRef(0);
-    const resumeAutoRotateTimerRef = useRef<number | null>(null);
     const abortControllerRef = useRef<AbortController | null>(null);
 
     const inspectModeRef = useRef(inspectMode);
     const reducedMotionRef = useRef(prefersReducedMotion);
     const tierRef = useRef(tierConfig);
     const dishRef = useRef(dish);
-    const sceneSpecRef = useRef(sceneSpec);
     const onStatusChangeRef = useRef(onStatusChange);
     const onModelReadyRef = useRef(onModelReady);
     const onTierChangeRef = useRef(onTierChange);
@@ -333,7 +245,6 @@ export function ThreeDishStage({
     reducedMotionRef.current = prefersReducedMotion;
     tierRef.current = tierConfig;
     dishRef.current = dish;
-    sceneSpecRef.current = sceneSpec;
     onStatusChangeRef.current = onStatusChange;
     onModelReadyRef.current = onModelReady;
     onTierChangeRef.current = onTierChange;
@@ -344,7 +255,7 @@ export function ThreeDishStage({
         onStatusChangeRef.current?.(next, activeUrl);
     }, []);
 
-    // Mount single persistent WebGLRenderer + calibrated tabletop lighting rig
+    // Mount single persistent WebGLRenderer + clean studio lighting
     useEffect(() => {
         if (!isWebGLAvailable()) {
             setWebglOk(false);
@@ -363,19 +274,19 @@ export function ThreeDishStage({
 
         const width = Math.max(container.clientWidth, 240);
         const height = Math.max(container.clientHeight, 200);
-        const currentSpec = sceneSpecRef.current;
 
         const scene = new THREE.Scene();
         sceneRef.current = scene;
 
-        const activeOrbit =
+        const initialOrbit =
             variant === "hero" && dishRef.current.heroOrbit
                 ? dishRef.current.heroOrbit
                 : dishRef.current.viewer.cameraOrbit;
+        const initialGoal = parseCameraGoal(initialOrbit, 0.17, width / height, STAGE_FOV_DEG);
+
         const camera = new THREE.PerspectiveCamera(STAGE_FOV_DEG, width / height, 0.04, 20);
-        camera.position.copy(parseCameraGoal(activeOrbit, 0.18, 0.04, STAGE_FOV_DEG));
-        camera.lookAt(0, 0.04, 0);
-        applyTableAnchorViewOffset(camera, width, height, currentSpec);
+        camera.position.copy(initialGoal.position);
+        camera.lookAt(0, 0, 0);
         cameraRef.current = camera;
 
         let renderer: THREE.WebGLRenderer;
@@ -397,124 +308,80 @@ export function ThreeDishStage({
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = dishRef.current.viewer.exposure;
-        renderer.shadowMap.enabled = initialTier.shadows;
-        renderer.shadowMap.autoUpdate = false;
-        renderer.shadowMap.type = THREE.PCFShadowMap;
+        renderer.shadowMap.enabled = false;
         renderer.setPixelRatio(initialTier.maxPixelRatio);
         renderer.setSize(width, height, false);
         renderer.domElement.style.width = "100%";
         renderer.domElement.style.height = "100%";
         renderer.domElement.style.display = "block";
-        renderer.domElement.style.willChange = "transform";
         renderer.domElement.setAttribute("aria-hidden", "true");
 
         container.appendChild(renderer.domElement);
         rendererRef.current = renderer;
 
-        // Hospitality PMREM reflection map (skipped cleanly on low tier)
+        // Neutral studio PMREM reflection map (built once)
         if (initialTier.pmrem) {
             const pmrem = new THREE.PMREMGenerator(renderer);
-            const envScene = createTableEnvScene(currentSpec);
+            const envScene = createStudioEnvScene();
             const pmremRT = pmrem.fromScene(envScene, 0.04);
             scene.environment = pmremRT.texture;
+            scene.environmentIntensity = initialTier.envMapIntensity;
             envRTTextureRef.current = pmremRT.texture;
             envRTRef.current = pmremRT;
             disposeObject3D(envScene);
             pmrem.dispose();
         }
 
-        const hemiLight = new THREE.HemisphereLight(
-            currentSpec.hemiSkyColor,
-            currentSpec.hemiGroundColor,
-            0.56
-        );
+        // Balanced 3-point culinary studio lighting
+        const hemiLight = new THREE.HemisphereLight(0xfffaf2, 0xd8cfc2, 0.72);
         scene.add(hemiLight);
-        hemiLightRef.current = hemiLight;
 
-        // Warm dining pendant/candle key light from upper-left matching both photographs
-        const keyLight = new THREE.DirectionalLight(currentSpec.keyColor, 1.34);
-        keyLight.position.set(-1.15, 2.25, 1.0);
-        if (initialTier.shadows) {
-            keyLight.castShadow = true;
-            keyLight.shadow.mapSize.set(512, 512);
-            keyLight.shadow.camera.near = 0.5;
-            keyLight.shadow.camera.far = 6;
-            keyLight.shadow.camera.left = -0.34;
-            keyLight.shadow.camera.right = 0.34;
-            keyLight.shadow.camera.top = 0.34;
-            keyLight.shadow.camera.bottom = -0.34;
-            keyLight.shadow.bias = -0.0005;
-        }
+        const keyLight = new THREE.DirectionalLight(0xfff6e8, 1.42);
+        keyLight.position.set(-1.2, 2.4, 1.4);
         scene.add(keyLight);
-        keyLightRef.current = keyLight;
 
-        const gardenFill = new THREE.DirectionalLight(0xd2e4d6, 0.46);
-        gardenFill.position.set(-1.6, 1.0, -1.2);
-        scene.add(gardenFill);
+        const fillLight = new THREE.DirectionalLight(0xf0f4f8, 0.56);
+        fillLight.position.set(1.6, 1.2, 1.2);
+        scene.add(fillLight);
 
-        const rimLight = new THREE.DirectionalLight(currentSpec.rimColor, 0.46);
-        rimLight.position.set(1.3, 1.1, -1.4);
+        const rimLight = new THREE.DirectionalLight(0xffe9cc, 0.48);
+        rimLight.position.set(0.4, 1.3, -1.8);
         scene.add(rimLight);
-        rimLightRef.current = rimLight;
 
-        // Soft warm contact AO directly beneath the vessel rim
-        const shadowTex = createContactShadowTexture();
-        const blobGeo = new THREE.PlaneGeometry(0.42, 0.42);
-        const blobMat = new THREE.MeshBasicMaterial({
-            map: shadowTex ?? undefined,
-            transparent: true,
-            depthWrite: false,
-            polygonOffset: true,
-            polygonOffsetFactor: -1,
-            opacity: shadowTex ? 0.84 : 0,
-        });
-        const contactBlob = new THREE.Mesh(blobGeo, blobMat);
-        contactBlob.rotation.x = -Math.PI / 2;
-        contactBlob.position.y = 0.0001;
-        contactBlob.renderOrder = 1;
-        scene.add(contactBlob);
-        contactBlobRef.current = contactBlob;
-
-        // Transparent shadow receiver for directional cast shadow onto the tabletop
-        const shadowCatcherGeo = new THREE.PlaneGeometry(0.76, 0.76);
-        const shadowCatcherMat = new THREE.ShadowMaterial({
-            color: currentSpec.shadowColor,
-            opacity: 0.22,
-        });
-        shadowCatcherMatRef.current = shadowCatcherMat;
-        const shadowCatcher = new THREE.Mesh(shadowCatcherGeo, shadowCatcherMat);
-        shadowCatcher.rotation.x = -Math.PI / 2;
-        shadowCatcher.position.y = 0.0002;
-        shadowCatcher.renderOrder = 2;
-        shadowCatcher.receiveShadow = initialTier.shadows;
-        shadowCatcher.visible = initialTier.shadows;
-        scene.add(shadowCatcher);
-        shadowCatcherRef.current = shadowCatcher;
-
-        // OrbitControls anchored cleanly onto the dish with vertical scroll preserved
+        // OrbitControls: free 360° horizontal spin, strictly clamped to upper hemisphere
         const controls = new OrbitControls(camera, renderer.domElement);
-        controls.target.set(0, 0.04, 0);
+        controls.target.set(0, 0, 0);
         controls.enableDamping = true;
-        controls.dampingFactor = 0.16;
-        controls.rotateSpeed = 0.92;
+        controls.dampingFactor = 0.085;
+        controls.rotateSpeed = 0.88;
+        controls.zoomSpeed = 0.85;
         controls.enablePan = false;
         controls.enableZoom = inspectModeRef.current;
-        controls.minPolarAngle = Math.PI * 0.16;
-        controls.maxPolarAngle = Math.PI * 0.44;
-        controls.minDistance = 0.30;
-        controls.maxDistance = 1.25;
+        controls.minAzimuthAngle = -Infinity;
+        controls.maxAzimuthAngle = Infinity;
+        controls.minPolarAngle = Math.PI * 0.08; // Top-down plating view (~14.4 deg)
+        controls.maxPolarAngle = Math.PI * 0.42; // Side horizon stop (~75.6 deg — never below dish!)
+        controls.minDistance = 0.28;
+        controls.maxDistance = 1.45;
         controls.autoRotate = false;
         controls.update();
         controlsRef.current = controls;
 
-        renderer.domElement.style.touchAction = inspectModeRef.current ? "none" : "pan-y";
+        renderer.domElement.style.touchAction = "none";
 
         let rafId = 0;
         let rafScheduled = false;
+        let insideTick = false;
 
         const scheduleRender = () => {
             needsRenderRef.current = true;
-            if (!rafScheduled && isVisibleRef.current && !isDocHiddenRef.current && rendererRef.current) {
+            if (
+                !insideTick &&
+                !rafScheduled &&
+                isVisibleRef.current &&
+                !isDocHiddenRef.current &&
+                rendererRef.current
+            ) {
                 rafScheduled = true;
                 rafId = window.requestAnimationFrame(tick);
             }
@@ -527,12 +394,8 @@ export function ThreeDishStage({
 
         const handleControlStart = () => {
             interactingRef.current = true;
-            setHasInteracted(true);
             onInteractRef.current?.();
             controls.autoRotate = false;
-            if (resumeAutoRotateTimerRef.current) {
-                window.clearTimeout(resumeAutoRotateTimerRef.current);
-            }
             scheduleRender();
         };
 
@@ -575,7 +438,8 @@ export function ThreeDishStage({
             lastH = h;
             lastDpr = targetDpr;
 
-            applyTableAnchorViewOffset(cameraRef.current, w, h, sceneSpecRef.current);
+            cameraRef.current.aspect = w / h;
+            cameraRef.current.updateProjectionMatrix();
             rendererRef.current.setPixelRatio(targetDpr);
             rendererRef.current.setSize(w, h, false);
             scheduleRender();
@@ -587,14 +451,11 @@ export function ThreeDishStage({
             setTierConfig(updated);
             tierRef.current = updated;
             renderer.setPixelRatio(updated.maxPixelRatio);
+            renderer.setSize(lastW, lastH, false);
+            lastDpr = updated.maxPixelRatio;
 
-            if (!updated.shadows && shadowCatcherRef.current) {
-                shadowCatcherRef.current.visible = false;
-                keyLight.castShadow = false;
-                renderer.shadowMap.enabled = false;
-            }
             if (!updated.pmrem && sceneRef.current) {
-                sceneRef.current.environment = null;
+                sceneRef.current.environmentIntensity = 0;
                 activeDisplayRootRef.current?.traverse((obj) => {
                     const m = (obj as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
                     if (m && "envMapIntensity" in m) {
@@ -650,9 +511,14 @@ export function ThreeDishStage({
 
             if (!keepAlive) return;
 
+            insideTick = true;
             needsRenderRef.current = false;
             const changed = controls.update();
-            if (changed) needsRenderRef.current = true;
+            insideTick = false;
+
+            if (changed) {
+                needsRenderRef.current = true;
+            }
 
             renderer.render(scene, camera);
 
@@ -669,10 +535,11 @@ export function ThreeDishStage({
             );
 
             if (
-                needsRenderRef.current ||
-                controls.autoRotate ||
-                interactingRef.current ||
-                tweeningRef.current
+                !rafScheduled &&
+                (needsRenderRef.current ||
+                    controls.autoRotate ||
+                    interactingRef.current ||
+                    tweeningRef.current)
             ) {
                 rafScheduled = true;
                 rafId = window.requestAnimationFrame(tick);
@@ -681,13 +548,11 @@ export function ThreeDishStage({
         scheduleRender();
 
         return () => {
-            const resumeTimer = resumeAutoRotateTimerRef.current;
             window.cancelAnimationFrame(rafId);
             rafScheduled = false;
+            insideTick = false;
+            tweeningRef.current = false;
             scheduleRenderRef.current = () => {};
-            if (resumeTimer) {
-                window.clearTimeout(resumeTimer);
-            }
             resizeObserver.disconnect();
             io.disconnect();
             document.removeEventListener("visibilitychange", onVisChange);
@@ -700,23 +565,18 @@ export function ThreeDishStage({
 
             gsap.killTweensOf(camera.position);
             if (activeDisplayRootRef.current) {
-                gsap.killTweensOf(activeDisplayRootRef.current.scale);
                 gsap.killTweensOf(activeDisplayRootRef.current.rotation);
                 scene.remove(activeDisplayRootRef.current);
                 disposeObject3D(activeDisplayRootRef.current, envRTTextureRef.current);
                 activeDisplayRootRef.current = null;
             }
 
-            blobGeo.dispose();
-            blobMat.dispose();
-            shadowTex?.dispose();
-            shadowCatcherGeo.dispose();
-            shadowCatcherMat.dispose();
             envRTRef.current?.dispose();
             envRTRef.current = null;
             envRTTextureRef.current = null;
 
             controls.dispose();
+            renderer.renderLists.dispose();
             renderer.dispose();
             if (renderer.domElement.parentNode === container) {
                 container.removeChild(renderer.domElement);
@@ -727,77 +587,15 @@ export function ThreeDishStage({
             sceneRef.current = null;
             cameraRef.current = null;
             controlsRef.current = null;
-            hemiLightRef.current = null;
-            keyLightRef.current = null;
-            rimLightRef.current = null;
-            shadowCatcherMatRef.current = null;
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    // Re-align camera viewOffset & table lighting when tableScene changes (e.g. Walnut vs Garden on /product)
-    useEffect(() => {
-        const container = containerRef.current;
-        const camera = cameraRef.current;
-        const controls = controlsRef.current;
-        const renderer = rendererRef.current;
-        const scene = sceneRef.current;
-        if (!container || !camera || !controls || !renderer || !scene) return;
-
-        const width = container.clientWidth;
-        const height = container.clientHeight;
-        if (width <= 0 || height <= 0) return;
-
-        if (hemiLightRef.current) {
-            hemiLightRef.current.color.setHex(sceneSpec.hemiSkyColor);
-            hemiLightRef.current.groundColor.setHex(sceneSpec.hemiGroundColor);
-        }
-        if (keyLightRef.current) {
-            keyLightRef.current.color.setHex(sceneSpec.keyColor);
-        }
-        if (rimLightRef.current) {
-            rimLightRef.current.color.setHex(sceneSpec.rimColor);
-        }
-        if (shadowCatcherMatRef.current) {
-            shadowCatcherMatRef.current.color.setHex(sceneSpec.shadowColor);
-        }
-
-        if (tierRef.current.pmrem) {
-            const pmrem = new THREE.PMREMGenerator(renderer);
-            const envScene = createTableEnvScene(sceneSpec);
-            const nextRT = pmrem.fromScene(envScene, 0.04);
-            scene.environment = nextRT.texture;
-            envRTTextureRef.current = nextRT.texture;
-            envRTRef.current?.dispose();
-            envRTRef.current = nextRT;
-            disposeObject3D(envScene);
-            pmrem.dispose();
-        }
-
-        const { radius, targetY } = activeOrbitMetaRef.current;
-        const activeOrbit =
-            variant === "hero" && dishRef.current.heroOrbit
-                ? dishRef.current.heroOrbit
-                : dishRef.current.viewer.cameraOrbit;
-        const parts = activeOrbit.trim().split(/\s+/);
-        const tunedOrbit = `${parts[0] || "20deg"} ${sceneSpec.polarDeg}deg ${parts[2] || "130%"}`;
-        const goalPos = parseCameraGoal(tunedOrbit, radius, targetY, STAGE_FOV_DEG);
-        camera.position.copy(goalPos);
-        controls.target.set(0, targetY, 0);
-        controls.update();
-        applyTableAnchorViewOffset(camera, width, height, sceneSpec);
-        renderer.shadowMap.needsUpdate = true;
-        scheduleRenderRef.current();
-    }, [sceneSpec, variant]);
-
-    // Sync inspectMode & pinch touchAction dynamically
+    // Sync inspectMode (pinch/scroll zoom) dynamically
     useEffect(() => {
         if (!controlsRef.current) return;
         controlsRef.current.enableZoom = inspectMode;
         controlsRef.current.autoRotate = false;
-        if (rendererRef.current) {
-            rendererRef.current.domElement.style.touchAction = inspectMode ? "none" : "pan-y";
-        }
         scheduleRenderRef.current();
     }, [inspectMode, prefersReducedMotion]);
 
@@ -821,8 +619,7 @@ export function ThreeDishStage({
         const { gltfLoader } = getSharedLoaders(renderer);
         const rawOrbit =
             variant === "hero" && dish.heroOrbit ? dish.heroOrbit : dish.viewer.cameraOrbit;
-        const maxCircumradius =
-            variant === "hero" ? dish.heroRadius ?? 0.145 : Math.min(dish.heroRadius ?? 0.155, 0.168);
+        const maxCircumradius = variant === "hero" ? 0.162 : 0.168;
 
         const runLoad = async (urlToLoad: string, allowFallback: boolean) => {
             const attemptCtrl = new AbortController();
@@ -848,11 +645,11 @@ export function ThreeDishStage({
                     return;
                 }
 
-                // Cleanly remove & dispose outgoing model
+                // Cleanly remove & dispose outgoing model and cancel any interrupted tweens
                 gsap.killTweensOf(camera.position);
+                tweeningRef.current = false;
                 if (activeDisplayRootRef.current) {
                     const outgoing = activeDisplayRootRef.current;
-                    gsap.killTweensOf(outgoing.scale);
                     gsap.killTweensOf(outgoing.rotation);
                     sceneRef.current.remove(outgoing);
                     disposeObject3D(outgoing, envRTTextureRef.current);
@@ -860,15 +657,12 @@ export function ThreeDishStage({
                 }
 
                 const prepared = prepareDishGroups(gltf.scene, maxCircumradius);
-                activeOrbitMetaRef.current = {
-                    radius: prepared.boundingRadius,
-                    targetY: prepared.targetY,
-                };
+                activeOrbitMetaRef.current = { radius: prepared.boundingRadius };
 
                 prepared.metricRoot.traverse((obj) => {
                     const mesh = obj as THREE.Mesh;
                     if (!mesh.isMesh) return;
-                    mesh.castShadow = tierRef.current.shadows;
+                    mesh.castShadow = false;
                     mesh.receiveShadow = false;
                     const mats = Array.isArray(mesh.material)
                         ? mesh.material
@@ -876,6 +670,7 @@ export function ThreeDishStage({
                           ? [mesh.material]
                           : [];
                     for (const mat of mats) {
+                        mat.side = THREE.DoubleSide;
                         if ("envMapIntensity" in mat) {
                             (mat as THREE.MeshStandardMaterial).envMapIntensity =
                                 tierRef.current.envMapIntensity;
@@ -883,44 +678,27 @@ export function ThreeDishStage({
                     }
                 });
 
-                // Size contact shadow footprint to match dish vessel base cleanly
-                if (contactBlobRef.current) {
-                    contactBlobRef.current.scale.set(
-                        prepared.footprintX / 0.42,
-                        prepared.footprintZ / 0.42,
-                        1
-                    );
-                }
-
                 sceneRef.current.add(prepared.displayRoot);
                 activeDisplayRootRef.current = prepared.displayRoot;
 
-                const parts = rawOrbit.trim().split(/\s+/);
-                const tunedOrbit = `${parts[0] || "20deg"} ${sceneSpecRef.current.polarDeg}deg ${parts[2] || "130%"}`;
-                const goalPos = parseCameraGoal(
-                    tunedOrbit,
-                    prepared.boundingRadius,
-                    prepared.targetY,
-                    STAGE_FOV_DEG
-                );
+                const aspect = Math.max(container.clientWidth, 1) / Math.max(container.clientHeight, 1);
+                const goal = parseCameraGoal(rawOrbit, prepared.boundingRadius, aspect, STAGE_FOV_DEG);
+                camera.aspect = aspect;
+                camera.clearViewOffset();
+                camera.updateProjectionMatrix();
+                camera.position.copy(goal.position);
 
-                // Seat camera and ground projection onto the placemat immediately (never sink/float)
-                camera.position.copy(goalPos);
-                controls.target.set(0, prepared.targetY, 0);
+                controls.target.set(0, 0, 0);
+                controls.minDistance = Math.max(prepared.boundingRadius * 1.35, 0.24);
+                controls.maxDistance = Math.max(goal.fitDistance * 1.85, 1.35);
                 controls.update();
-                applyTableAnchorViewOffset(
-                    camera,
-                    container.clientWidth,
-                    container.clientHeight,
-                    sceneSpecRef.current
-                );
 
                 if (!reducedMotionRef.current) {
                     prepared.displayRoot.rotation.y = -0.18;
                     tweeningRef.current = true;
                     gsap.to(prepared.displayRoot.rotation, {
                         y: 0,
-                        duration: 0.48,
+                        duration: 0.45,
                         ease: "power3.out",
                         onUpdate: () => scheduleRenderRef.current(),
                         onComplete: () => {
@@ -932,8 +710,6 @@ export function ThreeDishStage({
 
                 if (rendererRef.current) {
                     rendererRef.current.toneMappingExposure = dish.viewer.exposure;
-                    rendererRef.current.shadowMap.needsUpdate = true;
-                    // Paint ready WebGL frame synchronously before fading out loading overlay
                     rendererRef.current.render(sceneRef.current, camera);
                     mark3DInitSuccess();
                 }
@@ -951,12 +727,12 @@ export function ThreeDishStage({
                 }
                 if (activeDisplayRootRef.current && sceneRef.current) {
                     const outgoing = activeDisplayRootRef.current;
-                    gsap.killTweensOf(outgoing.scale);
                     gsap.killTweensOf(outgoing.rotation);
                     sceneRef.current.remove(outgoing);
                     disposeObject3D(outgoing, envRTTextureRef.current);
                     activeDisplayRootRef.current = null;
                 }
+                tweeningRef.current = false;
                 clear3DInitSentinel();
                 updateStatus("error");
             }
@@ -967,6 +743,7 @@ export function ThreeDishStage({
         return () => {
             abortControllerRef.current?.abort();
             gsap.killTweensOf(camera.position);
+            tweeningRef.current = false;
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [dish.id, dish.modelUrl, retryNonce, webglOk, contextLost, variant]);
@@ -977,33 +754,31 @@ export function ThreeDishStage({
         const container = containerRef.current;
         if (!camera || !controls || !container) return;
 
-        const { radius, targetY } = activeOrbitMetaRef.current;
+        const { radius } = activeOrbitMetaRef.current;
         const rawOrbit =
             variant === "hero" && dish.heroOrbit ? dish.heroOrbit : dish.viewer.cameraOrbit;
-        const parts = rawOrbit.trim().split(/\s+/);
-        const tunedOrbit = `${parts[0] || "20deg"} ${sceneSpec.polarDeg}deg ${parts[2] || "130%"}`;
-        const goalPos = parseCameraGoal(tunedOrbit, radius, targetY, STAGE_FOV_DEG);
+        const aspect = Math.max(container.clientWidth, 1) / Math.max(container.clientHeight, 1);
+        const goal = parseCameraGoal(rawOrbit, radius, aspect, STAGE_FOV_DEG);
 
         if (prefersReducedMotion) {
-            camera.position.copy(goalPos);
-            controls.target.set(0, targetY, 0);
+            camera.position.copy(goal.position);
+            controls.target.set(0, 0, 0);
             controls.update();
-            applyTableAnchorViewOffset(camera, container.clientWidth, container.clientHeight, sceneSpec);
             scheduleRenderRef.current();
             return;
         }
 
+        gsap.killTweensOf(camera.position);
         tweeningRef.current = true;
         gsap.to(camera.position, {
-            x: goalPos.x,
-            y: goalPos.y,
-            z: goalPos.z,
-            duration: 0.55,
+            x: goal.position.x,
+            y: goal.position.y,
+            z: goal.position.z,
+            duration: 0.5,
             ease: "power2.out",
             onUpdate: () => {
-                controls.target.set(0, targetY, 0);
+                controls.target.set(0, 0, 0);
                 controls.update();
-                applyTableAnchorViewOffset(camera, container.clientWidth, container.clientHeight, sceneSpec);
                 scheduleRenderRef.current();
             },
             onComplete: () => {
@@ -1024,23 +799,17 @@ export function ThreeDishStage({
     };
 
     return (
-        <div
-            data-tier={tierConfig.tier}
-            data-scene={tableScene}
-            className="relative w-full h-full select-none"
-        >
-            {/* Persistent Transparent WebGL Canvas */}
+        <div data-tier={tierConfig.tier} className="relative w-full h-full select-none">
+            {/* Transparent WebGL Canvas */}
             <div
                 ref={containerRef}
                 className={cn(
                     "relative z-10 w-full h-full transition-opacity duration-300",
-                    status === "ready" && !contextLost && webglOk
-                        ? "opacity-100"
-                        : "opacity-0"
+                    status === "ready" && !contextLost && webglOk ? "opacity-100" : "opacity-0"
                 )}
             />
 
-            {/* Branded PlateSight Loading Glass Card over the visible restaurant table */}
+            {/* Branded PlateSight Loading Glass Card */}
             {status === "loading" && webglOk && !contextLost && (
                 <div
                     role="progressbar"
@@ -1050,7 +819,7 @@ export function ThreeDishStage({
                     aria-valuenow={progress !== null ? progress : undefined}
                     className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center p-4"
                 >
-                    <div className="w-full max-w-[272px] rounded-2xl bg-[#F6F2EB]/90 backdrop-blur-md border border-[#1C241E]/15 px-5 py-4 shadow-[0_22px_50px_-14px_rgba(24,32,27,0.34)] flex flex-col items-center text-center gap-2.5">
+                    <div className="w-full max-w-[272px] rounded-2xl bg-[#F6F2EB]/90 backdrop-blur-md border border-[#1C241E]/15 px-5 py-4 shadow-[0_22px_50px_-14px_rgba(24,32,27,0.22)] flex flex-col items-center text-center gap-2.5">
                         <div className="inline-flex items-center gap-2">
                             <BrandMark tone="dark" className="h-6 w-[32px] shrink-0" />
                             <span className="text-[11px] font-medium text-[#8A612B]">
@@ -1081,13 +850,10 @@ export function ThreeDishStage({
                 </div>
             )}
 
-            {/* Friendly Error State keeping background visible + Retry */}
+            {/* Friendly Error State + Retry */}
             {(status === "error" || !webglOk || contextLost) && (
-                <div
-                    role="alert"
-                    className="absolute inset-0 z-20 flex items-center justify-center p-4"
-                >
-                    <div className="w-full max-w-[292px] rounded-2xl bg-[#F6F2EB]/95 backdrop-blur-md border border-[#1C241E]/15 px-5 py-4 shadow-[0_22px_50px_-14px_rgba(24,32,27,0.34)] flex flex-col items-center text-center gap-3">
+                <div role="alert" className="absolute inset-0 z-20 flex items-center justify-center p-4">
+                    <div className="w-full max-w-[292px] rounded-2xl bg-[#F6F2EB]/95 backdrop-blur-md border border-[#1C241E]/15 px-5 py-4 shadow-[0_22px_50px_-14px_rgba(24,32,27,0.25)] flex flex-col items-center text-center gap-3">
                         <div className="flex items-center gap-2 text-[#8A612B]">
                             <BrandMark tone="dark" className="h-5 w-[26px] shrink-0" />
                             <AlertCircle className="h-4 w-4" aria-hidden="true" />
@@ -1118,46 +884,23 @@ export function ThreeDishStage({
                 </div>
             )}
 
-            {/* Subtle Orbit Cue & Reset Button (top-right in hero, bottom-right in product so carousel controls stay clear) */}
-            <div
-                className={cn(
-                    "absolute z-20 flex items-center gap-2 whitespace-nowrap",
-                    variant === "hero"
-                        ? "top-3.5 right-3.5 sm:top-4 sm:right-4"
-                        : "bottom-3.5 right-3.5 sm:bottom-4 sm:right-4"
-                )}
-            >
-                <span
+            {/* Clean Reset Angle Button Only */}
+            {status === "ready" && webglOk && !contextLost && (
+                <button
+                    type="button"
+                    onClick={handleResetView}
+                    aria-label="Reset 3D dish angle"
+                    title="Reset view"
                     className={cn(
-                        "px-3 py-1.5 rounded-full text-xs tabular-nums border whitespace-nowrap",
+                        "absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-20 h-10 w-10 rounded-full border flex items-center justify-center transition-colors",
                         hintTone === "light"
-                            ? "atelier-crystal-shelf text-[#1C241E]"
-                            : "bg-[#18201B]/80 border-white/15 text-[#F6F2EB]"
+                            ? "atelier-crystal-shelf text-[#1C241E] hover:bg-white"
+                            : "bg-[#18201B]/80 border-white/15 text-[#F6F2EB] hover:bg-[#1F3026]"
                     )}
                 >
-                    {inspectMode
-                        ? "Drag to orbit · Scroll or pinch to zoom"
-                        : hasInteracted
-                          ? "Drag to inspect 360°"
-                          : "Rotate 360°"}
-                </span>
-                {status === "ready" && webglOk && !contextLost && (
-                    <button
-                        type="button"
-                        onClick={handleResetView}
-                        aria-label="Reset 3D dish angle"
-                        title="Reset view"
-                        className={cn(
-                            "h-10 w-10 rounded-full border flex items-center justify-center transition-colors",
-                            hintTone === "light"
-                                ? "atelier-crystal-shelf text-[#1C241E] hover:bg-white"
-                                : "bg-[#18201B]/80 border-white/15 text-[#F6F2EB] hover:bg-[#1F3026]"
-                        )}
-                    >
-                        <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                )}
-            </div>
+                    <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                </button>
+            )}
         </div>
     );
 }

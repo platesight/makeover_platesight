@@ -7,9 +7,8 @@ import dynamic from "next/dynamic";
 import type { Group } from "three";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Box, Smartphone } from "lucide-react";
 import { EXTENDED_DEMO_DISHES, getDishBySlug, type DishSpec } from "@/lib/dishes";
-import { TABLE_SCENES, type TableSceneId } from "@/lib/table-scenes";
-import { isIOS, isInAppBrowser, isMobileDevice } from "@/lib/device";
-import { launchNativeAr, prepareUsdzForDish } from "@/lib/ar-launch";
+import { isIOSSafari, isInAppBrowser, isMobileDevice } from "@/lib/device";
+import { launchNativeAr, prepareUsdzForDish, type ArModalRequest } from "@/lib/ar-launch";
 import type { ViewerStatus } from "@/components/3d/three-dish-stage";
 import { SectionMotion } from "@/lib/gsap-motion";
 import { cn } from "@/lib/utils";
@@ -19,7 +18,7 @@ const ThreeDishStage = dynamic(
     {
         ssr: false,
         loading: () => (
-            <div className="w-full h-[300px] sm:h-[380px] lg:h-[440px] flex items-center justify-center">
+            <div className="w-full h-[280px] sm:h-[360px] lg:h-[420px] flex items-center justify-center">
                 <span className="px-3.5 py-1.5 rounded-full atelier-crystal-shelf text-xs font-medium text-[#1C241E]">
                     Preparing 3D dish stage…
                 </span>
@@ -42,10 +41,10 @@ const subscribeReducedMotion = (cb: () => void) => {
 
 export function ProductShowcase() {
     const [manualDish, setManualDish] = useState<DishSpec | null>(null);
-    const [tableScene, setTableScene] = useState<TableSceneId>("walnut");
     const [viewerStatus, setViewerStatus] = useState<ViewerStatus>("loading");
     const [inspectMode, setInspectMode] = useState(false);
-    const [qrModalMode, setQrModalMode] = useState<"desktop-qr" | "in-app-browser" | null>(null);
+    const [arModal, setArModal] = useState<ArModalRequest | null>(null);
+    const [bannerDismissed, setBannerDismissed] = useState(false);
 
     const mobile = useSyncExternalStore(subscribeNoop, isMobileDevice, () => false);
     const inAppBrowser = useSyncExternalStore(subscribeNoop, isInAppBrowser, () => false);
@@ -59,26 +58,29 @@ export function ProductShowcase() {
         () => new URLSearchParams(window.location.search).get("dish"),
         () => null
     );
-    const arPromptBanner = useSyncExternalStore(
+    const urlArParam = useSyncExternalStore(
         subscribeNoop,
         () => new URLSearchParams(window.location.search).get("ar") === "1",
         () => false
     );
+    const urlFallbackParam = useSyncExternalStore(
+        subscribeNoop,
+        () => new URLSearchParams(window.location.search).get("ar_fallback") === "1",
+        () => false
+    );
 
     const selectedDish = manualDish ?? (urlDishParam ? getDishBySlug(urlDishParam) : EXTENDED_DEMO_DISHES[0]);
+    const arPromptBanner = urlArParam && !bannerDismissed;
+    const showFallbackNotice = urlFallbackParam && !bannerDismissed;
 
     const dishButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
     const metricGroupRef = useRef<Group | null>(null);
     const activeModelUrlRef = useRef<string>(EXTENDED_DEMO_DISHES[0].modelUrl);
-    const usdzWarmTimerRef = useRef<number | null>(null);
+    const activeDishIdRef = useRef<string>(selectedDish.id);
 
     useEffect(() => {
-        return () => {
-            if (usdzWarmTimerRef.current) {
-                window.clearTimeout(usdzWarmTimerRef.current);
-            }
-        };
-    }, []);
+        activeDishIdRef.current = selectedDish.id;
+    }, [selectedDish.id]);
 
     const handleStatusChange = useCallback((next: ViewerStatus, activeUrl?: string) => {
         setViewerStatus(next);
@@ -89,16 +91,12 @@ export function ProductShowcase() {
 
     const handleModelReady = useCallback(
         (metricGroup: Group, activeUrl: string) => {
+            if (selectedDish.id !== activeDishIdRef.current) return;
             metricGroupRef.current = metricGroup;
             activeModelUrlRef.current = activeUrl;
 
-            if (usdzWarmTimerRef.current) {
-                window.clearTimeout(usdzWarmTimerRef.current);
-            }
-            if (isIOS()) {
-                usdzWarmTimerRef.current = window.setTimeout(() => {
-                    prepareUsdzForDish(selectedDish, metricGroup).catch(() => undefined);
-                }, 120);
+            if (isIOSSafari()) {
+                void prepareUsdzForDish(selectedDish, metricGroup);
             }
         },
         [selectedDish]
@@ -110,12 +108,14 @@ export function ProductShowcase() {
         setManualDish(dish);
         setViewerStatus("loading");
         setInspectMode(false);
+        setBannerDismissed(true);
         metricGroupRef.current = null;
         activeModelUrlRef.current = dish.modelUrl;
 
         const url = new URL(window.location.href);
         url.searchParams.set("dish", dish.slug);
         url.searchParams.delete("ar");
+        url.searchParams.delete("ar_fallback");
         window.history.replaceState({}, "", url.toString());
     }, []);
 
@@ -144,57 +144,65 @@ export function ProductShowcase() {
     };
 
     const handleLaunchAr = () => {
-        launchNativeAr({
+        setBannerDismissed(true);
+        void launchNativeAr({
             dish: selectedDish,
             activeModelUrl: activeModelUrlRef.current,
             metricSceneGroup: metricGroupRef.current,
             targetPath: "/product",
-            onOpenQrModal: (mode) => setQrModalMode(mode),
+            onOpenModal: (req) => setArModal(req),
         });
     };
 
     return (
         <div className="bg-[#F6F2EB] text-[#1C241E]">
             {/* Top Studio Stage */}
-            <section className="pt-28 sm:pt-32 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-10 border-b border-[#1C241E]/10">
+            <section className="pt-24 sm:pt-28 pb-14 sm:pb-20 px-4 sm:px-6 lg:px-10 border-b border-[#1C241E]/10">
                 <div className="max-w-7xl mx-auto">
-                    <div className="max-w-2xl mb-10 sm:mb-12">
+                    <div className="max-w-2xl mb-6 sm:mb-8 lg:mb-10">
                         <p className="text-sm font-medium text-[#8A612B] mb-2">Interactive 3D &amp; AR studio</p>
-                        <h1 className="font-serif font-medium text-[clamp(2.3rem,4.6vw,3.9rem)] leading-[1.03] tracking-[-0.025em] text-[#1C241E] text-balance">
-                            Rotate every plated dish. Place it on the table.
+                        <h1 className="font-serif font-medium text-[clamp(2.15rem,4.4vw,3.75rem)] leading-[1.03] tracking-[-0.025em] text-[#1C241E] text-balance">
+                            Rotate every plated dish. Place it in your space.
                         </h1>
-                        <p className="mt-4 text-base sm:text-lg text-[#4E564E] leading-relaxed">
+                        <p className="mt-3 text-sm sm:text-lg text-[#4E564E] leading-relaxed">
                             Five real restaurant dishes running directly in Three.js WebGL with calibrated metric dimensions for Apple AR Quick Look on iOS and Google Scene Viewer on Android.
                         </p>
                     </div>
 
                     {arPromptBanner && (
-                        <div className="mb-8 rounded-2xl bg-[#ECE5D8] border border-[#1C241E]/15 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                        <div className="mb-6 rounded-2xl bg-[#ECE5D8] border border-[#1C241E]/15 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
                             <p className="text-sm text-[#1C241E]">
-                                Ready for table AR: tap <strong className="font-semibold">View in AR</strong> below to place{" "}
+                                Ready for AR: tap <strong className="font-semibold">View in AR</strong> below to place{" "}
                                 <span className="font-medium">{selectedDish.name}</span> on a flat surface.
                             </p>
                             <button
                                 type="button"
                                 onClick={handleLaunchAr}
-                                className="min-h-[40px] px-4 rounded-full bg-[#1F3026] text-[#F6F2EB] text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#2A3F32] transition-colors"
+                                disabled={viewerStatus !== "ready"}
+                                className="min-h-[40px] px-4 rounded-full bg-[#1F3026] text-[#F6F2EB] text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#2A3F32] disabled:opacity-60 transition-colors"
                             >
                                 <Smartphone className="h-3.5 w-3.5 text-[#DFC295]" aria-hidden="true" />
-                                <span>Launch AR now</span>
+                                <span>{viewerStatus === "ready" ? "Launch AR now" : "Preparing AR…"}</span>
                             </button>
                         </div>
                     )}
 
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-                        {/* Left column: Dish metadata + compact selector */}
-                        <div className="lg:col-span-4 space-y-6 order-2 lg:order-1">
-                            <div className="rounded-[24px] bg-[#ECE5D8] border border-[#1C241E]/12 p-6 space-y-5">
+                    {showFallbackNotice && (
+                        <div className="mb-6 rounded-2xl bg-[#ECE5D8] border border-[#8A612B]/30 px-5 py-3 text-sm text-[#1C241E]">
+                            Your Android browser could not open Google Scene Viewer directly. Inspect {selectedDish.name} in 3D below or open in Google Chrome.
+                        </div>
+                    )}
+
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+                        {/* Left column: Dish metadata + desktop ledger */}
+                        <div className="lg:col-span-4 space-y-5 order-2 lg:order-1">
+                            <div className="rounded-[24px] bg-[#ECE5D8] border border-[#1C241E]/[0.12] p-5 sm:p-6 space-y-4">
                                 <div className="flex items-start justify-between gap-4">
                                     <div>
                                         <p className="text-xs font-medium text-[#8A612B] mb-1">
                                             {selectedDish.category}
                                         </p>
-                                        <h2 className="font-serif font-medium text-2xl sm:text-[1.8rem] leading-tight text-[#1C241E]">
+                                        <h2 className="font-serif font-medium text-2xl sm:text-[1.75rem] leading-tight text-[#1C241E]">
                                             {selectedDish.name}
                                         </h2>
                                     </div>
@@ -208,7 +216,7 @@ export function ProductShowcase() {
                                     {selectedDish.description}
                                 </p>
 
-                                <div className="grid grid-cols-2 gap-3 pt-1 border-t border-[#1C241E]/10 text-xs">
+                                <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#1C241E]/10 text-xs">
                                     <div>
                                         <span className="block text-[#4E564E]">Portion scale</span>
                                         <span className="font-medium text-[#1C241E]">{selectedDish.portionNote}</span>
@@ -221,45 +229,13 @@ export function ProductShowcase() {
                                         </span>
                                     </div>
                                 </div>
-
-                                <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                                    <button
-                                        type="button"
-                                        onClick={handleLaunchAr}
-                                        className="min-h-[46px] flex-1 px-5 rounded-full bg-[#1F3026] text-[#F6F2EB] text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#2A3F32] transition-colors"
-                                    >
-                                        <Smartphone className="h-4 w-4 text-[#DFC295]" aria-hidden="true" />
-                                        <span>
-                                            {inAppBrowser
-                                                ? "Open AR link"
-                                                : mobile
-                                                ? "View on table (AR)"
-                                                : "View in AR"}
-                                        </span>
-                                    </button>
-
-                                    <button
-                                        type="button"
-                                        onClick={() => setInspectMode((v) => !v)}
-                                        aria-pressed={inspectMode}
-                                        className={cn(
-                                            "min-h-[46px] px-4 rounded-full text-sm font-medium inline-flex items-center gap-1.5 border transition-colors",
-                                            inspectMode
-                                                ? "bg-[#1C241E] text-[#F6F2EB] border-[#1C241E]"
-                                                : "bg-[#F6F2EB] text-[#1C241E] border-[#1C241E]/18 hover:border-[#1C241E]/40"
-                                        )}
-                                    >
-                                        <Box className="h-4 w-4" aria-hidden="true" />
-                                        <span>{inspectMode ? "Unlock drag" : "3D Zoom"}</span>
-                                    </button>
-                                </div>
                             </div>
 
-                            {/* Selectable dish ledger */}
+                            {/* Desktop & Large Screen Dish Ledger */}
                             <div
                                 role="listbox"
                                 aria-label="Select sample 3D menu dish"
-                                className="rounded-[24px] bg-[#ECE5D8]/60 border border-[#1C241E]/10 p-2 divide-y divide-[#1C241E]/8"
+                                className="rounded-[24px] bg-[#ECE5D8]/60 border border-[#1C241E]/10 p-2 divide-y divide-[#1C241E]/[0.08]"
                             >
                                 {EXTENDED_DEMO_DISHES.map((dish, idx) => {
                                     const active = dish.id === selectedDish.id;
@@ -275,9 +251,9 @@ export function ProductShowcase() {
                                             onClick={() => selectDish(dish)}
                                             onKeyDown={(e) => handleDishKeyDown(e, idx)}
                                             className={cn(
-                                                "w-full min-h-[54px] px-3.5 py-2.5 flex items-center justify-between gap-3 text-left transition-colors first:rounded-t-2xl last:rounded-b-2xl",
+                                                "w-full min-h-[52px] px-3.5 py-2 flex items-center justify-between gap-3 text-left transition-colors first:rounded-t-2xl last:rounded-b-2xl",
                                                 active
-                                                    ? "bg-[#F6F2EB] text-[#1C241E] font-medium shadow-xs"
+                                                    ? "bg-[#F6F2EB] text-[#1C241E] font-medium shadow-sm"
                                                     : "text-[#4E564E] hover:text-[#1C241E] hover:bg-[#F6F2EB]/60"
                                             )}
                                         >
@@ -306,78 +282,30 @@ export function ProductShowcase() {
                             </div>
                         </div>
 
-                        {/* Right column: Empty-table restaurant photography + aligned Three.js stage */}
-                        <div className="lg:col-span-8 order-1 lg:order-2">
+                        {/* Right column: Studio 3D Stage + Docked View in 3D & View in AR */}
+                        <div className="lg:col-span-8 order-1 lg:order-2 flex flex-col gap-3">
                             <div className="atelier-portal-frame relative rounded-[28px] overflow-hidden flex flex-col bg-[#ECE5D8]">
-                                <div className="relative w-full min-h-[300px] sm:min-h-[390px] lg:aspect-[16/10] overflow-hidden bg-[#221912]">
+                                <div className="relative w-full aspect-[4/3] sm:aspect-[16/11] lg:aspect-[16/10] min-h-[260px] overflow-hidden bg-[#1D1712]">
                                     <Image
-                                        src={TABLE_SCENES[tableScene].imageSrc}
-                                        alt={TABLE_SCENES[tableScene].imageAlt}
+                                        key={selectedDish.backgroundUrl}
+                                        src={selectedDish.backgroundUrl}
+                                        alt={selectedDish.backgroundAlt}
                                         fill
                                         priority
                                         sizes="(max-width: 1024px) 100vw, 66vw"
-                                        className="object-cover pointer-events-none"
-                                        style={{
-                                            objectPosition: `${TABLE_SCENES[tableScene].objectPositionX * 100}% ${TABLE_SCENES[tableScene].objectPositionY * 100}%`,
-                                        }}
+                                        className="object-cover blur-[2.5px] scale-[1.03] transition-opacity duration-300 pointer-events-none"
+                                    />
+                                    <div
+                                        aria-hidden="true"
+                                        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_78%_74%_at_50%_48%,rgba(20,16,12,0.10)_0%,rgba(20,16,12,0.44)_100%)]"
                                     />
 
-                                    {/* Top overlay bar: alternative dining-room scene selector & carousel prev/next */}
-                                    <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-2 p-3.5 sm:p-4">
-                                        <div
-                                            role="group"
-                                            aria-label="Select restaurant table setting"
-                                            className="pointer-events-auto inline-flex items-center rounded-full p-1 atelier-crystal-shelf gap-1"
-                                        >
-                                            {(Object.keys(TABLE_SCENES) as TableSceneId[]).map((id) => {
-                                                const active = tableScene === id;
-                                                return (
-                                                    <button
-                                                        key={id}
-                                                        type="button"
-                                                        aria-pressed={active}
-                                                        onClick={() => setTableScene(id)}
-                                                        className={cn(
-                                                            "min-h-[34px] px-3 rounded-full text-xs font-medium transition-colors whitespace-nowrap",
-                                                            active
-                                                                ? "bg-[#1F3026] text-[#F6F2EB]"
-                                                                : "text-[#1C241E] hover:bg-white/70"
-                                                        )}
-                                                    >
-                                                        {TABLE_SCENES[id].shortLabel}
-                                                    </button>
-                                                );
-                                            })}
-                                        </div>
-
-                                        <div className="pointer-events-auto flex items-center gap-1.5">
-                                            <button
-                                                type="button"
-                                                onClick={() => stepDish(-1)}
-                                                aria-label="Previous sample dish"
-                                                className="h-10 w-10 rounded-full atelier-crystal-shelf text-[#1C241E] inline-flex items-center justify-center hover:bg-white transition-colors"
-                                            >
-                                                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                                            </button>
-                                            <button
-                                                type="button"
-                                                onClick={() => stepDish(1)}
-                                                aria-label="Next sample dish"
-                                                className="h-10 w-10 rounded-full atelier-crystal-shelf text-[#1C241E] inline-flex items-center justify-center hover:bg-white transition-colors"
-                                            >
-                                                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                                            </button>
-                                        </div>
-                                    </div>
-
-                                    {/* Live Three.js dish aligned pixel-exact to the placemat */}
-                                    <div className="absolute inset-0 z-10">
+                                    <div className="relative z-10 w-full h-full">
                                         <ThreeDishStage
                                             dish={selectedDish}
                                             inspectMode={inspectMode}
                                             prefersReducedMotion={prefersReducedMotion}
                                             variant="product"
-                                            tableScene={tableScene}
                                             hintTone="light"
                                             onStatusChange={handleStatusChange}
                                             onModelReady={handleModelReady}
@@ -385,21 +313,109 @@ export function ProductShowcase() {
                                     </div>
                                 </div>
 
-                                {/* Docked bottom bar cleanly below the table surface */}
-                                <div className="atelier-crystal-shelf relative z-20 px-4 py-3 sm:px-5 border-t border-[#1C241E]/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#1C241E]">
-                                    <span className="font-medium text-[#4E564E]">
-                                        {viewerStatus === "ready"
-                                            ? "Drag to orbit · 1:1 metric AR"
-                                            : viewerStatus === "loading"
-                                            ? "Preparing 3D view…"
-                                            : "3D viewer error"}
-                                    </span>
-                                    <div className="inline-flex items-center gap-2">
-                                        <span className="font-medium">{selectedDish.shortName}</span>
-                                        <span aria-hidden="true" className="text-[#4E564E]">·</span>
-                                        <span className="text-[#4E564E]">{selectedDish.portionNote}</span>
+                                {/* Docked Action & Carousel Shelf */}
+                                <div className="atelier-crystal-shelf relative z-20 px-4 py-3.5 sm:px-5 sm:py-4 border-t border-[#1C241E]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <div className="flex items-center justify-between sm:justify-start gap-3">
+                                        <div className="flex items-center gap-1.5">
+                                            <button
+                                                type="button"
+                                                onClick={() => stepDish(-1)}
+                                                aria-label="Previous sample dish"
+                                                className="h-9 w-9 rounded-full border border-[#1C241E]/15 bg-white/80 text-[#1C241E] inline-flex items-center justify-center hover:bg-white transition-colors"
+                                            >
+                                                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => stepDish(1)}
+                                                aria-label="Next sample dish"
+                                                className="h-9 w-9 rounded-full border border-[#1C241E]/15 bg-white/80 text-[#1C241E] inline-flex items-center justify-center hover:bg-white transition-colors"
+                                            >
+                                                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                                            </button>
+                                        </div>
+
+                                        <div className="min-w-0 text-xs text-[#1C241E]">
+                                            <span className="font-medium">{selectedDish.shortName}</span>
+                                            <span aria-hidden="true" className="mx-1.5 text-[#4E564E]">·</span>
+                                            <span className="text-[#4E564E]">{selectedDish.portionNote}</span>
+                                        </div>
+                                    </div>
+
+                                    <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5 w-full sm:w-auto shrink-0">
+                                        <button
+                                            type="button"
+                                            onClick={() => setInspectMode((v) => !v)}
+                                            aria-pressed={inspectMode}
+                                            className={cn(
+                                                "min-h-[46px] px-4 sm:px-5 rounded-full border text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap",
+                                                inspectMode
+                                                    ? "bg-[#1C241E] border-[#1C241E] text-[#F6F2EB]"
+                                                    : "bg-white/85 border-[#1C241E]/[0.18] text-[#1C241E] hover:bg-white"
+                                            )}
+                                        >
+                                            <Box
+                                                className={cn(
+                                                    "h-4 w-4",
+                                                    inspectMode ? "text-[#DFC295]" : "text-[#8A612B]"
+                                                )}
+                                                aria-hidden="true"
+                                            />
+                                            <span>View in 3D</span>
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            onClick={handleLaunchAr}
+                                            disabled={mobile && viewerStatus === "loading"}
+                                            className="min-h-[46px] px-4 sm:px-5 rounded-full bg-[#1F3026] hover:bg-[#2A3F32] disabled:opacity-60 text-[#F6F2EB] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
+                                        >
+                                            <Smartphone className="h-4 w-4 text-[#DFC295]" aria-hidden="true" />
+                                            <span>
+                                                {mobile && !inAppBrowser && viewerStatus === "loading"
+                                                    ? "Preparing…"
+                                                    : "View in AR"}
+                                            </span>
+                                        </button>
                                     </div>
                                 </div>
+                            </div>
+
+                            {/* Compact Mobile & Tablet Quick Dish Switcher directly below stage */}
+                            <div
+                                role="region"
+                                aria-label="Quick dish switcher"
+                                className="lg:hidden flex items-center gap-2 overflow-x-auto no-scrollbar py-1"
+                            >
+                                {EXTENDED_DEMO_DISHES.map((dish) => {
+                                    const active = dish.id === selectedDish.id;
+                                    return (
+                                        <button
+                                            key={dish.id}
+                                            type="button"
+                                            aria-pressed={active}
+                                            onClick={() => selectDish(dish)}
+                                            className={cn(
+                                                "shrink-0 min-h-[44px] pl-1.5 pr-3.5 py-1.5 rounded-full border flex items-center gap-2 text-xs font-medium transition-colors",
+                                                active
+                                                    ? "bg-[#1F3026] border-[#1F3026] text-[#F6F2EB]"
+                                                    : "bg-white/80 border-[#1C241E]/[0.12] text-[#1C241E]"
+                                            )}
+                                        >
+                                            <span className="relative h-7 w-7 rounded-full overflow-hidden shrink-0">
+                                                <Image
+                                                    src={dish.posterUrl}
+                                                    alt=""
+                                                    fill
+                                                    unoptimized
+                                                    sizes="28px"
+                                                    className="object-cover"
+                                                />
+                                            </span>
+                                            <span>{dish.shortName}</span>
+                                        </button>
+                                    );
+                                })}
                             </div>
                         </div>
                     </div>
@@ -449,13 +465,14 @@ export function ProductShowcase() {
                 </SectionMotion>
             </section>
 
-            {qrModalMode !== null && (
+            {arModal !== null && (
                 <ArQrModal
                     dish={selectedDish}
                     isOpen
-                    mode={qrModalMode}
+                    mode={arModal.mode}
+                    usdzUrl={arModal.usdzUrl}
                     targetPath="/product"
-                    onClose={() => setQrModalMode(null)}
+                    onClose={() => setArModal(null)}
                 />
             )}
         </div>

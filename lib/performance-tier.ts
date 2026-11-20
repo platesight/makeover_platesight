@@ -15,16 +15,16 @@ const CRASH_SENTINEL_KEY = "platesight_3d_crash_sentinel";
 export const TIER_CONFIGS: Record<PerformanceTier, TierConfig> = {
     high: {
         tier: "high",
-        maxPixelRatio: 1.25,
+        maxPixelRatio: 1.5,
         antialias: true,
-        shadows: true,
+        shadows: false,
         pmrem: true,
-        envMapIntensity: 0.92,
+        envMapIntensity: 0.9,
         autoRotate: true,
     },
     balanced: {
         tier: "balanced",
-        maxPixelRatio: 1.35,
+        maxPixelRatio: 1.25,
         antialias: true,
         shadows: false,
         pmrem: true,

@@ -11,6 +11,8 @@ export interface DishSpec {
     fallbackModelUrl?: string;
     usdzUrl?: string;
     posterUrl: string;
+    backgroundUrl: string;
+    backgroundAlt: string;
     dimensionsCm: [number, number, number];
     viewer: {
         cameraOrbit: string;
@@ -30,15 +32,18 @@ export const DISH_CATALOG: DishSpec[] = [
         description:
             "Bronze-cut penne in slow-simmered tomato sauce, finished with fresh basil leaves in a stoneware bowl.",
         portionNote: "18 × 18 cm stoneware bowl",
-        modelUrl: "/models/pasta-hero.glb",
+        modelUrl: "/models/pasta-full-web.glb",
+        arModelUrl: "https://bucket.demo.platesight.in/pasta.glb",
         posterUrl: "/images/dishes/pasta-pomodoro.webp",
-        dimensionsCm: [18, 9, 18],
+        backgroundUrl: "/images/env/warm-bistro-interior.webp",
+        backgroundAlt: "Warm wooden bistro restaurant interior with ambient Edison lighting",
+        dimensionsCm: [24, 10, 24],
         viewer: {
-            cameraOrbit: "20deg 67deg 134%",
-            exposure: 0.86,
+            cameraOrbit: "24deg 54deg 96%",
+            exposure: 0.92,
         },
-        heroRadius: 0.142,
-        heroOrbit: "18deg 68deg 134%",
+        heroRadius: 0.165,
+        heroOrbit: "24deg 54deg 96%",
     },
     {
         id: "sushi-boat",
@@ -51,13 +56,15 @@ export const DISH_CATALOG: DishSpec[] = [
         portionNote: "46 × 16 cm carved wooden boat",
         modelUrl: "/models/sushi_boat_nigiri.glb",
         posterUrl: "/images/dishes/sushi_boat_nigiri.webp",
+        backgroundUrl: "/images/env/garden-dining-room.webp",
+        backgroundAlt: "Japanese tatami and shoji dining room looking out to daylight greenery",
         dimensionsCm: [46, 4, 16],
         viewer: {
-            cameraOrbit: "28deg 65deg 118%",
-            exposure: 0.88,
+            cameraOrbit: "30deg 54deg 94%",
+            exposure: 0.92,
         },
-        heroRadius: 0.178,
-        heroOrbit: "28deg 66deg 118%",
+        heroRadius: 0.175,
+        heroOrbit: "30deg 54deg 94%",
     },
     {
         id: "samosa",
@@ -72,13 +79,15 @@ export const DISH_CATALOG: DishSpec[] = [
         arModelUrl: "https://bucket.demo.platesight.in/samosa.glb",
         fallbackModelUrl: "https://bucket.demo.platesight.in/samosa.glb",
         posterUrl: "/images/dishes/samosa-platter.webp",
+        backgroundUrl: "/images/env/modern-dining-hall.webp",
+        backgroundAlt: "Evening restaurant dining hall with warm glowing pendant spheres",
         dimensionsCm: [17, 10, 17],
         viewer: {
-            cameraOrbit: "24deg 67deg 132%",
-            exposure: 0.86,
+            cameraOrbit: "26deg 56deg 96%",
+            exposure: 0.92,
         },
-        heroRadius: 0.138,
-        heroOrbit: "22deg 68deg 132%",
+        heroRadius: 0.162,
+        heroOrbit: "26deg 56deg 96%",
     },
     {
         id: "coolberg",
@@ -93,13 +102,15 @@ export const DISH_CATALOG: DishSpec[] = [
         arModelUrl: "https://bucket.demo.platesight.in/Coolburgbeer.glb",
         fallbackModelUrl: "https://bucket.demo.platesight.in/Coolburgbeer.glb",
         posterUrl: "/images/dishes/coolberg-brew.webp",
+        backgroundUrl: "/images/env/architectural-dining-lounge.webp",
+        backgroundAlt: "Sunlit hospitality dining lounge with garden terrace windows",
         dimensionsCm: [12, 45, 13],
         viewer: {
-            cameraOrbit: "22deg 71deg 152%",
-            exposure: 0.90,
+            cameraOrbit: "22deg 66deg 108%",
+            exposure: 0.94,
         },
-        heroRadius: 0.135,
-        heroOrbit: "20deg 71deg 152%",
+        heroRadius: 0.16,
+        heroOrbit: "22deg 66deg 108%",
     },
     {
         id: "pink-berry",
@@ -112,13 +123,15 @@ export const DISH_CATALOG: DishSpec[] = [
         portionNote: "250 ml chilled can",
         modelUrl: "/models/pinkmonstermodel_opt.glb",
         posterUrl: "/images/dishes/pinkmonster.webp",
+        backgroundUrl: "/images/backgrounds/bg-bar-lounge.webp",
+        backgroundAlt: "Warm ambient cocktail bar and backlit lounge",
         dimensionsCm: [13, 15, 13],
         viewer: {
-            cameraOrbit: "24deg 68deg 146%",
-            exposure: 0.88,
+            cameraOrbit: "24deg 62deg 104%",
+            exposure: 0.92,
         },
-        heroRadius: 0.128,
-        heroOrbit: "22deg 68deg 146%",
+        heroRadius: 0.155,
+        heroOrbit: "24deg 62deg 104%",
     },
 ];
 
