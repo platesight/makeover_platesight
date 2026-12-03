@@ -48,7 +48,15 @@ export const metadata: Metadata = {
         template: "%s | PlateSight",
     },
     description:
-        "Interactive 3D food previews and browser-based table AR menus for restaurants, cafes, and hospitality brands. Built in Pune, India.",
+        "Interactive 3D food previews and browser-based table AR menus for restaurants, cafes, and hospitality brands, alongside AI kitchen waste tracking. Built in Pune, India.",
+    keywords: [
+        "3D restaurant menu",
+        "AR menu for restaurants",
+        "WebAR menu India",
+        "interactive 3D food preview",
+        "AI food waste tracking hotel kitchen",
+        "PlateSight",
+    ],
     authors: [
         { name: "Aditya Raj", url: "https://adityaraj.platesight.in/" },
         { name: "Gandhaar Joshi", url: "https://gandhaar.platesight.in/" },
@@ -71,23 +79,23 @@ export const metadata: Metadata = {
         locale: "en_IN",
         url: SITE_URL,
         siteName: SITE_NAME,
-        title: "PlateSight | 3D & AR Menus for Restaurants",
+        title: "PlateSight | 3D & AR Menus and AI Food Waste Management",
         description:
-            "Interactive 3D food previews and browser-based table AR menus for restaurants, cafes, and hospitality brands.",
+            "Interactive 3D food previews and browser-based table AR menus for restaurants alongside AI food-waste analytics for hotels and commercial kitchens.",
         images: [
             {
                 url: DEFAULT_OG_IMAGE_PATH,
                 width: 1200,
                 height: 630,
-                alt: "PlateSight — Interactive 3D & AR Menus for Restaurants",
+                alt: "PlateSight Hospitality Technology: 3D and AR Menus and AI Food Waste Analytics",
             },
         ],
     },
     twitter: {
         card: "summary_large_image",
-        title: "PlateSight | 3D & AR Menus for Restaurants",
+        title: "PlateSight | 3D & AR Menus and AI Food Waste Management",
         description:
-            "Interactive 3D food previews and browser-based table AR menus for restaurants and hospitality brands.",
+            "Interactive 3D food previews and browser AR menus for restaurants alongside AI food-waste analytics for hotels.",
         images: [DEFAULT_OG_IMAGE_PATH],
     },
     verification,
@@ -99,7 +107,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en">
+        <html lang="en-IN">
             <body
                 className={cn(
                     plusJakarta.variable,

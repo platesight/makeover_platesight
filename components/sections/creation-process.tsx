@@ -20,7 +20,7 @@ const CREATION_STAGES = [
     {
         step: "04",
         title: "Browser & AR optimization",
-        body: "Geometry and Basis Universal KTX2 textures are compressed and verified on both iOS Safari and Android Chrome at calibrated centimetre proportions.",
+        body: "3D models and textures are compressed and verified on both iOS Safari and Android Chrome at calibrated centimetre proportions.",
     },
     {
         step: "05",

@@ -183,10 +183,28 @@ export function ForRestaurantsSection() {
                                 <ArrowUpRight className="h-3.5 w-3.5 text-[#8A612B]" aria-hidden="true" />
                             </Link>
                             <Link
+                                href="/ar-menu-for-restaurants"
+                                className="min-h-[42px] px-4 rounded-full bg-[#F6F2EB] border border-[#1C241E]/15 text-xs font-semibold text-[#1C241E] inline-flex items-center gap-1.5 hover:border-[#1C241E]/40 transition-colors"
+                            >
+                                <span>AR menu overview</span>
+                            </Link>
+                            <Link
                                 href="/3d-restaurant-menu"
                                 className="min-h-[42px] px-4 rounded-full bg-[#F6F2EB] border border-[#1C241E]/15 text-xs font-semibold text-[#1C241E] inline-flex items-center gap-1.5 hover:border-[#1C241E]/40 transition-colors"
                             >
                                 <span>3D menu overview</span>
+                            </Link>
+                            <Link
+                                href="/how-it-works"
+                                className="min-h-[42px] px-4 rounded-full bg-[#F6F2EB] border border-[#1C241E]/15 text-xs font-semibold text-[#1C241E] inline-flex items-center gap-1.5 hover:border-[#1C241E]/40 transition-colors"
+                            >
+                                <span>How it works</span>
+                            </Link>
+                            <Link
+                                href="/guides"
+                                className="min-h-[42px] px-4 rounded-full bg-[#F6F2EB] border border-[#1C241E]/15 text-xs font-semibold text-[#1C241E] inline-flex items-center gap-1.5 hover:border-[#1C241E]/40 transition-colors"
+                            >
+                                <span>Hospitality guides</span>
                             </Link>
                         </div>
                     </div>

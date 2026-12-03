@@ -122,7 +122,7 @@ export function ArQrModal({
     const handleShare = async () => {
         try {
             await navigator.share({
-                title: `${dish.name} — PlateSight AR`,
+                title: `${dish.name}: PlateSight AR`,
                 text: `Open ${dish.shortName} in mobile AR`,
                 url: handoffUrl,
             });

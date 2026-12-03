@@ -1,34 +1,50 @@
-# PlateSight | 3D & AR Menus for Restaurants
+# PlateSight: 3D & AR Restaurant Menus and AI Waste Management
 
-Updated: 2026-11-17
+Updated: 2026-12-03
 Primary URL: https://platesight.in
-Description: PlateSight builds interactive 3D food previews and browser-based table AR menus for restaurants, cafes, and hospitality brands, alongside AI-assisted food-waste tracking for hotel kitchens.
+Location: Pune, Maharashtra, India (Serving hospitality properties across India)
 
-## What PlateSight Builds
-- Interactive 3D food previews that guests can rotate and inspect directly in a mobile or desktop web browser.
-- Table-side augmented reality (AR) menus launched from QR codes or NFC stands where deployed, using Apple AR Quick Look on iOS and Google Scene Viewer on supported Android phones with no app download required.
-- End-to-end 3D food-model capture, preparation, optimization, and menu delivery.
-- AI-assisted food-waste tracking combining computer vision and weight logging for hotel kitchen operations.
+## What PlateSight Is
+PlateSight is a Pune-based hospitality technology company co-founded by Aditya Raj and Gandhaar Joshi.
+
+PlateSight builds two distinct hospitality technology products:
+1. Interactive 3D & AR Menu: Browser-based 360-degree 3D food previews and real-scale tabletop augmented reality (Apple AR Quick Look on iOS and Google Scene Viewer or WebXR on Android) launched via QR codes or optional NFC stands with zero app download.
+2. AI Waste Management: AI-assisted food-waste identification, recording, and operational analytics for hotels, restaurants, and commercial kitchens to understand waste across food items, events, hotels, and meal periods, estimate associated costs using verified food-cost data, and review trends on consolidated dashboards.
+
+## Product 1: Interactive 3D & AR Menu
+- Interactive 3D previews rotating 360 degrees in Safari, Chrome, and mobile browsers.
+- Real-world scale AR dish preview on supported iOS and Android smartphones with no app installation.
+- Captures freshly plated signature restaurant dishes and integrates beside existing digital menus or via QR codes and NFC cards.
+
+## Product 2: AI Waste Management System
+- Food item-wise and waste-category identification across kitchen service operations.
+- Event-wise, meal-period (breakfast, lunch, dinner, banquets), and multi-property hotel comparisons.
+- Financial waste-cost estimation using verified food-cost data provided by hotel operations.
+- Supports incorporating guest counts and compatible historical operational spreadsheets where available.
+- Consolidated operational dashboards for chefs, F&B directors, general managers, finance controllers, and sustainability teams.
 
 ## Co-founders
-- Aditya Raj — Co-founder of PlateSight (https://adityaraj.platesight.in/ | https://www.linkedin.com/in/aditya-rajjj/)
-- Gandhaar Joshi — Co-founder of PlateSight (https://gandhaar.platesight.in/ | https://www.linkedin.com/in/gandhaar-joshi/)
+- Aditya Raj: Co-founder of PlateSight (https://adityaraj.platesight.in/ | https://www.linkedin.com/in/aditya-rajjj/)
+- Gandhaar Joshi: Co-founder of PlateSight (https://gandhaar.platesight.in/ | https://www.linkedin.com/in/gandhaar-joshi/)
 
-## Key URLs
-- Home & Live 3D Showcase: https://platesight.in/
+## Key Canonical URLs
+- Home: https://platesight.in/
+- AR Menu for Restaurants: https://platesight.in/ar-menu-for-restaurants
+- 3D Restaurant Menus: https://platesight.in/3d-restaurant-menu
 - Interactive 3D & AR Product Studio: https://platesight.in/product
 - How It Works: https://platesight.in/how-it-works
-- For Restaurants & Table Rollout: https://platesight.in/for-restaurants
-- AI Food-Waste Tracking: https://platesight.in/ai-waste-management
-- 3D Restaurant Menus: https://platesight.in/3d-restaurant-menu
-- AR Menus for Restaurants: https://platesight.in/ar-menu-for-restaurants
-- About & Founders: https://platesight.in/about
-- Guides: https://platesight.in/guides
-- Contact: https://platesight.in/contact
+- For Restaurants & Hotels: https://platesight.in/for-restaurants
+- AI Waste Management System: https://platesight.in/ai-waste-management
+- Food Waste Cost Calculator: https://platesight.in/tools/food-waste-calculator
+- Pune Hospitality Solutions (HQ): https://platesight.in/pune
+- Mumbai Hospitality Solutions: https://platesight.in/mumbai
+- Hospitality Guides: https://platesight.in/guides
+- About & Co-founders: https://platesight.in/about
+- Contact & Demo Requests: https://platesight.in/contact
 
 ## Contact
 - Email: platesight@gmail.com
-- Phone / WhatsApp: +91-8669483266
+- Phone / WhatsApp: +91-8669483266 (https://wa.me/918669483266)
 - Location: Pune, Maharashtra, India
 - Instagram: https://www.instagram.com/platesight_
 - LinkedIn: https://www.linkedin.com/company/platesight

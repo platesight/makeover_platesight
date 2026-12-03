@@ -92,6 +92,14 @@ export function Footer() {
                                 </li>
                                 <li>
                                     <Link
+                                        href="/tools/food-waste-calculator"
+                                        className="min-h-[44px] inline-flex items-center text-sm text-[#C9C4BA] hover:text-[#DFC295] transition-colors"
+                                    >
+                                        Waste Cost Calculator
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
                                         href="/guides"
                                         className="min-h-[44px] inline-flex items-center text-sm text-[#C9C4BA] hover:text-[#DFC295] transition-colors"
                                     >

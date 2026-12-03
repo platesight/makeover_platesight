@@ -1,20 +1,43 @@
 #!/usr/bin/env node
 
-const urls = process.argv.slice(2);
+const DEFAULT_INDEXNOW_KEY = "dc9230657a59367e12bc42b1038d2deb";
+
+const ALL_CANONICAL_PATHS = [
+    "/",
+    "/product",
+    "/how-it-works",
+    "/for-restaurants",
+    "/ai-waste-management",
+    "/tools/food-waste-calculator",
+    "/3d-restaurant-menu",
+    "/ar-menu-for-restaurants",
+    "/guides",
+    "/guides/ar-menu-benefits-for-restaurants",
+    "/guides/qr-menu-vs-ar-menu",
+    "/guides/restaurant-website-seo-checklist-2026",
+    "/guides/local-seo-for-restaurants-india",
+    "/guides/hotel-food-waste-management-india-guide",
+    "/guides/banquet-buffet-food-waste-reduction-india",
+    "/guides/manual-waste-logs-vs-ai-food-waste-tracking",
+    "/guides/hotel-food-cost-variance-and-waste-analytics",
+    "/guides/running-a-30-day-hotel-kitchen-waste-pilot",
+    "/pune",
+    "/mumbai",
+    "/about",
+    "/contact",
+    "/privacy",
+    "/terms",
+];
+
+const args = process.argv.slice(2);
 const host = process.env.INDEXNOW_HOST ?? "platesight.in";
-const key = process.env.INDEXNOW_KEY;
+const key = process.env.INDEXNOW_KEY ?? DEFAULT_INDEXNOW_KEY;
 const endpoint = process.env.INDEXNOW_ENDPOINT ?? "https://api.indexnow.org/indexnow";
 
-if (!key) {
-    console.error("Missing INDEXNOW_KEY environment variable.");
-    process.exit(1);
-}
-
-if (urls.length === 0) {
-    console.error("Provide at least one URL. Example:");
-    console.error("npm run indexnow -- https://platesight.in/guides");
-    process.exit(1);
-}
+const urls =
+    args.includes("--all") || args.length === 0
+        ? ALL_CANONICAL_PATHS.map((p) => `https://${host}${p === "/" ? "/" : p}`)
+        : args;
 
 const keyLocation =
     process.env.INDEXNOW_KEY_LOCATION ?? `https://${host}/${key}.txt`;
@@ -35,16 +58,17 @@ try {
         body: JSON.stringify(payload),
     });
 
+    const bodyText = await response.text();
     if (!response.ok) {
-        const body = await response.text();
-        console.error(`IndexNow request failed with ${response.status}: ${body}`);
+        console.error(`IndexNow submission failed (${response.status}): ${bodyText}`);
         process.exit(1);
     }
 
-    console.log(`Submitted ${urls.length} URL(s) to IndexNow endpoint: ${endpoint}`);
+    console.log(
+        `Submitted ${urls.length} URL(s) to IndexNow (${endpoint}) using keyLocation ${keyLocation}`
+    );
 } catch (error) {
     console.error("Failed to submit IndexNow request.");
     console.error(error);
     process.exit(1);
 }
-

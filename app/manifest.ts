@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
     return {
-        name: "PlateSight — 3D & AR Menus for Restaurants",
+        name: "PlateSight: 3D & AR Menus and Kitchen AI",
         short_name: "PlateSight",
         description:
             "Interactive 3D food previews and browser-based table AR experiences for restaurants, cafes, and hospitality venues.",

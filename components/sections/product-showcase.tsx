@@ -165,7 +165,7 @@ export function ProductShowcase() {
                             Rotate every plated dish. Place it in your space.
                         </h1>
                         <p className="mt-3 text-sm sm:text-lg text-[#4E564E] leading-relaxed">
-                            Five real restaurant dishes running directly in Three.js WebGL with calibrated metric dimensions for Apple AR Quick Look on iOS and Google Scene Viewer on Android.
+                            Five real restaurant dishes running directly in your web browser with calibrated metric dimensions for Apple AR Quick Look on iOS and Google Scene Viewer on Android.
                         </p>
                     </div>
 
@@ -416,6 +416,27 @@ export function ProductShowcase() {
                                         </button>
                                     );
                                 })}
+                            </div>
+                            {/* SSR Dish Specifications Summary for Search & Assistive Clarity */}
+                            <div className="rounded-[24px] bg-[#ECE5D8]/60 border border-[#1C241E]/10 p-5 space-y-3">
+                                <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8A612B]">
+                                    Included 3D &amp; AR menu dishes
+                                </h2>
+                                <ul className="divide-y divide-[#1C241E]/10 text-xs sm:text-sm">
+                                    {EXTENDED_DEMO_DISHES.map((dish) => (
+                                        <li key={dish.id} className="py-2.5 first:pt-0 last:pb-0 space-y-0.5">
+                                            <div className="flex items-center justify-between gap-2 font-medium text-[#1C241E]">
+                                                <span>{dish.name}</span>
+                                                <span className="text-xs text-[#4E564E] tabular-nums">
+                                                    {dish.portionNote}
+                                                </span>
+                                            </div>
+                                            <p className="text-xs text-[#4E564E] leading-relaxed">
+                                                {dish.description}
+                                            </p>
+                                        </li>
+                                    ))}
+                                </ul>
                             </div>
                         </div>
                     </div>

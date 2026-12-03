@@ -36,6 +36,10 @@ export function JsonLd() {
                     addressRegion: "Maharashtra",
                     addressCountry: "IN",
                 },
+                areaServed: {
+                    "@type": "Country",
+                    name: "India",
+                },
                 founder: [
                     { "@id": `${SITE_URL}/#aditya-raj` },
                     { "@id": `${SITE_URL}/#gandhaar-joshi` },
@@ -53,7 +57,11 @@ export function JsonLd() {
                     "WebAR Menus for Restaurants",
                     "Interactive 3D Food Previews",
                     "3D Food Model Capture",
-                    "AI-Assisted Kitchen Food Waste Tracking",
+                    "AI Food Waste Management Software",
+                    "Hotel Food Waste Tracking",
+                    "Commercial Kitchen Food Waste Analytics",
+                    "Event-Wise and Property-Wise Waste Comparison",
+                    "Food Waste Cost Estimation",
                 ],
             },
             {
@@ -63,7 +71,7 @@ export function JsonLd() {
                 url: SITE_URL,
                 inLanguage: "en-IN",
                 description:
-                    "Interactive 3D and AR menus for restaurants, cafes, and hospitality brands.",
+                    "Interactive 3D and AR restaurant menus alongside AI food-waste monitoring and analytics for hotels and commercial kitchens.",
                 publisher: { "@id": `${SITE_URL}/#organization` },
             },
             {
@@ -96,23 +104,49 @@ export function JsonLd() {
                 "@id": `${SITE_URL}/#webar-platform`,
                 name: "PlateSight WebAR Menu Platform",
                 applicationCategory: "BusinessApplication",
+                applicationSubCategory: "Interactive 3D & AR Restaurant Menu Software",
                 operatingSystem: "iOS, Android, Web Browser",
                 url: `${SITE_URL}/ar-menu-for-restaurants`,
                 provider: { "@id": `${SITE_URL}/#organization` },
                 description:
                     "Browser-based 3D food preview and table-side AR menu platform supporting Apple Quick Look and Google Scene Viewer without an app download.",
+                featureList: [
+                    "360-degree interactive browser 3D food models",
+                    "Apple AR Quick Look (.usdz) and Google Scene Viewer / WebXR (.glb) table-side AR",
+                    "QR code and NFC table-card launch with zero app download",
+                    "Calibrated dish dimensions and responsive desktop/mobile framing",
+                ],
+            },
+            {
+                "@type": "SoftwareApplication",
+                "@id": `${SITE_URL}/#ai-food-waste-platform`,
+                name: "PlateSight AI Food Waste Management and Analytics",
+                applicationCategory: "BusinessApplication",
+                applicationSubCategory: "Hospitality Food Waste Management Software",
+                operatingSystem: "Web Dashboard",
+                url: `${SITE_URL}/ai-waste-management`,
+                provider: { "@id": `${SITE_URL}/#organization` },
+                description:
+                    "AI-assisted food-waste monitoring and operational analytics platform for hotels, restaurants, and commercial kitchens to identify wasted items, compare events and properties, track meal-period trends, and estimate associated food costs using verified cost data.",
+                featureList: [
+                    "Food item and waste category identification across service operations",
+                    "Item-wise, meal-period, and event-wise food waste analytics",
+                    "Multi-property hotel comparison and consolidated operational dashboards",
+                    "Financial waste-cost estimation using verified food-cost data",
+                    "Guest-count and compatible historical spreadsheet analysis",
+                ],
             },
             {
                 "@type": "Service",
                 "@id": `${SITE_URL}/#service`,
-                name: "PlateSight 3D & AR Menu Studio",
+                name: "PlateSight 3D Menu Studio and Hospitality Solutions",
                 url: `${SITE_URL}/for-restaurants`,
                 provider: { "@id": `${SITE_URL}/#organization` },
                 serviceType: [
-                    "3D Food Model Capture and Delivery",
-                    "Interactive 3D & AR Restaurant Menus",
-                    "QR and NFC Table Hardware Integration",
-                    "AI-Assisted Kitchen Food-Waste Tracking",
+                    "3D Food Model Capture and Menu Delivery",
+                    "Interactive 3D and AR Restaurant Menus",
+                    "QR and NFC Table Experience Setup",
+                    "AI-Assisted Kitchen Food Waste Monitoring and Analytics",
                 ],
                 areaServed: [
                     { "@type": "City", name: "Pune" },

@@ -7,10 +7,11 @@ import { SectionMotion } from "@/lib/gsap-motion";
 import { buildPageMetadata } from "@/lib/seo/site";
 
 export const metadata = buildPageMetadata({
-    title: "About PlateSight & Co-founders",
+    title: "About and Co-founders",
     description:
-        "PlateSight is co-founded in Pune by Aditya Raj and Gandhaar Joshi, building browser-based 3D & AR restaurant menus and AI tools for commercial kitchens.",
+        "Co-founded in Pune by Aditya Raj and Gandhaar Joshi, PlateSight builds 3D and AR restaurant menus alongside AI food-waste analytics for kitchens.",
     path: "/about",
+    ogImageAlt: "About PlateSight and Co-founders Aditya Raj and Gandhaar Joshi",
 });
 
 export default function AboutPage() {

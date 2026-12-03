@@ -162,7 +162,12 @@ export function ContactForm({ standalone = false }: { standalone?: boolean }) {
 
                 {/* Right: Accessible Form on Soft Travertine */}
                 <div data-reveal="" className="lg:col-span-7">
-                    <div className="rounded-[28px] bg-[#ECE5D8] border border-[#1C241E]/12 p-6 sm:p-8 md:p-10 shadow-xs">
+                    <div className="rounded-[28px] bg-[#ECE5D8] border border-[#1C241E]/12 p-6 sm:p-8 md:p-10 shadow-xs space-y-6">
+                        {standalone ? (
+                            <h2 className="font-serif font-medium text-2xl sm:text-3xl text-[#1C241E]">
+                                Send an enquiry
+                            </h2>
+                        ) : null}
                         <form onSubmit={handleSubmit} noValidate className="space-y-6">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div className="space-y-2">

@@ -5,10 +5,17 @@ import { getGuidePath, getGuidesByLocale } from "@/lib/seo/guides";
 import { buildPageMetadata } from "@/lib/seo/site";
 
 export const metadata = buildPageMetadata({
-    title: "Guides — 3D Menus, WebAR & Restaurant SEO",
+    title: "Guides: 3D Menus, AR Dining & Hotel Waste Analytics",
     description:
-        "Practical guides on browser-based 3D and AR restaurant menus, QR vs. AR experiences, and restaurant website SEO.",
+        "Practical guides on browser 3D and AR restaurant menus, AI food-waste analytics for hotels, QR vs. AR menus, and hospitality SEO.",
     path: "/guides",
+    keywords: [
+        "3D restaurant menu guides",
+        "AR menu guides India",
+        "hotel food waste management guide",
+        "restaurant SEO checklist",
+    ],
+    ogImageAlt: "PlateSight Hospitality Guides: 3D Menus, AR Dining, and Hotel Waste Analytics",
 });
 
 export default function GuidesHubPage() {

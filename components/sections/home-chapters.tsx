@@ -1,13 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { FaqSection } from "@/components/seo/faq-accordion";
+import type { FaqEntry } from "@/components/seo/faq-json-ld";
 import { SectionMotion } from "@/lib/gsap-motion";
 import { CONTACT_EMAIL, CONTACT_WHATSAPP_URL } from "@/lib/seo/site";
 
-export function HomeChapters() {
+interface HomeChaptersProps {
+    faqs: FaqEntry[];
+}
+
+export function HomeChapters({ faqs }: HomeChaptersProps) {
     return (
         <>
-            {/* Chapter 1 — Table-side guest journey on Warm Travertine */}
+            {/* Chapter 1: Table-side guest journey on Warm Travertine */}
             <section className="bg-[#ECE5D8] text-[#1C241E] py-16 sm:py-24 px-4 sm:px-6 lg:px-10 border-b border-[#1C241E]/10">
                 <SectionMotion className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
                     <div
@@ -25,27 +31,41 @@ export function HomeChapters() {
                     </div>
 
                     <div data-reveal="" className="lg:col-span-6 space-y-6">
-                        <p className="text-sm font-medium text-[#8A612B]">From menu scan to table</p>
+                        <p className="text-sm font-medium text-[#8A612B]">
+                            Product 01: Interactive 3D &amp; AR Menu
+                        </p>
                         <h2 className="font-serif font-medium text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.06] tracking-[-0.02em] text-[#1C241E] text-balance">
-                            Menus guests inspect before ordering.
+                            Menus guests rotate and place on their table before ordering.
                         </h2>
                         <p className="text-base sm:text-lg text-[#4E564E] leading-relaxed max-w-[46ch]">
-                            Diners scan a table QR code or tap an NFC stand to open dishes directly in Safari or Chrome—no app download, no sign-up barrier. Every featured plate turns 360 degrees and places on the table at real scale.
+                            Diners scan a table QR code or tap an NFC stand to open dishes directly inside Safari or Chrome, with zero app download or sign-up barrier. Signature plates turn 360 degrees and appear in mobile AR at calibrated table scale.
                         </p>
-                        <div className="pt-1">
+                        <div className="pt-1 flex flex-wrap items-center gap-3">
                             <Link
-                                href="/how-it-works"
+                                href="/ar-menu-for-restaurants"
                                 className="min-h-[46px] px-6 rounded-full bg-[#1F3026] text-[#F6F2EB] text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#2A3F32] transition-colors"
                             >
-                                <span>See how it works</span>
+                                <span>Explore AR menu platform</span>
                                 <ArrowUpRight className="h-4 w-4 text-[#DFC295]" aria-hidden="true" />
+                            </Link>
+                            <Link
+                                href="/3d-restaurant-menu"
+                                className="min-h-[46px] px-5 rounded-full border border-[#1C241E]/20 bg-white/70 text-[#1C241E] text-sm font-medium inline-flex items-center hover:bg-white transition-colors"
+                            >
+                                3D restaurant menus
+                            </Link>
+                            <Link
+                                href="/how-it-works"
+                                className="min-h-[44px] px-2 inline-flex items-center text-sm font-medium text-[#1C241E] hover:underline underline-offset-4"
+                            >
+                                How it works
                             </Link>
                         </div>
                     </div>
                 </SectionMotion>
             </section>
 
-            {/* Chapter 2 — Hospitality venue showcase & live reel on Deep Forest Cinema ground */}
+            {/* Chapter 2: Hospitality venue showcase & live reel on Deep Forest Cinema ground */}
             <section className="surface-cinema bg-[#18201B] text-[#F6F2EB] py-16 sm:py-24 px-4 sm:px-6 lg:px-10 border-b border-white/10">
                 <SectionMotion className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
                     <div data-reveal="" className="lg:col-span-6 space-y-6">
@@ -54,7 +74,7 @@ export function HomeChapters() {
                             Prepared from your kitchen&apos;s own signature dishes.
                         </h2>
                         <p className="text-base sm:text-lg text-[#C9C4BA] leading-relaxed max-w-[46ch]">
-                            We capture dishes as your chefs plate them, prepare lightweight browser 3D assets calibrated to true vessel proportions, and deliver ready-to-launch QR and NFC menu links.
+                            We capture dishes as your chefs plate them, prepare lightweight browser 3D assets calibrated to true crockery proportions, and deliver ready-to-launch QR and NFC menu experiences.
                         </p>
                         <div className="flex flex-wrap items-center gap-4 pt-1">
                             <Link
@@ -69,6 +89,17 @@ export function HomeChapters() {
                                 className="min-h-[44px] px-2 inline-flex items-center text-sm font-medium text-[#DFC295] hover:underline underline-offset-4"
                             >
                                 Open full 3D catalog
+                            </Link>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-4 text-xs text-[#C9C4BA]">
+                            <Link href="/pune" className="hover:text-[#DFC295] underline underline-offset-4">
+                                Pune on-site capture
+                            </Link>
+                            <Link href="/mumbai" className="hover:text-[#DFC295] underline underline-offset-4">
+                                Mumbai restaurants &amp; hotels
+                            </Link>
+                            <Link href="/guides" className="hover:text-[#DFC295] underline underline-offset-4">
+                                Hospitality guides
                             </Link>
                         </div>
                     </div>
@@ -109,7 +140,7 @@ export function HomeChapters() {
                 </SectionMotion>
             </section>
 
-            {/* Chapter 3 — Secondary Product: AI Waste Management on Warm Mineral Linen */}
+            {/* Chapter 3: Product 02 AI Waste Management on Warm Mineral Linen */}
             <section className="bg-[#F6F2EB] text-[#1C241E] py-16 sm:py-24 px-4 sm:px-6 lg:px-10 border-b border-[#1C241E]/10">
                 <SectionMotion className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
                     <div
@@ -127,47 +158,63 @@ export function HomeChapters() {
                     </div>
 
                     <div data-reveal="" className="lg:col-span-6 order-1 lg:order-2 space-y-6">
-                        <p className="text-sm font-medium text-[#8A612B]">For hotel kitchens</p>
+                        <p className="text-sm font-medium text-[#8A612B]">
+                            Product 02: AI Waste Management for Hotels
+                        </p>
                         <h2 className="font-serif font-medium text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.06] tracking-[-0.02em] text-[#1C241E] text-balance">
-                            Understand what returns to the pass.
+                            Record, analyse, and understand kitchen waste across properties.
                         </h2>
                         <p className="text-base sm:text-lg text-[#4E564E] leading-relaxed max-w-[46ch]">
-                            Alongside dining-room 3D menus, PlateSight builds AI-assisted food-waste tracking for commercial kitchens—pairing tray vision checks with weight logs after each service.
+                            Built for hotels, commercial kitchens, and banquet teams, PlateSight helps identify wasted food items, compare meal periods, events, and properties, estimate associated food costs using verified cost data, and review trends on consolidated operational dashboards.
                         </p>
-                        <div className="pt-1">
+                        <div className="pt-1 flex flex-wrap items-center gap-3">
                             <Link
                                 href="/ai-waste-management"
-                                className="min-h-[46px] px-6 rounded-full border border-[#1C241E]/22 text-[#1C241E] hover:bg-[#ECE5D8] text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+                                className="min-h-[46px] px-6 rounded-full bg-[#1F3026] text-[#F6F2EB] text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#2A3F32] transition-colors"
                             >
                                 <span>Explore AI Waste Management</span>
-                                <ArrowUpRight className="h-4 w-4 text-[#8A612B]" aria-hidden="true" />
+                                <ArrowUpRight className="h-4 w-4 text-[#DFC295]" aria-hidden="true" />
+                            </Link>
+                            <Link
+                                href="/tools/food-waste-calculator"
+                                className="min-h-[46px] px-5 rounded-full border border-[#1C241E]/22 text-[#1C241E] hover:bg-[#ECE5D8] text-sm font-semibold inline-flex items-center transition-colors"
+                            >
+                                Food waste cost calculator
                             </Link>
                         </div>
                     </div>
                 </SectionMotion>
             </section>
 
-            {/* Closing Consultation Band on Soft Travertine */}
-            <section className="bg-[#ECE5D8] text-[#1C241E] py-16 sm:py-24 px-4 sm:px-6 lg:px-10">
+            {/* Visible FAQ Section Synced 1:1 with Root FaqJsonLd */}
+            <FaqSection
+                eyebrow="About PlateSight"
+                heading="Frequently asked questions"
+                items={faqs}
+                tone="travertine"
+            />
+
+            {/* Closing Consultation Band on Soft Warm Mineral */}
+            <section className="bg-[#F6F2EB] text-[#1C241E] py-16 sm:py-24 px-4 sm:px-6 lg:px-10 border-t border-[#1C241E]/10">
                 <SectionMotion className="max-w-4xl mx-auto text-center space-y-6">
                     <p data-reveal="" className="text-sm font-medium text-[#8A612B]">
-                        Built in Pune · Working with hospitality teams
+                        Built in Pune · Working with hospitality teams across India
                     </p>
                     <h2
                         data-reveal=""
                         className="font-serif font-medium text-[clamp(2rem,4vw,3.35rem)] leading-[1.06] tracking-[-0.02em] text-[#1C241E] text-balance"
                     >
-                        Start with five signature dishes on your menu.
+                        Explore 3D dining menus or structured kitchen waste analytics.
                     </h2>
-                    <p data-reveal="" className="text-base sm:text-lg text-[#4E564E] max-w-[50ch] mx-auto leading-relaxed">
-                        Tell us what you serve and whether you want to test interactive 3D menus, mobile table AR, or kitchen waste tracking.
+                    <p data-reveal="" className="text-base sm:text-lg text-[#4E564E] max-w-[52ch] mx-auto leading-relaxed">
+                        Tell us about your venue, whether you want to test signature 3D and AR dishes for dining guests or evaluate AI food-waste analytics for hotel and banquet operations.
                     </p>
                     <div data-reveal="" className="pt-2 flex flex-wrap items-center justify-center gap-4">
                         <Link
                             href="/contact"
                             className="min-h-[48px] px-8 rounded-full bg-[#1F3026] text-[#F6F2EB] text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#2A3F32] transition-colors"
                         >
-                            <span>Contact us</span>
+                            <span>Request a walkthrough</span>
                             <ArrowUpRight className="h-4 w-4 text-[#DFC295]" aria-hidden="true" />
                         </Link>
                         <a

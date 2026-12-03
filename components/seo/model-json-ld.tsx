@@ -8,7 +8,7 @@ export function ModelJsonLd({ dishes, path }: { dishes: DishSpec[]; path: string
         "@graph": dishes.map((dish) => ({
             "@type": "3DModel",
             "@id": `${pageUrl}#model-${dish.slug}`,
-            name: `${dish.name} — 3D Dish Preview`,
+            name: `${dish.name}: 3D Dish Preview`,
             description: dish.description,
             creator: { "@id": `${SITE_URL}/#organization` },
             encoding: [

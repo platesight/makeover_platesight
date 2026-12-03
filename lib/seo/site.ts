@@ -58,11 +58,16 @@ export const CRAWLER_USER_AGENTS = [
     "ChatGPT-User",
     "OAI-SearchBot",
     "PerplexityBot",
+    "Perplexity-User",
     "ClaudeBot",
+    "Claude-Web",
+    "Claude-SearchBot",
     "anthropic-ai",
     "Google-Extended",
     "Applebot",
     "Applebot-Extended",
+    "DuckAssistBot",
+    "Meta-ExternalAgent",
     "cohere-ai",
 ] as const;
 
@@ -76,20 +81,21 @@ export interface StaticRouteEntry {
 }
 
 export const STATIC_ROUTES: StaticRouteEntry[] = [
-    { path: "/", lastModified: "2026-11-17", changeFrequency: "weekly", priority: 1.0 },
-    { path: "/product", lastModified: "2026-11-17", changeFrequency: "weekly", priority: 0.9 },
-    { path: "/how-it-works", lastModified: "2026-11-17", changeFrequency: "weekly", priority: 0.85 },
-    { path: "/for-restaurants", lastModified: "2026-11-17", changeFrequency: "weekly", priority: 0.9 },
-    { path: "/ai-waste-management", lastModified: "2026-11-17", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/3d-restaurant-menu", lastModified: "2026-11-17", changeFrequency: "weekly", priority: 0.9 },
-    { path: "/ar-menu-for-restaurants", lastModified: "2026-11-17", changeFrequency: "weekly", priority: 0.9 },
-    { path: "/guides", lastModified: "2026-11-17", changeFrequency: "weekly", priority: 0.85 },
-    { path: "/pune", lastModified: "2026-11-17", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/mumbai", lastModified: "2026-11-17", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/about", lastModified: "2026-11-17", changeFrequency: "monthly", priority: 0.75 },
-    { path: "/contact", lastModified: "2026-11-17", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/privacy", lastModified: "2026-11-17", changeFrequency: "yearly", priority: 0.3 },
-    { path: "/terms", lastModified: "2026-11-17", changeFrequency: "yearly", priority: 0.3 },
+    { path: "/", lastModified: "2026-12-03", changeFrequency: "weekly", priority: 1.0 },
+    { path: "/product", lastModified: "2026-12-03", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/how-it-works", lastModified: "2026-12-03", changeFrequency: "weekly", priority: 0.85 },
+    { path: "/for-restaurants", lastModified: "2026-12-03", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/ai-waste-management", lastModified: "2026-12-03", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/tools/food-waste-calculator", lastModified: "2026-12-03", changeFrequency: "monthly", priority: 0.85 },
+    { path: "/3d-restaurant-menu", lastModified: "2026-12-03", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/ar-menu-for-restaurants", lastModified: "2026-12-03", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/guides", lastModified: "2026-12-03", changeFrequency: "weekly", priority: 0.85 },
+    { path: "/pune", lastModified: "2026-12-03", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/mumbai", lastModified: "2026-12-03", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/about", lastModified: "2026-12-03", changeFrequency: "monthly", priority: 0.75 },
+    { path: "/contact", lastModified: "2026-12-03", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/privacy", lastModified: "2026-12-03", changeFrequency: "yearly", priority: 0.3 },
+    { path: "/terms", lastModified: "2026-12-03", changeFrequency: "yearly", priority: 0.3 },
 ];
 
 export function toAbsoluteUrl(path: string): string {
@@ -105,6 +111,9 @@ interface PageMetaOptions {
     path: string;
     keywords?: string[];
     type?: "website" | "article";
+    ogImageAlt?: string;
+    publishedTime?: string;
+    modifiedTime?: string;
 }
 
 export function buildPageMetadata({
@@ -114,6 +123,9 @@ export function buildPageMetadata({
     path,
     keywords,
     type = "website",
+    ogImageAlt = `${SITE_NAME} Hospitality Technology: 3D and AR Menus and AI Food Waste Analytics`,
+    publishedTime,
+    modifiedTime,
 }: PageMetaOptions): Metadata {
     const ogTitle = absoluteTitle ?? `${title} | ${SITE_NAME}`;
     return {
@@ -127,12 +139,14 @@ export function buildPageMetadata({
             siteName: SITE_NAME,
             title: ogTitle,
             description,
+            ...(type === "article" && publishedTime ? { publishedTime } : {}),
+            ...(type === "article" && modifiedTime ? { modifiedTime } : {}),
             images: [
                 {
                     url: DEFAULT_OG_IMAGE_PATH,
                     width: 1200,
                     height: 630,
-                    alt: `${SITE_NAME} — Interactive 3D & AR Menus for Restaurants`,
+                    alt: ogImageAlt,
                 },
             ],
         },
