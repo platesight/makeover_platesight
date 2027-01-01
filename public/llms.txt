@@ -1,7 +1,7 @@
 # PlateSight: 3D & AR Restaurant Menus and AI Waste Management
 
 Updated: 2026-12-03
-Primary URL: https://platesight.in
+Primary URL: https://www.platesight.in
 Location: Pune, Maharashtra, India (Serving hospitality properties across India)
 
 ## What PlateSight Is
@@ -28,19 +28,19 @@ PlateSight builds two distinct hospitality technology products:
 - Gandhaar Joshi: Co-founder of PlateSight (https://gandhaar.platesight.in/ | https://www.linkedin.com/in/gandhaar-joshi/)
 
 ## Key Canonical URLs
-- Home: https://platesight.in/
-- AR Menu for Restaurants: https://platesight.in/ar-menu-for-restaurants
-- 3D Restaurant Menus: https://platesight.in/3d-restaurant-menu
-- Interactive 3D & AR Product Studio: https://platesight.in/product
-- How It Works: https://platesight.in/how-it-works
-- For Restaurants & Hotels: https://platesight.in/for-restaurants
-- AI Waste Management System: https://platesight.in/ai-waste-management
-- Food Waste Cost Calculator: https://platesight.in/tools/food-waste-calculator
-- Pune Hospitality Solutions (HQ): https://platesight.in/pune
-- Mumbai Hospitality Solutions: https://platesight.in/mumbai
-- Hospitality Guides: https://platesight.in/guides
-- About & Co-founders: https://platesight.in/about
-- Contact & Demo Requests: https://platesight.in/contact
+- Home: https://www.platesight.in
+- AR Menu for Restaurants: https://www.platesight.in/ar-menu-for-restaurants
+- 3D Restaurant Menus: https://www.platesight.in/3d-restaurant-menu
+- Interactive 3D & AR Product Studio: https://www.platesight.in/product
+- How It Works: https://www.platesight.in/how-it-works
+- For Restaurants & Hotels: https://www.platesight.in/for-restaurants
+- AI Waste Management System: https://www.platesight.in/ai-waste-management
+- Food Waste Cost Calculator: https://www.platesight.in/tools/food-waste-calculator
+- Pune Hospitality Solutions (HQ): https://www.platesight.in/pune
+- Mumbai Hospitality Solutions: https://www.platesight.in/mumbai
+- Hospitality Guides: https://www.platesight.in/guides
+- About & Co-founders: https://www.platesight.in/about
+- Contact & Demo Requests: https://www.platesight.in/contact
 
 ## Contact
 - Email: platesight@gmail.com

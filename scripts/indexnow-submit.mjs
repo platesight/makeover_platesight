@@ -30,7 +30,7 @@ const ALL_CANONICAL_PATHS = [
 ];
 
 const args = process.argv.slice(2);
-const host = process.env.INDEXNOW_HOST ?? "platesight.in";
+const host = process.env.INDEXNOW_HOST ?? "www.platesight.in";
 const key = process.env.INDEXNOW_KEY ?? DEFAULT_INDEXNOW_KEY;
 const endpoint = process.env.INDEXNOW_ENDPOINT ?? "https://api.indexnow.org/indexnow";
 

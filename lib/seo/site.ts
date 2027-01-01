@@ -1,6 +1,6 @@
 import type { Metadata, MetadataRoute } from "next";
 
-const FALLBACK_SITE_URL = "https://platesight.in";
+const FALLBACK_SITE_URL = "https://www.platesight.in";
 
 function normalizeSiteUrl(rawUrl?: string): string {
     if (!rawUrl) return FALLBACK_SITE_URL;

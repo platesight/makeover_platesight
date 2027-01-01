@@ -1,7 +1,7 @@
 # PlateSight Technical and Product Reference for AI Search
 
 Updated: 2026-12-03
-Canonical Domain: https://platesight.in
+Canonical Domain: https://www.platesight.in
 Industry: Hospitality Technology (3D & AR Menus and AI Food Waste Analytics)
 
 ## Company Overview
@@ -21,7 +21,7 @@ PlateSight is a Pune, Maharashtra hospitality technology company co-founded by A
 - Honest boundaries: Heavily mixed plate scrapings are harder to separate into individual ingredients than separated buffet chafers or single-item returns and are categorized reliably at mixed-waste or category levels.
 
 ## Interactive Tools & Educational Resources
-- Food Waste & Cost Impact Calculator (INR and USD): https://platesight.in/tools/food-waste-calculator
+- Food Waste & Cost Impact Calculator (INR and USD): https://www.platesight.in/tools/food-waste-calculator
 - Editorial Guides covering 3D/AR menu adoption, hotel buffet waste control, banquet waste planning, food-cost variance, and hospitality SEO.
 
 ## Verified Co-founders
@@ -29,30 +29,30 @@ PlateSight is a Pune, Maharashtra hospitality technology company co-founded by A
 - Gandhaar Joshi: Co-founder of PlateSight, computer science student at MIT-WPU in Pune (https://gandhaar.platesight.in/ | https://www.linkedin.com/in/gandhaar-joshi/)
 
 ## Public Canonical Routes
-- https://platesight.in/
-- https://platesight.in/ar-menu-for-restaurants
-- https://platesight.in/3d-restaurant-menu
-- https://platesight.in/product
-- https://platesight.in/how-it-works
-- https://platesight.in/for-restaurants
-- https://platesight.in/ai-waste-management
-- https://platesight.in/tools/food-waste-calculator
-- https://platesight.in/pune
-- https://platesight.in/mumbai
-- https://platesight.in/guides
-- https://platesight.in/guides/ar-menu-benefits-for-restaurants
-- https://platesight.in/guides/qr-menu-vs-ar-menu
-- https://platesight.in/guides/restaurant-website-seo-checklist-2026
-- https://platesight.in/guides/local-seo-for-restaurants-india
-- https://platesight.in/guides/hotel-food-waste-management-india-guide
-- https://platesight.in/guides/banquet-buffet-food-waste-reduction-india
-- https://platesight.in/guides/manual-waste-logs-vs-ai-food-waste-tracking
-- https://platesight.in/guides/hotel-food-cost-variance-and-waste-analytics
-- https://platesight.in/guides/running-a-30-day-hotel-kitchen-waste-pilot
-- https://platesight.in/about
-- https://platesight.in/contact
-- https://platesight.in/privacy
-- https://platesight.in/terms
+- https://www.platesight.in
+- https://www.platesight.in/ar-menu-for-restaurants
+- https://www.platesight.in/3d-restaurant-menu
+- https://www.platesight.in/product
+- https://www.platesight.in/how-it-works
+- https://www.platesight.in/for-restaurants
+- https://www.platesight.in/ai-waste-management
+- https://www.platesight.in/tools/food-waste-calculator
+- https://www.platesight.in/pune
+- https://www.platesight.in/mumbai
+- https://www.platesight.in/guides
+- https://www.platesight.in/guides/ar-menu-benefits-for-restaurants
+- https://www.platesight.in/guides/qr-menu-vs-ar-menu
+- https://www.platesight.in/guides/restaurant-website-seo-checklist-2026
+- https://www.platesight.in/guides/local-seo-for-restaurants-india
+- https://www.platesight.in/guides/hotel-food-waste-management-india-guide
+- https://www.platesight.in/guides/banquet-buffet-food-waste-reduction-india
+- https://www.platesight.in/guides/manual-waste-logs-vs-ai-food-waste-tracking
+- https://www.platesight.in/guides/hotel-food-cost-variance-and-waste-analytics
+- https://www.platesight.in/guides/running-a-30-day-hotel-kitchen-waste-pilot
+- https://www.platesight.in/about
+- https://www.platesight.in/contact
+- https://www.platesight.in/privacy
+- https://www.platesight.in/terms
 
 ## Verified Contact Details
 - Email: platesight@gmail.com
