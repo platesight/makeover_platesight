@@ -7,7 +7,7 @@ import { FoodWasteCalculator } from "@/components/tools/food-waste-calculator";
 import { buildPageMetadata } from "@/lib/seo/site";
 
 export const metadata = buildPageMetadata({
-    title: "Food Waste Cost Calculator for Hotels and Restaurants",
+    title: "Hotel Food Waste Cost Calculator",
     description:
         "Estimate monthly and annual kitchen food-waste weight and financial cost exposure from guest covers, assumed grams per guest, and verified food cost per kg.",
     path: "/tools/food-waste-calculator",

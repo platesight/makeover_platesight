@@ -6,7 +6,7 @@ import { WebPageJsonLd } from "@/components/seo/webpage-json-ld";
 import { buildPageMetadata } from "@/lib/seo/site";
 
 export const metadata = buildPageMetadata({
-    title: "3D & AR Menus and Kitchen Waste Analytics in Pune",
+    title: "3D, AR Menus & Waste Analytics in Pune",
     description:
         "Headquartered in Pune, PlateSight offers on-site 3D and AR restaurant menu capture plus AI food-waste analytics for Pune hotels and banquet kitchens.",
     path: "/pune",

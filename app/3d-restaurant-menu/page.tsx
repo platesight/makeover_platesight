@@ -7,7 +7,7 @@ import { WebPageJsonLd } from "@/components/seo/webpage-json-ld";
 import { buildPageMetadata } from "@/lib/seo/site";
 
 export const metadata = buildPageMetadata({
-    title: "3D Restaurant Menus and Visual Food Presentation",
+    title: "3D Restaurant Menus & Food Previews",
     description:
         "Interactive 3D food previews built for restaurant, cafe, and hotel digital menus so guests can rotate dishes and inspect portions before ordering.",
     path: "/3d-restaurant-menu",

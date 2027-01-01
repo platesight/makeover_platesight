@@ -36,7 +36,7 @@ const endpoint = process.env.INDEXNOW_ENDPOINT ?? "https://api.indexnow.org/inde
 
 const urls =
     args.includes("--all") || args.length === 0
-        ? ALL_CANONICAL_PATHS.map((p) => `https://${host}${p === "/" ? "/" : p}`)
+        ? ALL_CANONICAL_PATHS.map((p) => `https://${host}${p === "/" ? "" : p}`)
         : args;
 
 const keyLocation =

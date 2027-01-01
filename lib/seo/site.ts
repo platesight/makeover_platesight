@@ -101,7 +101,17 @@ export const STATIC_ROUTES: StaticRouteEntry[] = [
 export function toAbsoluteUrl(path: string): string {
     if (!path) return SITE_URL;
     if (path.startsWith("http://") || path.startsWith("https://")) return path;
-    return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+    const normalized = path.startsWith("/") ? path : `/${path}`;
+    if (normalized === "/") return SITE_URL;
+    const withoutTrailing = normalized.endsWith("/")
+        ? normalized.slice(0, -1)
+        : normalized;
+    return `${SITE_URL}${withoutTrailing}`;
+}
+
+export function toAnchorBaseUrl(path: string): string {
+    const url = toAbsoluteUrl(path);
+    return url === SITE_URL ? `${SITE_URL}/` : url;
 }
 
 interface PageMetaOptions {
@@ -114,6 +124,7 @@ interface PageMetaOptions {
     ogImageAlt?: string;
     publishedTime?: string;
     modifiedTime?: string;
+    authors?: string[];
 }
 
 export function buildPageMetadata({
@@ -126,8 +137,10 @@ export function buildPageMetadata({
     ogImageAlt = `${SITE_NAME} Hospitality Technology: 3D and AR Menus and AI Food Waste Analytics`,
     publishedTime,
     modifiedTime,
+    authors,
 }: PageMetaOptions): Metadata {
     const ogTitle = absoluteTitle ?? `${title} | ${SITE_NAME}`;
+    const canonical = toAbsoluteUrl(path);
     return {
         title: absoluteTitle ? { absolute: absoluteTitle } : title,
         description,
@@ -135,12 +148,13 @@ export function buildPageMetadata({
         openGraph: {
             type,
             locale: "en_IN",
-            url: path,
+            url: canonical,
             siteName: SITE_NAME,
             title: ogTitle,
             description,
             ...(type === "article" && publishedTime ? { publishedTime } : {}),
             ...(type === "article" && modifiedTime ? { modifiedTime } : {}),
+            ...(type === "article" && authors?.length ? { authors } : {}),
             images: [
                 {
                     url: DEFAULT_OG_IMAGE_PATH,
@@ -157,7 +171,7 @@ export function buildPageMetadata({
             images: [DEFAULT_OG_IMAGE_PATH],
         },
         alternates: {
-            canonical: path,
+            canonical,
         },
     };
 }

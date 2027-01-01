@@ -1,4 +1,4 @@
-import { SITE_URL, toAbsoluteUrl } from "@/lib/seo/site";
+import { SITE_URL, toAbsoluteUrl, toAnchorBaseUrl } from "@/lib/seo/site";
 
 interface VideoJsonLdProps {
     path: string;
@@ -22,11 +22,12 @@ export function VideoJsonLd({
     transcript,
 }: VideoJsonLdProps) {
     const pageUrl = toAbsoluteUrl(path);
+    const anchorBase = toAnchorBaseUrl(path);
 
     const schema = {
         "@context": "https://schema.org",
         "@type": "VideoObject",
-        "@id": `${pageUrl}#video`,
+        "@id": `${anchorBase}#video`,
         name,
         description,
         thumbnailUrl: [toAbsoluteUrl(thumbnailPath)],

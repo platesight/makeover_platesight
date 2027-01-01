@@ -1,4 +1,4 @@
-import { toAbsoluteUrl } from "@/lib/seo/site";
+import { toAnchorBaseUrl } from "@/lib/seo/site";
 
 export interface FaqEntry {
     question: string;
@@ -12,12 +12,12 @@ interface FaqJsonLdProps {
 }
 
 export function FaqJsonLd({ path, items, inLanguage = "en-IN" }: FaqJsonLdProps) {
-    const pageUrl = toAbsoluteUrl(path);
+    const anchorBase = toAnchorBaseUrl(path);
 
     const graph = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "@id": `${pageUrl}#faq`,
+        "@id": `${anchorBase}#faq`,
         inLanguage,
         mainEntity: items.map((item) => ({
             "@type": "Question",

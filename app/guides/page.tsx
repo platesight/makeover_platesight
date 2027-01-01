@@ -5,7 +5,7 @@ import { getGuidePath, getGuidesByLocale } from "@/lib/seo/guides";
 import { buildPageMetadata } from "@/lib/seo/site";
 
 export const metadata = buildPageMetadata({
-    title: "Guides: 3D Menus, AR Dining & Hotel Waste Analytics",
+    title: "Guides: 3D Menus & Waste Analytics",
     description:
         "Practical guides on browser 3D and AR restaurant menus, AI food-waste analytics for hotels, QR vs. AR menus, and hospitality SEO.",
     path: "/guides",
@@ -25,7 +25,7 @@ export default function GuidesHubPage() {
         <>
             <WebPageJsonLd
                 name="Guides"
-                description="Practical guides on 3D and AR restaurant menus and restaurant website SEO."
+                description="Practical guides on browser 3D and AR restaurant menus, AI food-waste analytics for hotels, QR vs. AR menus, and hospitality SEO."
                 path="/guides"
                 breadcrumbs={[
                     { name: "Home", path: "/" },

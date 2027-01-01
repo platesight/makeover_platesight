@@ -5,7 +5,7 @@ import { WebPageJsonLd } from "@/components/seo/webpage-json-ld";
 import { buildPageMetadata } from "@/lib/seo/site";
 
 export const metadata = buildPageMetadata({
-    title: "AI Food Waste Management & Kitchen Analytics for Hotels",
+    title: "AI Food Waste Management for Hotels",
     description:
         "Identify wasted dishes, track food waste across meal periods, events, and hotel properties, and estimate financial impact using verified food-cost data.",
     path: "/ai-waste-management",

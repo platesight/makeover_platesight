@@ -10,7 +10,7 @@ import {
     getGuidesByLocale,
     getRelatedGuides,
 } from "@/lib/seo/guides";
-import { buildPageMetadata } from "@/lib/seo/site";
+import { FOUNDERS, buildPageMetadata } from "@/lib/seo/site";
 
 type PageProps = {
     params: Promise<{ slug: string }>;
@@ -43,6 +43,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         ogImageAlt: `${guide.seoTitle ?? guide.title} by PlateSight`,
         publishedTime: guide.updatedAt,
         modifiedTime: guide.updatedAt,
+        authors: FOUNDERS.map((founder) => founder.profileUrl),
     });
 }
 
